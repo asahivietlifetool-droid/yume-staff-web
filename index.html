@@ -3,7 +3,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="yume-build" content="b8ff2395">
+<meta name="yume-build" content="14accae4">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://yumebeautyspa.com; font-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; worker-src 'self'; manifest-src 'self'">
 <meta name="referrer" content="same-origin">
 <script>if (window.top !== window.self) { try { window.top.location.replace(window.self.location.href); } catch (e) { document.documentElement.style.display = "none"; } }</script>
@@ -343,7 +343,8 @@ const FLAG = {professional_review_required:["専門家確認 未","Chưa có chu
  hourly_rate_missing:["時給 未設定","Thiếu mức giờ"],share_rate_missing:["歩合率 未設定","Thiếu tỷ lệ chia"],cost_policy_missing:["原価ポリシーなし","Thiếu chính sách chi phí"],
  fixed_prorated:["固定給を日割り","Cố định chia theo ngày"],guarantee_prorated:["月額保障を日割り","Bảo đảm tháng chia theo ngày"],negative_adjustment_review:["マイナス調整を確認","Điều chỉnh âm cần xem"],incomplete_cost:["経費データ不足","Thiếu dữ liệu chi phí"]};
 const CAT = {hand:["ハンド","Nail tay"],fixed:["定額","Mẫu cố định"],custom:["手入力","Nhập tay"],tips:["長さ出し","Nối móng"],foot:["フット","Nail chân"],care:["ケア","Chăm sóc"],
- addon:["オプション","Tùy chọn"],off:["付替オフ","Tháo gel"],offonly:["オフのみ","Chỉ tháo"],facial:["フェイシャル","Da mặt"],set:["セット","Combo"],open:["初回限定","Lần đầu"]};
+ addon:["オプション","Tùy chọn"],off:["付替オフ","Tháo gel"],offonly:["オフのみ","Chỉ tháo"],facial:["フェイシャル","Da mặt"],special:["スペシャルケア","Liệu trình da"],
+ light:["光ムダ毛","Lông ánh sáng"],kids:["キッズ","Trẻ em"],wax:["WAX","Wax"],course:["コース","Gói lông"],hair:["光ムダ毛（旧）","Lông (cũ)"],hairpass:["回数券（旧）","Vé (cũ)"],set:["セット","Combo"],open:["初回限定","Lần đầu"]};
 let LANG = (() => { try { const v = localStorage.getItem("yume_lang"); if (/^(ja|vi|jv)$/.test(v || "")) return v; const s = localStorage.getItem("yume_sub"); return s === "0" ? "ja" : s === "1" ? "jv" : ""; } catch (e) { return ""; } })();
 let sub = LANG === "jv"; // ja = chỉ tiếng Nhật · vi = chỉ tiếng Việt · jv = Nhật to + Việt nhỏ
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
