@@ -3,7 +3,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="yume-build" content="e97d4495">
+<meta name="yume-build" content="e325cf38">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://yumebeautyspa.com; font-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; worker-src 'self'; manifest-src 'self'">
 <meta name="referrer" content="same-origin">
 <script>if (window.top !== window.self) { try { window.top.location.replace(window.self.location.href); } catch (e) { document.documentElement.style.display = "none"; } }</script>
@@ -195,7 +195,7 @@ label.f{display:block;font-size:13px;font-weight:700;color:var(--ink2);margin:12
 /* ===== Kết nối ===== */
 const EXEC = window.YUME_EXEC || "https://script.google.com/macros/s/AKfycbzCZN4zLhUl0K0emn6Rqy8HpyyqSWN4c1NJvTIBpm4sspG4p6c4Kl5jYYhxffua1I4z/exec";
 const GAS = !!(window.google && google.script && google.script.run);
-const APP_VER = "34"; // số phiên bản hiện trong mục "Khác" – tăng mỗi lần triển khai
+const APP_VER = "35"; // số phiên bản hiện trong mục "Khác" – tăng mỗi lần triển khai
 const MENU_URL = window.YUME_MENU_URL || "https://yumebeautyspa.com/assets/js/menu-data.js";
 
 /* ===== Từ điển: mọi chữ là cặp [日本語, Tiếng Việt] ===== */
@@ -1751,7 +1751,7 @@ M.taichinh = async p => {
   }
   if (tab === "von") {
     const vl = await api("von_list"); if (!vl.ok) return head + errCard(vl); window._von = vl.list; const t = r.von;
-    return head + `<div class="kpis">${kpi(J("現預金（推定）", "Tiền ước tính"), yenS(t.tien), esc((t.neo ? JP("残高 ", "neo ") + t.neo + " · " : JP("0から推計 · ", "tính từ 0 · ")) + JP("営業 ", "kinh doanh ") + yenS(t.hoat_dong) + JP("・財務 ", " · vốn/vay ") + yenS(t.tai_chinh)))}
+    return head + vonChiTieu(vl.list) + `<div class="kpis">${kpi(J("現預金（推定）", "Tiền ước tính"), yenS(t.tien), esc((t.neo ? JP("残高 ", "neo ") + t.neo + " · " : JP("0から推計 · ", "tính từ 0 · ")) + JP("営業 ", "kinh doanh ") + yenS(t.hoat_dong) + JP("・財務 ", " · vốn/vay ") + yenS(t.tai_chinh)))}
       ${kpi(J("自己資本比率（推定）", "Tỉ lệ vốn chủ (ước tính)"), t.ty_le_von + "%", esc(JP("実質自己資本比率（参考・役員借入含む） ", "実質自己資本比率 (tham khảo, coi vay GĐ là vốn): ") + t.ty_le_von_tham_khao + "%"))}
       ${kpi("Runway", t.runway == null ? "∞" : t.runway + JP("か月", " tháng"), "", t.runway != null && t.runway < 6 ? "var(--bad)" : "")}${kpi("DSCR", t.dscr == null ? "—" : t.dscr + "x", esc(JP("12か月の返済 ", "trả 12 tháng tới ") + yen(t.goc12 + t.lai12)))}</div>
      <div class="card"><h2>${esc(JP("借入金", "Khoản vay"))}</h2>${t.vay.length ? `<div class="scroll"><table class="tbl"><tr><th>${esc(JP("借入先", "Khoản"))}</th><th class="r">${esc(JP("残高", "Dư nợ"))}</th><th class="r">${esc(JP("金利", "Lãi"))}</th><th class="r">${esc(JP("月返済", "Trả/tháng"))}</th><th>${esc(JP("期限", "Hạn"))}</th></tr>
@@ -1780,6 +1780,19 @@ M.taichinh = async p => {
    <div class="card"><h2>${esc(JP("税理士の確認", "税理士 xác nhận"))}</h2>${fld(J("確認内容（例：○○税理士 12/5 確認）", "Ghi xác nhận (vd. 税理士 ○○ xác nhận ngày …)"), "xac_nhan", "")}<div class="hint">${esc(JP("税率や方式を変えると確認は外れます。", "Đổi thuế suất / cách tính thì dấu xác nhận tự bỏ."))}</div></div>
    <div class="err" id="fErr"></div><button class="btn block">${B("save")}</button></form>`;
 };
+/* Bản 35: bảng chi tiêu & số tiền còn dư (như bảng Excel của giám đốc) – lấy thẳng từ sổ nguồn vốn, gom theo "Nhóm". Vốn = mọi khoản tiền vào; chi = mọi khoản tiền ra. */
+function vonChiTieu(list){ const vao = list.filter(x => TCVAO(x.loai)), ra = list.filter(x => !TCVAO(x.loai)); if (!list.length) return "";
+  const tv = vao.reduce((s, x) => s + x.so_tien, 0), tr = ra.reduce((s, x) => s + x.so_tien, 0), con = tv - tr, man = v => (Math.round(v / 1000) / 10).toLocaleString("ja-JP") + " man";
+  const nh = {}; ra.forEach(x => { const k = x.nhom || JP("その他", "Khác"); (nh[k] = nh[k] || []).push(x); }); const ks = Object.keys(nh).sort();
+  const dong = x => `<tr data-fid="${esc(x.id)}" data-von="${esc(x.id)}" style="cursor:pointer"><td>${esc(x.nguon || vonL(x.loai))}${x.loai === "khac_ra" ? ` <span class="chip">${esc(JP("保証金", "cọc"))}</span>` : ""}${x.ghi_chu ? `<div class="hint" style="white-space:normal">${esc(x.ghi_chu)}</div>` : ""}</td><td class="r">${yen(x.so_tien)}</td><td class="r hint">${man(x.so_tien)}</td></tr>`;
+  return `<div class="card"><h2>${esc(JP("支出と残高", "Chi tiêu & số tiền còn dư"))}</h2>
+   <div class="kpis" style="margin:0 0 10px">${[[JP("資金（入金計）", "Vốn (tổng tiền vào)"), tv], [JP("支出合計", "Tổng chi"), tr], [JP("残り", "Còn dư"), con]].map(k => `<div class="kpi"><div class="l">${esc(k[0])}</div><div class="v num" style="${k[1] < 0 ? "color:var(--bad)" : ""}">${yenS(k[1])}</div><div class="s">${esc(man(k[1]))}</div></div>`).join("")}
+    <div class="kpi"><div class="l">${esc(JP("資金の使用率", "Tỉ lệ vốn đã dùng"))}</div><div class="v">${tv ? Math.round(tr / tv * 1000) / 10 + "%" : "—"}</div></div></div>
+   ${vao.map(x => `<div class="d">＋ ${esc(x.nguon || vonL(x.loai))} · ${esc(x.ngay)} · <b>${yen(x.so_tien)}</b></div>`).join("")}
+   <div class="scroll" style="margin-top:8px"><table class="tbl">${ks.map(k => { const s = nh[k].reduce((a, x) => a + x.so_tien, 0);
+     return `<tr><th colspan="3" style="background:var(--bg)">${esc(k)}</th></tr>${nh[k].map(dong).join("")}<tr><td><b>${esc(JP("小計", "Tiểu tổng"))}</b></td><td class="r"><b>${yen(s)}</b></td><td class="r hint">${man(s)}</td></tr>`; }).join("")}
+    <tr><td><b>${esc(JP("合計", "TỔNG CHI PHÍ"))}</b></td><td class="r"><b>${yen(tr)}</b></td><td class="r hint">${man(tr)}</td></tr></table></div>
+   <div class="hint">${esc(JP("行をタップして修正。追加は下の「資金台帳」＋。", "Bấm một dòng để sửa; thêm khoản mới ở \"Sổ nguồn vốn\" bên dưới (chọn Nhóm)."))}</div></div>`; }
 const TCVAO = k => ["gop_von", "von_noi_bo", "vay_gd", "vay_nh", "khac_vao"].indexOf(k) >= 0;
 FORMS.fTc = async (f, d, btn) => { const num = x => x === "" || x == null ? "" : Number(String(x).replace(/[^\d.-]/g, "")), r = {};
   Object.keys(d).filter(k => k.indexOf("r_") === 0).forEach(k => { const key = k.slice(2), x = num(d[k]); if (x !== "") r[key] = ["kintou", "boei_tru"].indexOf(key) >= 0 ? Math.round(x) : Math.round(x * 100); });
@@ -1787,9 +1800,10 @@ FORMS.fTc = async (f, d, btn) => { const num = x => x === "" || x == null ? "" :
     lo_chuyen: num(d.lo_chuyen), kaigyo: d.kaigyo, da_de_danh: num(d.da_de_danh), da_nop_tg: num(d.da_nop_tg), shogaku_han: num(d.shogaku_han), ngay_tra_luong: num(d.ngay_tra_luong), so_du: num(d.so_du), so_du_ngay: d.so_du_ngay, r, hieu_luc: d.hieu_luc, nguon: d.nguon };
   if (d.xac_nhan && d.xac_nhan.trim()) body.xac_nhan = d.xac_nhan.trim();
   const res = await busy(btn, () => api("tc_settings_save", body, newRk())); if (!res.ok) return $("#fErr").textContent = errText(res); toast(P("saved")); location.hash = "#/m/taichinh/tong"; render(); };
-function vonForm(x){ x = x || {}; const ts = x.tai_san || {}, l = x.loai || "gop_von";
+function vonForm(x){ x = x || {}; const ts = x.tai_san || {}, l = x.loai || "gop_von"; setTimeout(() => { const i = document.querySelector('#fVon [name="nhom"]'); if (i) i.setAttribute("list", "dsNhom"); }, 0);
   sheet(`<h2>${esc(JP("資金台帳", "Sổ nguồn vốn"))} ${esc(x.id || "")}</h2><form id="fVon"><input type="hidden" name="id" value="${esc(x.id || "")}">
    ${fld(J("種類", "Loại"), "loai", l, { sel: Object.keys(VONL).map(k => [k, vonL(k)]) })}<div class="grid g2">${fld(B("date"), "ngay", x.ngay || today(), { type: "date" })}${fld(B("amount"), "so_tien", x.so_tien || "", { num: 1, req: 1 })}</div>
+   ${fld(J("グループ（支出の分類）", "Nhóm (vd. 1. Pháp lý, 2. Mặt bằng, 3. Setup quán)"), "nhom", x.nhom || "", { ph: JP("例：2. 物件", "VD: 3. Setup quán") })}<datalist id="dsNhom">${Array.from(new Set((window._von || []).map(v => v.nhom).filter(Boolean))).map(v => `<option value="${esc(v)}">`).join("")}</datalist>
    ${fld(J("相手・内容", "Nguồn / nội dung"), "nguon", x.nguon || "", { ph: JP("例：日本政策金融公庫", "VD: 日本政策金融公庫, công ty, giám đốc…") })}${fld(J("借入の名前（返済時は同じ名前）", "Tên khoản vay (trả gốc/lãi chọn đúng tên)"), "khoan", x.khoan || "", { ph: "VAY-1" })}
    <div class="grid g2">${fld(J("年利（%）", "Lãi suất/năm (%)"), "lai", x.lai_bp == null ? "" : x.lai_bp / 100)}${fld(J("毎月の元金返済", "Trả gốc mỗi tháng"), "tra_thang", x.tra_thang || "", { num: 1 })}${fld(J("返済開始", "Bắt đầu trả"), "bat_dau_tra", x.bat_dau_tra || "", { type: "date" })}${fld(J("最終期限", "Hạn cuối"), "han", x.han || "", { type: "date" })}${fld(J("返済方法", "Cách trả"), "cach_tra", x.cach_tra || "deu", { sel: [["deu", JP("毎月元金均等", "Trả gốc đều mỗi tháng")], ["cuoi", JP("期日一括返済", "Trả hết khi đáo hạn")]] })}${fld(J("経費に入力済みならその番号", "Đã nhập ở Chi phí? ghi mã (E-…)"), "cp_id", x.cp_id || "", { ph: "E-00012" })}</div>
    <div class="grid g2">${fld(J("消費税", "Thuế (thiết bị, 開業費)"), "thue", String(x.thue_bp == null ? 1000 : x.thue_bp), { sel: [["1000", JP("税込10%", "Gồm 10%")], ["0", JP("非課税・対象外", "Không thuế")]] })}${fld(J("インボイス", "Hóa đơn インボイス"), "invoice", String(x.invoice !== false), { sel: [["true", JP("登録事業者（T番号あり）", "Bên bán có số đăng ký (T…)")], ["false", JP("未登録（控除は経過措置）", "Chưa đăng ký (chỉ khấu trừ 70–80%)")]] })}${fld(J("資産名", "Tên tài sản"), "ts_ten", ts.ten || "")}
@@ -1798,7 +1812,7 @@ function vonForm(x){ x = x || {}; const ts = x.tai_san || {}, l = x.loai || "gop
    ${fld(B("note"), "ghi_chu", x.ghi_chu || "")}${x.id ? fld(B("reason") + " *", "ly_do", "", { req: 1 }) + `<label class="row" style="gap:8px;margin-top:8px"><input type="checkbox" name="huy"> ${esc(JP("この記録を取り消す", "Hủy dòng này"))}</label>` : ""}
    <div class="err" id="fErr"></div><button class="btn block" style="margin-top:10px">${B("save")}</button></form>`); }
 FORMS.fVon = async (f, d, btn) => { const n = x => x === "" || x == null ? "" : Number(String(x).replace(/[^\d.-]/g, ""));
-  const body = { id: d.id || undefined, loai: d.loai, ngay: d.ngay, so_tien: n(d.so_tien), nguon: d.nguon, khoan: d.khoan, lai_bp: d.lai === "" ? "" : Math.round(n(d.lai) * 100), tra_thang: n(d.tra_thang), bat_dau_tra: d.bat_dau_tra, han: d.han, cach_tra: d.cach_tra, cp_id: d.cp_id || undefined,
+  const body = { id: d.id || undefined, loai: d.loai, ngay: d.ngay, so_tien: n(d.so_tien), nhom: d.nhom, nguon: d.nguon, khoan: d.khoan, lai_bp: d.lai === "" ? "" : Math.round(n(d.lai) * 100), tra_thang: n(d.tra_thang), bat_dau_tra: d.bat_dau_tra, han: d.han, cach_tra: d.cach_tra, cp_id: d.cp_id || undefined,
     thue_bp: Number(d.thue), gom_thue: true, invoice: d.invoice !== "false", tai_san: { ten: d.ts_ten, kieu: d.ts_kieu, nam: n(d.ts_nam), ngay_dung: d.ts_ngay }, ghi_chu: d.ghi_chu, ly_do: d.ly_do, huy: !!d.huy };
   const r = await busy(btn, () => api("von_save", body, newRk())); if (!r.ok) return $("#fErr").textContent = errText(r); closeSheet(); toast(P("saved")); render(); };
 document.addEventListener("click", async e => {
