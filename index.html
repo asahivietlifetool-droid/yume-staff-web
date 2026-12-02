@@ -3,7 +3,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="yume-build" content="7e38f13d">
+<meta name="yume-build" content="54330c26">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://yumebeautyspa.com; font-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; worker-src 'self'; manifest-src 'self'">
 <meta name="referrer" content="same-origin">
 <script>if (window.top !== window.self) { try { window.top.location.replace(window.self.location.href); } catch (e) { document.documentElement.style.display = "none"; } }</script>
@@ -383,12 +383,32 @@ function setWM(Mn){ try { WM = webMeta(Mn); localStorage.setItem("yume_wm3", JSO
 let LANG = (() => { try { const v = localStorage.getItem("yume_lang"); if (/^(ja|vi|jv)$/.test(v || "")) return v; const s = localStorage.getItem("yume_sub"); return s === "0" ? "ja" : s === "1" ? "jv" : ""; } catch (e) { return ""; } })();
 let sub = LANG === "jv"; // ja = chỉ tiếng Nhật · vi = chỉ tiếng Việt · jv = Nhật to + Việt nhỏ
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const pair = k => I[k] || ERR[k] || CAT[k] || [k, k];
+/* Bản 39+ – thuật ngữ (giám đốc 2/12: "sợ nhân viên Việt đọc không hiểu. Tiếng Anh コース cũng được nhưng nên có kèm giải thích tiếng Việt").
+   Phần tiếng Việt giữ nguyên chữ gốc (Nhật / Anh) và tự thêm giải thích ngắn trong ngoặc ở lần xuất hiện đầu của mỗi câu.
+   Bỏ qua khi chữ gốc đã nằm trong ngoặc, đã có ngoặc giải thích ngay sau, hoặc câu đã có lời giải thích. Từ dài đặt trước từ ngắn. */
+const GLOSS = [["フェイシャル5回コース", "gói da mặt 5 lần"], ["12回コース", "gói 12 lần"], ["6回コース", "gói 6 lần"], ["1年プラン", "gói 1 năm"],
+  ["特定商取引法", "luật bán gói dài hạn"], ["特商法", "luật bán gói dài hạn"], ["概要書面", "giấy tóm tắt trước khi ký"], ["契約書面", "giấy hợp đồng sau khi ký"],
+  ["クーリング・オフ", "hủy không cần lý do"], ["前受金保全: なし", "không có bảo lãnh tiền trả trước"], ["前受金", "tiền khách trả trước"], ["店頭価格", "giá báo tại quán"],
+  ["Airペイ", "máy quẹt thẻ"], ["AirPAY", "máy quẹt thẻ"], ["社労士", "chuyên gia lao động – bảo hiểm"], ["税理士", "kế toán thuế"],
+  ["業務委託", "hợp đồng dịch vụ, không phải nhân viên"], ["36協定", "thỏa thuận làm thêm giờ"], ["中間納付", "tạm nộp thuế giữa kỳ"], ["開業費", "chi phí khai trương"],
+  ["合同会社", "công ty của tiệm"], ["日本政策金融公庫", "ngân hàng chính sách Nhật"], ["公庫", "ngân hàng chính sách Nhật"], ["インボイス", "hóa đơn có mã đăng ký thuế"], ["Invoice", "hóa đơn có mã đăng ký thuế"],
+  ["簡易課税", "khai thuế giản lược"], ["原則課税", "khai thuế thông thường"], ["2割特例", "chỉ nộp 20% thuế thu"], ["少額", "tài sản giá trị nhỏ"], ["一括", "khấu hao gộp 3 năm"],
+  ["地方法人税", "thuế DN địa phương"], ["特別法人事業税", "thuế sự nghiệp đặc biệt"], ["均等割", "phần thuế cố định hằng năm"], ["法人税", "thuế doanh nghiệp"], ["消費税", "thuế tiêu dùng"],
+  ["雑収入", "thu khác"], ["雑損失", "lỗ khác"], ["実質自己資本比率", "tỷ lệ vốn chủ thực"], ["REV", "bản sửa"], ["Runway", "số tháng tiền còn đủ chi"], ["DSCR", "khả năng trả nợ"],
+  ["KPI", "chỉ số mục tiêu"], ["AI agent", "trợ lý AI tự động"], ["Apps Script", "máy chủ của app"]];
+const GL_W = /[A-Za-z0-9\u3040-\u30ff\u3400-\u9fff]/;
+function gl(s){ if (!s || typeof s !== "string") return s; let o = s;
+  for (const [t, g] of GLOSS) { const i = o.indexOf(t); if (i < 0) continue; const pre = o.charAt(i - 1), aft = o.slice(i + t.length);
+    if ((pre && GL_W.test(pre)) || GL_W.test(aft.charAt(0)) || pre === "(" || pre === "（" || /^\s*[(（]/.test(aft) || o.toLowerCase().indexOf(g.toLowerCase()) >= 0) continue;
+    o = o.slice(0, i + t.length) + " (" + g + ")" + aft; }
+  return o; }
+const GV = s => LANG === "ja" ? s : gl(s); // dữ liệu (mô tả gói…) hiện kèm giải thích khi xem tiếng Việt
+const pair = k => { const p = I[k] || ERR[k] || CAT[k] || [k, k]; return [p[0], gl(p[1])]; };
 const vs = v => sub && v ? `<span class="vi">${esc(v)}</span>` : "";
 const B = k => { const p = pair(k); if (LANG === "vi") return esc(p[1]); return esc(p[0]) + (p[1] !== p[0] ? vs(p[1]) : ""); };   // nhãn HTML: JA to + VI nhỏ
 const P = k => { const p = pair(k); return LANG === "vi" ? p[1] : sub && p[1] !== p[0] ? p[0] + " / " + p[1] : p[0]; }; // chữ thường (thuộc tính, thông báo, lựa chọn)
-const J = (ja, vi) => LANG === "vi" ? esc(vi || ja) : esc(ja) + (vi && vi !== ja ? vs(vi) : "");
-const JP = (ja, vi) => LANG === "vi" ? (vi || ja) : sub && vi && vi !== ja ? ja + " / " + vi : ja;
+const J = (ja, vi) => LANG === "vi" ? esc(gl(vi || ja)) : esc(ja) + (vi && vi !== ja ? vs(gl(vi)) : "");
+const JP = (ja, vi) => LANG === "vi" ? gl(vi || ja) : sub && vi && vi !== ja ? ja + " / " + gl(vi) : ja;
 const CJ = c => J((CAT[c] || [c])[0], (CAT[c] || [c, c])[1]);
 const yen = n => n == null || n === "" ? "—" : "¥" + Number(n).toLocaleString("ja-JP");
 const $ = s => document.querySelector(s);
@@ -977,7 +997,7 @@ async function pkgPick(){
 }
 function pkgPickList(q){ q = String(q || "").toLowerCase().trim(); const td = today();
   const L = (window._pka || []).filter(p => !q || ((p.khach || "") + " " + p.mo_ta + " " + (p.ma_dv || codeOf(p.menu_id)) + " " + p.pkg_id).toLowerCase().indexOf(q) >= 0);
-  return L.map(p => { const w = pkgWarn(p, td); return `<div class="li"><div class="m"><div class="t" style="white-space:normal">${pCode(p)}${esc(p.mo_ta)} <span class="hint">${esc(p.khach || "")}</span></div>
+  return L.map(p => { const w = pkgWarn(p, td); return `<div class="li"><div class="m"><div class="t" style="white-space:normal">${pCode(p)}${esc(GV(p.mo_ta))} <span class="hint">${esc(p.khach || "")}</span></div>
     <div class="d">${esc(p.pkg_id)} · ${esc(JP("利用", "đã dùng"))} ${p.da_dung}/${p.so_buoi}${p.ket_thuc ? " · " + esc(JP("期限", "hạn")) + " " + esc(p.ket_thuc) : ""}${p.lan_cuoi ? " · " + esc(JP("前回", "lần trước")) + " " + esc(p.lan_cuoi) : ""}</div>${w ? `<div class="hint" style="color:var(--warn);white-space:normal">⚠ ${esc(w)}</div>` : ""}</div>
     ${p.het_han ? `<span class="chip bad">${J("期限切れ", "Hết hạn")}</span>` : `<button type="button" class="btn sm" data-pkadd="${esc(p.pkg_id)}">${B("add")}</button>`}</div>`; }).join("")
     || `<div class="empty">${q ? "—" : J("利用できるコースはありません", "Không có gói nào còn buổi")}</div>`; }
@@ -1553,7 +1573,7 @@ const DOW = [["日","CN"],["月","T2"],["火","T3"],["水","T4"],["木","T5"],["
 const addD = (ymd, n) => new Date(Date.parse(ymd + "T00:00:00Z") + n * 864e5).toISOString().slice(0, 10);
 const dowOf = ymd => new Date(ymd + "T00:00:00Z").getUTCDay();
 const mdL = ymd => (+ymd.slice(5, 7)) + "/" + (+ymd.slice(8, 10)) + " (" + JP(DOW[dowOf(ymd)][0], DOW[dowOf(ymd)][1]) + ")";
-const CBK = { thieu_nghi: ["休憩不足（6時間超→45分、8時間超→60分）", "Thiếu giờ nghỉ (>6 giờ → 45 phút, >8 giờ → 60 phút)"], qua_8h: ["1日8時間超（36協定が必要）", "Quá 8 giờ/ngày (cần thỏa thuận 36協定)"],
+const CBK = { thieu_nghi: ["休憩不足（6時間超→45分、8時間超→60分）", "Thiếu giờ nghỉ (>6 giờ → 45 phút, >8 giờ → 60 phút)"], qua_8h: ["1日8時間超（36協定が必要）", "Quá 8 giờ/ngày (cần ký 36協定)"],
   qua_40h: ["週40時間超（日〜土）", "Quá 40 giờ/tuần (CN–T7)"], khong_ngay_nghi: ["週に休日がありません", "Cả tuần không có ngày nghỉ"],
   ho_so_chan: ["プロフィール上シフト不可：オーナーが確認", "Hồ sơ không cho phép xếp ca – chủ kiểm tab HoSoNhanVien"], gioi_han: ["労働時間の上限超過（連続7日・他社分含む）", "Vượt giới hạn giờ theo hồ sơ (7 ngày liên tiếp, cộng nơi khác)"],
   gioi_han_chua_ro: ["上限超過の可能性（プロフィール未確認）", "Có thể vượt giới hạn giờ – hồ sơ chưa đủ, chủ kiểm"], gioi_han_ngay: ["1日の上限超過", "Vượt giới hạn giờ/ngày"], khong_ai: ["出勤者なし（定休日なら無視）", "Không ai làm (bỏ qua nếu tiệm nghỉ)"] };
@@ -2043,7 +2063,7 @@ M.taichinh = async p => {
      <div class="card"><h2>${esc(JP("通期の見込（3シナリオ）", "Dự báo cả kỳ – 3 kịch bản"))}</h2><div class="hint">${esc(r.du_bao.nguon === "ke_hoach" ? JP("残り", "Còn ") + r.du_bao.so_thang + JP("か月は計画値: 売上 ", " tháng theo KẾ HOẠCH: doanh thu ") + yen(r.du_bao.dt_thang) + JP("・費用 ", " · chi phí ") + yen(r.du_bao.cp_thang) + JP("/月", "/tháng") : r.du_bao.nguon === "tb3" ? JP("直近3か月の平均で推計", "Còn lại tính theo trung bình 3 tháng gần nhất") + " (" + yen(r.du_bao.dt_thang) + " / " + yen(r.du_bao.cp_thang) + ")" : JP("データ不足：「設定」で月の計画を入力してください", "Chưa đủ số liệu: nhập kế hoạch tháng ở tab Cài đặt"))}</div>
       <div class="scroll"><table class="tbl"><tr><th></th>${r.kich_ban.map(k => `<th class="r">${esc({ thap: JP("低", "Thấp"), co_so: JP("標準", "Cơ sở"), cao: JP("高", "Cao") }[k.ten])} (${k.he_so / 100}%)</th>`).join("")}</tr>
        <tr><td>${esc(JP("税引前利益", "LN trước thuế"))}</td>${r.kich_ban.map(k => `<td class="r">${yenS(k.ln)}</td>`).join("")}</tr>
-       <tr><td>${esc(JP("消費税差額の調整（雑収入/雑損失）", "Điều chỉnh chênh lệch 消費税 (雑収入/雑損失)"))}</td>${r.kich_ban.map(() => `<td class="r">${yenS(r.dc_td)}</td>`).join("")}</tr>
+       <tr><td>${esc(JP("消費税差額の調整（雑収入/雑損失）", "Điều chỉnh chênh lệch 消費税 – ghi vào thu / lỗ lặt vặt (雑収入/雑損失)"))}</td>${r.kich_ban.map(() => `<td class="r">${yenS(r.dc_td)}</td>`).join("")}</tr>
        <tr><td>${esc(JP("課税所得", "Thu nhập chịu thuế"))}</td>${r.kich_ban.map(k => `<td class="r">${yen(k.thu_nhap)}</td>`).join("")}</tr>
        <tr><td><b>${esc(JP("法人税等", "Thuế DN"))}</b></td>${r.kich_ban.map(k => `<td class="r"><b>${yen(k.thue.tong)}</b><div class="hint">${k.thue.ty_le}%</div></td>`).join("")}</tr></table></div></div>
      <div class="card"><h2>${esc(JP("法人税等の内訳（標準）", "Chi tiết thuế DN (cơ sở)"))}</h2>${[["法人税", "Thuế DN quốc gia (法人税)", T.hojin], ["地方法人税", "地方法人税", T.chiho], ["防衛特別法人税", "Thuế quốc phòng (防衛特別法人税)", T.boei], ["法人住民税（均等割含む）", "Thuế cư trú DN (gồm 均等割 " + yen(T.kintou) + ")", T.jumin], ["法人事業税", "Thuế sự nghiệp (事業税)", T.jigyo], ["特別法人事業税", "特別法人事業税", T.tokubetsu]].map(x => `<div class="li" style="min-height:40px"><div class="m">${esc(JP(x[0], x[1]))}</div><span class="money">${yen(x[2])}</span></div>`).join("")}</div>
@@ -2167,7 +2187,7 @@ function blForm(cha, kenh){ const c = cha ? BL.list.filter(x => x.id === cha)[0]
    ${fld(J("種類", "Loại"), "loai", c && !ai ? "nhan_xet" : "hoi_ai", { sel: [["nhan_xet", JP("コメント・メモ", "Nhận xét / lời nhắn")], ["chien_thuat", JP("戦術（担当・期限）", "Chiến thuật (người làm, hạn)")], ["hoi_ai", JP("AIに質問・依頼", "Hỏi / giao việc cho AI")]] })}</div>
    ${fld(J("内容", "Nội dung"), "noi_dung", "", { area: 1 })}
    <div class="grid g2">${fld(J("担当", "Giao cho"), "giao", c && ai ? c.tac_gia.slice(3) : "A2", { sel: [["", "—"], ["A2", JP(BLAI.A2[0], BLAI.A2[1])], ["A3", JP(BLAI.A3[0], BLAI.A3[1])], ["A4", JP(BLAI.A4[0], BLAI.A4[1])], ["QL", JP("店長", "Quản lý")], ["CHU", JP("自分", "Tôi")]].concat(so) })}
-   ${fld(J("期限", "Hạn"), "han", "", { type: "date" })}</div>${fld(J("目標KPI", "KPI mục tiêu"), "kpi", "", { ph: JP("例：ルート検索 +15%", "VD: chỉ đường +15%") })}
+   ${fld(J("期限", "Hạn"), "han", "", { type: "date" })}</div>${fld(J("目標KPI", "Chỉ số mục tiêu (KPI)"), "kpi", "", { ph: JP("例：ルート検索 +15%", "VD: chỉ đường +15%") })}
    <div class="err" id="fErr"></div><button class="btn block" style="margin-top:10px">${B("save")}</button></form>`); ensureHome().catch(() => {}); }
 FORMS.fBl = async (f, d, btn) => { const r = await busy(btn, () => api("bl_save", { cha: d.cha || undefined, kenh: d.kenh, loai: d.loai, noi_dung: d.noi_dung, giao: d.giao, han: d.han, kpi: d.kpi }, newRk()));
   if (!r.ok) return $("#fErr").textContent = errText(r); closeSheet(); toast(d.loai === "hoi_ai" ? JP("AIへ送信しました（今夜回答）", "Đã gửi cho AI – AI trả lời tối nay") : P("saved")); BL.list = null; blLoad(); };
@@ -2276,8 +2296,8 @@ M.pkg = async p => {
     body = `${r.srv >= 39 ? "" : `<div class="flag b" style="display:block;margin-bottom:10px;padding:8px 10px">${r.srv >= 38 ? J("サーバー（Apps Script）がバージョン39未満のため、12回コース・フェイシャル5回コースは種類「その他」で保存されます（回数・金額・期限は保存されます）。オーナーがApps Scriptを更新してください。", "Máy chủ Apps Script chưa lên bản 39: gói 12 lần và facial 5 lần lưu với loại \"Khác\" (số lần, giá, hạn vẫn lưu đúng). Giám đốc cần triển khai Apps Script bản mới.") : J("サーバー（Apps Script）がバージョン38未満のため、コース種類・書面交付日・保護者などの新しい項目はまだ保存されません。オーナーがApps Scriptを更新してください。", "Máy chủ Apps Script chưa lên bản 38: các ô mới (loại gói, ngày đưa giấy, phụ huynh…) chưa lưu được. Giám đốc cần triển khai Apps Script bản mới.")}</div>`}
     <div class="row" style="margin-bottom:8px"><span class="hint">${J("6回・12回コース、フェイシャル5回コース、1年プラン、店頭価格コース。前払いはAirペイ不可。", "Gói 6 lần, 12 lần, facial 5 lần, 1年プラン, gói giá tại quán. Không thu trước qua Airペイ.")}</span><span class="sp"></span><button class="btn sm" data-pk="">＋ ${B("new_")}</button></div>
     ${r.list.map(x => { const used = x.da_dung_hl != null ? x.da_dung_hl : x.da_dung, co = x.co || pkFlags(x, used, td);
-      return `<div class="li" data-fid="${esc(x.pkg_id)}" style="flex-wrap:wrap"><div class="m" style="min-width:220px"><div class="t" style="white-space:normal">${pCode(x)}${esc(x.mo_ta)} <span class="hint">${esc(x.khach || "")}</span></div>
-      <div class="d" style="white-space:normal">${esc(x.pkg_id)}${x.loai_goi && PKS[x.loai_goi] ? " · " + esc(PKS[x.loai_goi]) : ""} · ${yen(x.gia_gom_thue)} · ${esc(P("recv"))} ${yen(x.da_thu)} · ${esc(JP("利用", "đã dùng"))} ${used}/${x.so_buoi}${x.ket_thuc ? " · " + esc(JP("期限", "hạn")) + " " + esc(x.ket_thuc) : ""} · ${esc(x.ten_chot)}</div>
+      return `<div class="li" data-fid="${esc(x.pkg_id)}" style="flex-wrap:wrap"><div class="m" style="min-width:220px"><div class="t" style="white-space:normal">${pCode(x)}${esc(GV(x.mo_ta))} <span class="hint">${esc(x.khach || "")}</span></div>
+      <div class="d" style="white-space:normal">${esc(x.pkg_id)}${x.loai_goi && PKS[x.loai_goi] ? " · " + esc(JP(PKS[x.loai_goi], PKSV[x.loai_goi])) : ""} · ${yen(x.gia_gom_thue)} · ${esc(P("recv"))} ${yen(x.da_thu)} · ${esc(JP("利用", "đã dùng"))} ${used}/${x.so_buoi}${x.ket_thuc ? " · " + esc(JP("期限", "hạn")) + " " + esc(x.ket_thuc) : ""} · ${esc(x.ten_chot)}</div>
       ${co.length || (x.tokusho != null ? x.tokusho : pkTok(x)) ? `<div style="margin-top:3px">${(x.tokusho != null ? x.tokusho : pkTok(x)) ? `<span class="chip info">${J("特商法対象", "Diện 特商法")}</span> ` : ""}${co.map(f => pkFlagChip(f, x)).join(" ")}</div>` : ""}</div>
      <span class="chip ${x.trang_thai === "SIGNED" ? "ok" : x.trang_thai === "CANCELLED" ? "bad" : ""}">${B(x.trang_thai)}</span>${x.trang_thai === "SIGNED" ? `<button class="btn soft sm" data-pay="${esc(x.pkg_id)}">＋¥</button><button class="btn ghost sm" data-pkcancel="${esc(x.pkg_id)}">${J("解約", "Hủy gói")}</button>` : ""}${x.trang_thai !== "CANCELLED" ? `<button class="btn ghost sm" data-pk="${esc(x.pkg_id)}">${B("edit")}</button>` : ""}</div>`; }).join("") || `<div class="empty">—</div>`}`; }
   return `<h1>${B("pkg")}</h1><div class="tabs"><button class="${tab === "list" ? "on" : ""}" data-go="#/m/pkg/list">${J("契約", "Hợp đồng")}</button>${can("comp_view") ? `<button class="${tab === "hh" ? "on" : ""}" data-go="#/m/pkg/hh">${J("成約手当", "Hoa hồng")}</button>` : ""}</div><div class="card">${body}</div>`;
@@ -2325,6 +2345,7 @@ const PK_OFF = { WAX5: true };
 const PKC = { SIX: { key: "six", pay: 5, n: 6, mo: 12, vi: "Gói 6 lần" }, TWELVE: { key: "twelve", pay: 9, n: 12, mo: 24, vi: "Gói 12 lần" }, FIVE: { key: "five", pay: 4, n: 5, mo: 6, vi: "Facial 5 lần" } };
 const PKM = { SIX: 12, TWELVE: 24, FIVE: 6, YEAR: 12, WAX5: 12 }; // số tháng dùng → tự tính hạn
 const PKS = { SIX: "6回コース", TWELVE: "12回コース", FIVE: "フェイシャル5回コース", YEAR: "1年プラン", WAX5: "WAX 5回", ASK: "店頭価格コース", OTHER: "" };
+const PKSV = { SIX: "Gói 6 lần", TWELVE: "Gói 12 lần", FIVE: "Gói da mặt 5 lần", YEAR: "1年プラン", WAX5: "Wax 5 lần", ASK: "Gói giá tại quán", OTHER: "" };
 const PKF = { tokusho_docs: ["bad", "特商法の書面 交付日未入力", "Chưa ghi ngày đưa giấy 特商法"], parent_consent: ["bad", "保護者の同意書 未", "Chưa có giấy đồng ý phụ huynh"],
   expired: ["warn", "有効期限切れ", "Hết hạn dùng"], cooling_off: ["info", "クーリング・オフ中", "Trong hạn hủy"] };
 const pkFlagChip = (f, x) => { const z = PKF[f]; return z ? `<span class="chip ${z[0]}">${J(z[1], z[2])}${f === "cooling_off" && x.het_huy ? " 〜" + esc(x.het_huy) : ""}</span>` : ""; };
@@ -2370,7 +2391,7 @@ function pkCalc(f, ch){ if (!f || !S.home) return; const g = n => f.elements[n],
   f._ky = v("ngay_ky"); set("het_huy", v("ngay_hd") ? plusDays(v("ngay_hd"), 7) : f._hh0); // ngày nhận 契約書面 = ngày 1 → hết ngày thứ 8
   const x = { gia_gom_thue: intOr(v("gia_gom_thue")) || 0, so_buoi: intOr(v("so_buoi")) || 0, ngay_ky: v("ngay_ky"), bat_dau: v("bat_dau"), ket_thuc: v("ket_thuc"), ngay_khai_yeu: v("ngay_khai_yeu"), ngay_hd: v("ngay_hd") };
   const w = [], tok = pkTok(x);
-  if (tok) { w.push(["i", JP("特定商取引法の対象（総額5万円超・期間1か月超）：契約前に概要書面、契約後すぐに契約書面を交付。前受金保全措置：なし", "Thuộc diện 特商法 (trên ¥50,000 và trên 1 tháng): đưa 概要書面 trước khi ký, 契約書面 ngay sau khi ký. 前受金保全: なし")]);
+  if (tok) { w.push(["i", JP("特定商取引法の対象（総額5万円超・期間1か月超）：契約前に概要書面、契約後すぐに契約書面を交付。前受金保全措置：なし", "Thuộc diện 特商法 vì trên ¥50,000 và trên 1 tháng: đưa 概要書面 trước khi ký, 契約書面 ngay sau khi ký. 前受金保全: なし")]);
     if (!x.ngay_khai_yeu) w.push(["b", JP("概要書面の交付日が未入力", "Chưa ghi ngày đưa 概要書面")]);
     if (!x.ngay_hd) w.push(["b", JP("契約書面の交付日が未入力（クーリング・オフ期間がまだ始まっていません）", "Chưa ghi ngày đưa 契約書面 (thời hạn hủy chưa bắt đầu)")]); }
   if (x.ngay_khai_yeu && x.ngay_ky && x.ngay_khai_yeu > x.ngay_ky) w.push(["b", JP("概要書面は契約日まで（当日可）に交付", "概要書面 phải đưa trước hoặc trong ngày ký")]);
@@ -2397,7 +2418,7 @@ function pkCancelSheet(x){ if (!x) return; const td = (window._pk && window._pk.
   const tx = h.kieu === "cooling_off"
     ? J("クーリング・オフ期間内" + (x.het_huy ? "（〜" + x.het_huy + "）" : "（契約書面が未交付）") + "：受取額を全額返金します。施術済みの回の料金も請求できません。", "Trong thời hạn hủy クーリング・オフ" + (x.het_huy ? " (đến " + x.het_huy + ")" : " (chưa đưa 契約書面)") + ": hoàn toàn bộ tiền đã nhận, không thu tiền các buổi đã làm.")
     : J("中途解約：受取額 " + yen(x.da_thu) + " −（" + yen(x.gia_gom_thue) + " ÷ " + n + "回）× 利用 " + used + "回 ＝ 返金 " + yen(h.so_tien) + "（解約手数料なし）", "Hủy giữa chừng: đã nhận " + yen(x.da_thu) + " − (" + yen(x.gia_gom_thue) + " ÷ " + n + " lần) × " + used + " lần đã dùng = hoàn " + yen(h.so_tien) + " (không phí hủy)");
-  sheet(`<h2>${J("解約・返金", "Hủy gói · hoàn tiền")} · ${esc(x.pkg_id)}</h2><div class="hint">${pCode(x)}${esc(x.mo_ta)} · ${esc(x.khach || "")}</div>
+  sheet(`<h2>${J("解約・返金", "Hủy gói · hoàn tiền")} · ${esc(x.pkg_id)}</h2><div class="hint">${pCode(x)}${esc(GV(x.mo_ta))} · ${esc(x.khach || "")}</div>
    <table class="tbl" style="margin-top:8px"><tbody><tr><td>${J("契約金額", "Giá gói")}</td><td class="r money">${yen(x.gia_gom_thue)}</td></tr><tr><td>${J("受取済", "Đã nhận")}</td><td class="r money">${yen(x.da_thu)}</td></tr>
    <tr><td>${J("利用回数", "Số lần đã dùng")}</td><td class="r">${used} / ${n}</td></tr><tr><td><b>${J("返金額（計算）", "Tiền hoàn (tính)")}</b></td><td class="r money"><b>${yen(h.so_tien)}</b></td></tr></tbody></table>
    <div class="legal">${tx}</div>
