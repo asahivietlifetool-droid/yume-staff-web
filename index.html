@@ -3,7 +3,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="yume-build" content="1b035153">
+<meta name="yume-build" content="e084d641">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://yumebeautyspa.com; font-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; worker-src 'self'; manifest-src 'self'">
 <meta name="referrer" content="same-origin">
 <script>if (window.top !== window.self) { try { window.top.location.replace(window.self.location.href); } catch (e) { document.documentElement.style.display = "none"; } }</script>
@@ -354,13 +354,13 @@ const FLAG = {professional_review_required:["専門家確認 未","Chưa có chu
  fixed_prorated:["固定給を日割り","Cố định chia theo ngày"],guarantee_prorated:["月額保障を日割り","Bảo đảm tháng chia theo ngày"],negative_adjustment_review:["マイナス調整を確認","Điều chỉnh âm cần xem"],incomplete_cost:["経費データ不足","Thiếu dữ liệu chi phí"]};
 const CAT = {hand:["ハンド","Nail tay"],fixed:["定額","Mẫu cố định"],custom:["持ち込み","Mẫu khách mang"],tips:["長さ出し","Nối móng"],foot:["フット","Nail chân"],care:["ケア","Chăm sóc"],
  addon:["オプション","Tùy chọn"],off:["付替オフ","Tháo gel"],offonly:["オフのみ","Chỉ tháo"],facial:["フェイシャル","Da mặt"],special:["スペシャルケア","Liệu trình da"],
- light:["光ムダ毛","Lông ánh sáng"],kids:["キッズ","Trẻ em"],wax:["WAX","Wax"],course:["コース","Gói lông"],hair:["光ムダ毛（旧）","Lông (cũ)"],hairpass:["回数券（旧）","Vé (cũ)"],set:["セット","Combo"],open:["初回限定","Lần đầu"],
+ light:["光ムダ毛","Lông ánh sáng"],kids:["キッズ","Trẻ em"],wax:["WAX（休止中）","Wax (tạm dừng)"],course:["コース","Gói lông"],hair:["光ムダ毛（旧）","Lông (cũ)"],hairpass:["回数券（旧）","Vé (cũ)"],set:["セット","Combo"],open:["初回限定","Lần đầu"],
  _x:["メニュー外（手入力）","Ngoài menu (nhập tay)"]};
 /* Menu bản 2 (giám đốc 2/12): nhóm A ネイル · B フェイシャル · C ムダ毛ケア · D セット. Mã dịch vụ cho khách = <cat.no>-<thứ tự trong nhóm> (A1-1, C1-6, D-2),
    tính từ menu-data.js đọc lúc chạy (WM); chưa đọc được thì dùng bảng dự phòng. menu_id giữ nguyên <cat.id>-NN nên dữ liệu cũ không đổi. */
-const CATNO0 = {hand:"A1",fixed:"A2",custom:"A3",tips:"A4",foot:"A5",care:"A6",addon:"A7",off:"A8",offonly:"A9",facial:"B1",special:"B2",light:"C1",kids:"C2",wax:"C3",course:"C4",set:"D"};
+const CATNO0 = {hand:"A1",fixed:"A2",custom:"A3",tips:"A4",foot:"A5",care:"A6",addon:"A7",off:"A8",offonly:"A9",facial:"B1",special:"B2",light:"C1",kids:"C2",course:"C3",set:"D"}; // WAX tạm dừng 2/12 khuya (menu-data.js paused): không mã, không hiện
 const GRP0 = [["A","ネイル","Nail"],["B","フェイシャル","Chăm sóc da mặt"],["C","ムダ毛ケア","Chăm sóc lông"],["D","セット","Combo"]];
-let WM = (() => { try { const o = JSON.parse(localStorage.getItem("yume_wm1") || "null"); return o && o.no ? o : null; } catch (e) { return null; } })();
+let WM = (() => { try { const o = JSON.parse(localStorage.getItem("yume_wm2") || "null"); return o && o.no ? o : null; } catch (e) { return null; } })();
 const isWebId = id => /^[a-z]+-\d{2}$/.test(String(id || ""));
 const catNo = c => (WM && WM.no[c]) || CATNO0[c] || "";
 const mCat = m => isWebId(m.menu_id) ? m.cat : "_x";                       // dịch vụ nhập tay (custom-001…) không lẫn với A3 持ち込み (custom-01…)
@@ -378,7 +378,7 @@ function webMeta(Mn){ const no = {}, grp = [], six = {}, nm = {};
     c.items.forEach((it, i) => { if (it.six) six[c.id + "-" + String(i + 1).padStart(2, "0")] = it.six; }); });
   if (Mn.sets) no.set = Mn.sets.no || "D";
   return { no, grp, six, nm, at: Date.now() }; }
-function setWM(Mn){ try { WM = webMeta(Mn); localStorage.setItem("yume_wm1", JSON.stringify(WM)); } catch (e) {} }
+function setWM(Mn){ try { WM = webMeta(Mn); localStorage.setItem("yume_wm2", JSON.stringify(WM)); } catch (e) {} }
 let LANG = (() => { try { const v = localStorage.getItem("yume_lang"); if (/^(ja|vi|jv)$/.test(v || "")) return v; const s = localStorage.getItem("yume_sub"); return s === "0" ? "ja" : s === "1" ? "jv" : ""; } catch (e) { return ""; } })();
 let sub = LANG === "jv"; // ja = chỉ tiếng Nhật · vi = chỉ tiếng Việt · jv = Nhật to + Việt nhỏ
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -791,7 +791,7 @@ function tot(){ const d = R.d, sum = d.dong.reduce((s, l) => s + (Number.isInteg
   const doi = d.tt.filter(p => p.pt === "cash").reduce((s, p) => s + Math.max(0, (p.tra || 0) - p._so), 0);
   return { n: d.dong.reduce((s, l) => s + l.sl, 0), t, thu, no: t - thu, doi }; }
 function posHtml(){ return R.step === "menu" ? menuStep() : payStep(); }
-/* Bản 38: lọc 2 tầng như website menu bản 2 – nhóm lớn (A ネイル / B フェイシャル / C ムダ毛ケア / D セット / 初回 / メニュー外) rồi mục (A1…C4).
+/* Bản 38: lọc 2 tầng như website menu bản 2 – nhóm lớn (A ネイル / B フェイシャル / C ムダ毛ケア / D セット / 初回 / メニュー外) rồi mục (A1…C3).
    Tìm được theo mã ("C1-6", "c16"). */
 const mByGrp = list => list.slice().sort((a, b) => (GRANK[grpOf(a)] || 9) - (GRANK[grpOf(b)] || 9)); // sort ổn định: trong nhóm giữ thứ tự website
 function mTabs(menu, st){ const gs = Array.from(new Set(menu.map(grpOf))).sort((a, b) => (GRANK[a] || 9) - (GRANK[b] || 9));
@@ -2272,7 +2272,7 @@ M.pkg = async p => {
      ${["PENDING","REVIEW"].indexOf(z.trang_thai_ht) >= 0 && S.me.vai_tro === "owner" ? `<button class="btn sm" data-hh="${esc(z.id)}">${B("approve")}</button>` : ""}</div>`).join("") || `<div class="empty">—</div>`}<p class="hint">${J("返金・解約のマイナスは確認用で、給与から自動控除しません", "Dòng âm do hoàn/hủy chỉ để xem xét, không tự trừ vào lương")}</p>` : errCard(c); }
   else { const td = r.today || today();
     body = `${r.srv >= 38 ? "" : `<div class="flag b" style="display:block;margin-bottom:10px;padding:8px 10px">${J("サーバー（Apps Script）がバージョン38未満のため、コース種類・書面交付日・保護者などの新しい項目はまだ保存されません。オーナーがApps Scriptを更新してください。", "Máy chủ Apps Script chưa lên bản 38: các ô mới (loại gói, ngày đưa giấy, phụ huynh…) chưa lưu được. Giám đốc cần triển khai Apps Script bản mới.")}</div>`}
-    <div class="row" style="margin-bottom:8px"><span class="hint">${J("6回コース・1年プラン・WAX 5回・店頭価格コース。前払いはAirペイ不可。", "Gói 6 lần, 1年プラン, WAX 5 lần, gói giá tại quán. Không thu trước qua Airペイ.")}</span><span class="sp"></span><button class="btn sm" data-pk="">＋ ${B("new_")}</button></div>
+    <div class="row" style="margin-bottom:8px"><span class="hint">${J("6回コース・1年プラン・店頭価格コース。前払いはAirペイ不可。", "Gói 6 lần, 1年プラン, gói giá tại quán. Không thu trước qua Airペイ.")}</span><span class="sp"></span><button class="btn sm" data-pk="">＋ ${B("new_")}</button></div>
     ${r.list.map(x => { const used = x.da_dung_hl != null ? x.da_dung_hl : x.da_dung, co = x.co || pkFlags(x, used, td);
       return `<div class="li" data-fid="${esc(x.pkg_id)}" style="flex-wrap:wrap"><div class="m" style="min-width:220px"><div class="t" style="white-space:normal">${pCode(x)}${esc(x.mo_ta)} <span class="hint">${esc(x.khach || "")}</span></div>
       <div class="d" style="white-space:normal">${esc(x.pkg_id)}${x.loai_goi && PKS[x.loai_goi] ? " · " + esc(PKS[x.loai_goi]) : ""} · ${yen(x.gia_gom_thue)} · ${esc(P("recv"))} ${yen(x.da_thu)} · ${esc(JP("利用", "đã dùng"))} ${used}/${x.so_buoi}${x.ket_thuc ? " · " + esc(JP("期限", "hạn")) + " " + esc(x.ket_thuc) : ""} · ${esc(x.ten_chot)}</div>
@@ -2287,7 +2287,7 @@ document.addEventListener("click", async e => {
     const x = window._pk.list.filter(z => z.pkg_id === pk.dataset.pk)[0] || { nguoi_chot: [{ uid: S.me.uid, bp: 10000 }], trang_thai: "DRAFT", loai_goi: "SIX", ngay_ky: today() }, so = S.home.staff.map(s => [s.uid, s.ten]);
     const lg = x.loai_goi || (x.pkg_id ? "OTHER" : "SIX"), ck = (n, v, ja, vi) => `<label class="chk"><input type="checkbox" name="${n}" value="1" ${v ? "checked" : ""}> ${J(ja, vi)}</label>`;
     sheet(`<h2>${B("pkg")} ${esc(x.pkg_id || "")}</h2><form id="fPk"><input type="hidden" name="pkg_id" value="${esc(x.pkg_id || "")}"><input type="hidden" name="base_ver" value="${x.ver || ""}"><input type="hidden" name="het_huy" value="${esc(x.het_huy || "")}">
-     ${fld(J("コースの種類", "Loại gói"), "loai_goi", lg, { sel: Object.keys(PKL).map(k => [k, JP(PKL[k][0], PKL[k][1])]) })}
+     ${fld(J("コースの種類", "Loại gói"), "loai_goi", lg, { sel: Object.keys(PKL).filter(k => !PK_OFF[k] || k === lg).map(k => [k, JP(PKL[k][0], PKL[k][1])]) })}
      <label class="f">${J("メニュー・部位（コード）", "Dịch vụ · vùng (mã)")}</label><select class="in" name="menu_id" id="pkMenu">${pkMenuOpts(lg, x.menu_id)}</select>
      <div id="pkRenew" style="${lg === "YEAR" ? "" : "display:none"}">${ck("tai_ky", x.tai_ky, "更新（同じ部位・80%の料金）", "Làm lại cùng vùng (giá 80%)")}</div>
      ${fld(B("cust") + " *", "khach", x.khach, { req: 1 })}
@@ -2315,7 +2315,9 @@ document.addEventListener("click", async e => {
 });
 /* ===== Bản 38: gói / hợp đồng theo 特定商取引法 (quy tắc giám đốc chốt 2/12) ===== */
 const PKL = { SIX: ["6回コース（6回分を5回の料金・12か月）", "Gói 6 lần (trả giá 5 lần, dùng 12 tháng)"], YEAR: ["1年プラン（最大8回・6週間以上あけて・6回分の料金）", "1年プラン (tối đa 8 lần, cách ≥ 6 tuần, giá = 6 lần)"],
-  WAX5: ["WAX VIO 5回（¥24,750・12か月）", "WAX VIO 5 lần (¥24,750, 12 tháng)"], ASK: ["店頭価格のコース（B2・C4）", "Gói giá tại quán (B2, C4)"], OTHER: ["その他", "Khác"] };
+  WAX5: ["WAX VIO 5回（¥24,750・12か月）", "WAX VIO 5 lần (¥24,750, 12 tháng)"], ASK: ["店頭価格のコース（スペシャルケア・ムダ毛コース）", "Gói giá tại quán (liệu trình da, gói lông)"], OTHER: ["その他", "Khác"] };
+/* Loại gói đang tắt (giữ mã để bật lại): WAX VIO 5回 tạm dừng theo giám đốc 2/12 khuya. Bật lại = xóa WAX5 khỏi đây (và đưa WAX về menu-data.js). */
+const PK_OFF = { WAX5: true };
 const PKS = { SIX: "6回コース", YEAR: "1年プラン", WAX5: "WAX 5回", ASK: "店頭価格コース", OTHER: "" };
 const PKF = { tokusho_docs: ["bad", "特商法の書面 交付日未入力", "Chưa ghi ngày đưa giấy 特商法"], parent_consent: ["bad", "保護者の同意書 未", "Chưa có giấy đồng ý phụ huynh"],
   expired: ["warn", "有効期限切れ", "Hết hạn dùng"], cooling_off: ["info", "クーリング・オフ中", "Trong hạn hủy"] };
@@ -2344,8 +2346,8 @@ function pkPreset(lg, m, renew){ if (!m) return null; const code = codeOf(m.menu
   if (lg === "YEAR") return { so_buoi: 8, don_gia: m.gia, gia_gom_thue: m.gia ? Math.round(m.gia * 6 * (renew ? 0.8 : 1)) : "", mo_ta: "1年プラン " + code + " " + m.ten_ja + (renew ? "（更新80%）" : "") };
   if (lg === "WAX5") return { so_buoi: 5, don_gia: m.gia ? Math.round(m.gia / 5) : "", gia_gom_thue: m.gia, mo_ta: m.ten_ja + " " + code };
   return { mo_ta: (code ? code + " " : "") + m.ten_ja }; }
-const pkLegal = () => J("【コース・プランのルール】ご本人様のみ利用／妊娠・体調不良などは期限延長を相談／6回コース＝6回を5回分の料金・12か月有効／1年プラン＝12か月で最大8回・6週間以上あけて・6回分の料金・終了後は同じ部位を80%で更新可／WAX VIO 5回 ¥24,750／中途解約は（契約金額÷回数）×残り回数を返金・手数料なし／総額5万円超かつ1か月超は特定商取引法の対象：契約前に概要書面、契約後に契約書面を交付し、契約書面を受け取った日から8日間はクーリング・オフ可（全額返金）／前受金保全措置：なし／18歳未満は保護者が契約者となり同意書が必要。",
-  "[Quy tắc gói] Chỉ người mua dùng / mang thai, ốm… thì giãn hạn / Gói 6 lần = trả giá 5 lần, dùng 12 tháng / 1年プラン = tối đa 8 lần trong 12 tháng, mỗi lần cách ≥ 6 tuần, giá = 6 lần, hết gói làm lại cùng vùng giá 80% / WAX VIO 5 lần ¥24,750 / Hủy giữa chừng hoàn (giá gói ÷ số lần) × số lần còn lại, không phí / Gói trên ¥50,000 và trên 1 tháng thuộc diện 特商法: đưa 概要書面 trước khi ký, 契約書面 sau khi ký; khách được hủy không lý do 8 ngày từ ngày nhận 契約書面 (hoàn hết) / 前受金保全: なし / Dưới 18 tuổi: phụ huynh đứng tên + giấy đồng ý.");
+const pkLegal = () => J("【コース・プランのルール】ご本人様のみ利用／妊娠・体調不良などは期限延長を相談／6回コース＝6回を5回分の料金・12か月有効／1年プラン＝12か月で最大8回・6週間以上あけて・6回分の料金・終了後は同じ部位を80%で更新可／" + (PK_OFF.WAX5 ? "" : "WAX VIO 5回 ¥24,750／") + "中途解約は（契約金額÷回数）×残り回数を返金・手数料なし／総額5万円超かつ1か月超は特定商取引法の対象：契約前に概要書面、契約後に契約書面を交付し、契約書面を受け取った日から8日間はクーリング・オフ可（全額返金）／前受金保全措置：なし／18歳未満は保護者が契約者となり同意書が必要。",
+  "[Quy tắc gói] Chỉ người mua dùng / mang thai, ốm… thì giãn hạn / Gói 6 lần = trả giá 5 lần, dùng 12 tháng / 1年プラン = tối đa 8 lần trong 12 tháng, mỗi lần cách ≥ 6 tuần, giá = 6 lần, hết gói làm lại cùng vùng giá 80% / " + (PK_OFF.WAX5 ? "" : "WAX VIO 5 lần ¥24,750 / ") + "Hủy giữa chừng hoàn (giá gói ÷ số lần) × số lần còn lại, không phí / Gói trên ¥50,000 và trên 1 tháng thuộc diện 特商法: đưa 概要書面 trước khi ký, 契約書面 sau khi ký; khách được hủy không lý do 8 ngày từ ngày nhận 契約書面 (hoàn hết) / 前受金保全: なし / Dưới 18 tuổi: phụ huynh đứng tên + giấy đồng ý.");
 /** Form gói: điền sẵn theo loại gói + dịch vụ, tự tính hạn dùng / hạn クーリング・オフ, cảnh báo 特商法 & phụ huynh. ch = tên ô vừa đổi ("" = chỉ vẽ cảnh báo). */
 function pkCalc(f, ch){ if (!f || !S.home) return; const g = n => f.elements[n], v = n => (g(n) ? g(n).value : ""), set = (n, val) => { if (g(n)) g(n).value = val == null ? "" : val; };
   if (f._hh0 === undefined) { f._hh0 = v("het_huy"); f._ky = v("ngay_ky"); }
