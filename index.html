@@ -3,7 +3,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="yume-build" content="05dd74ef">
+<meta name="yume-build" content="b8ff2395">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://yumebeautyspa.com; font-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; worker-src 'self'; manifest-src 'self'">
 <meta name="referrer" content="same-origin">
 <script>if (window.top !== window.self) { try { window.top.location.replace(window.self.location.href); } catch (e) { document.documentElement.style.display = "none"; } }</script>
@@ -185,6 +185,72 @@ label.f{display:block;font-size:13px;font-weight:700;color:var(--ink2);margin:12
 .auth .head b{font-size:22px;display:block}.auth .head span{color:var(--mute);font-size:13px}.auth .head .vi{display:inline;margin-left:5px}
 .chart svg{display:block;width:100%;height:auto}
 .denom{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center}
+/* Lịch ca bản 37 */
+.lseg{max-width:100%;overflow-x:auto;scrollbar-width:none}.lseg::-webkit-scrollbar{display:none}
+.lnav{margin-bottom:10px;gap:6px}.lnav b{flex:1;text-align:center;font-size:15px}
+.lbar{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}.lbar::-webkit-scrollbar{display:none}
+.lchip{flex:none;border:0;border-radius:999px;padding:0 14px;min-height:38px;font:700 13px/1 var(--f);background:#fff;color:var(--ink2);box-shadow:inset 0 0 0 1.5px var(--line);cursor:pointer;white-space:nowrap}
+.lchip.warn{background:var(--warn-s);color:var(--warn);box-shadow:none}.lchip.bad{background:var(--bad-s);color:var(--bad);box-shadow:none}.lchip.acc{background:var(--acc);color:#fff;box-shadow:none}
+.lchip[aria-expanded="true"]{box-shadow:inset 0 0 0 2px currentColor}.lchip:disabled{opacity:.45;cursor:default}
+.lme{display:flex;align-items:center;gap:10px;background:linear-gradient(120deg,#fff 0%,var(--acc-s) 100%);border-radius:var(--r);box-shadow:var(--sh);padding:10px 12px;margin-bottom:12px}
+.lme .m{flex:1;min-width:0;line-height:1.3}.lme .m b{display:block;font-size:13px;color:var(--ink2)}.lme .m span{font-size:18px;font-weight:800;color:var(--ink)}
+.lgc{padding:10px 12px}.lgd{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--ink2)}
+.lg{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.lg i,.ldot{display:inline-block;width:12px;height:12px;border-radius:4px;background:var(--cb);box-shadow:inset 0 0 0 2.5px var(--ce);flex:none}
+.lg b{color:var(--ink);font-variant-numeric:tabular-nums}.lg.me{font-weight:800;color:var(--ink)}
+.li .ldot{margin-right:2px}
+.lkey{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-size:11.5px;color:var(--mute)}.lkey span{display:inline-flex;align-items:center;gap:5px}
+.lkey i{display:inline-block;width:18px;height:10px;border-radius:3px;font-style:normal}
+.k-draft{background:repeating-linear-gradient(135deg,#e9e6ee 0 3px,#fff 3px 6px);outline:1.5px dashed var(--mute);outline-offset:-1.5px}
+.k-pref{background:#fff;outline:1.5px dashed var(--warn);outline-offset:-1.5px}.k-act{height:3px!important;background:var(--ink2)}
+.k-z{background:repeating-linear-gradient(45deg,var(--bad) 0 2px,var(--bad-s) 2px 5px)}.k-q{width:16px!important;height:16px!important;border-radius:8px!important;background:var(--warn);color:#fff;font:800 10px/16px var(--f);text-align:center}
+.tday{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:10px 12px 12px;margin-bottom:10px;scroll-margin-top:80px}
+.tday.today{box-shadow:inset 0 0 0 2px var(--acc),var(--sh)}.tday.past .tlw,.tday.past .tcv{opacity:.55}
+.tdh{display:flex;align-items:center;gap:8px;margin-bottom:6px;min-height:38px}.tdh .sd{display:flex;align-items:baseline;gap:6px}.tdh .sd b{font-size:17px;font-variant-numeric:tabular-nums}.tdh .sd span{font-size:12.5px;color:var(--ink2)}
+.tdh .sd.sun b,.tdh .sd.sun span,.stb th.sun,.mch .sun,.mc b.sun{color:var(--bad)}.tdh .sd.sat b,.tdh .sd.sat span,.stb th.sat,.mch .sat,.mc b.sat{color:var(--info)}
+.tdh .btn.sm{min-height:38px;padding:0 12px}.tadd{min-width:42px;font-size:18px}
+.tax{position:relative;height:14px;font-size:10.5px;color:var(--mute);font-variant-numeric:tabular-nums}.tax span{position:absolute;transform:translateX(-50%)}.tax span:first-child{transform:none}.tax span:last-child{transform:translateX(-100%)}
+.tcv{display:flex;gap:1px;height:7px;border-radius:4px;overflow:hidden;margin:2px 0 6px;background:#fff}.tcv i{flex:1;background:var(--line)}
+.tcv i.c1{background:#f2c6d6}.tcv i.c2{background:#de8eab}.tcv i.c3{background:#b23a64}.tcv i.z,.tempty.z::before{background:repeating-linear-gradient(45deg,var(--bad) 0 2px,var(--bad-s) 2px 5px)}
+.tlw{position:relative;padding:1px 0;background-image:linear-gradient(to right,var(--line) 1px,transparent 1px);background-size:calc(100% / var(--h)) 100%;border-right:1px solid var(--line)}
+.tln{position:relative;height:32px;margin:4px 0}.tln.pl{height:26px;margin-top:-1px}.tln.pl .tb{font-size:11.5px}
+.tb{position:absolute;z-index:1;top:0;bottom:0;display:flex;align-items:center;gap:6px;padding:0 8px 0 10px;border:0;border-radius:9px;background:var(--cb);box-shadow:inset 4px 0 0 var(--ce);color:var(--ink);font:600 12.5px/1.1 var(--f);overflow:hidden;white-space:nowrap;text-align:left;min-width:26px;margin:0}
+.tb b{font-weight:800;overflow:hidden;text-overflow:ellipsis;min-width:0}.tb span{color:var(--ink2);font-variant-numeric:tabular-nums;flex:none}
+.tb.sm{gap:3px;padding:0 5px 0 8px;font-size:11.5px}.tb.sm span{display:none}
+.tb.me{box-shadow:inset 4px 0 0 var(--ce),inset 0 0 0 2px var(--ce)}
+.tb.draft{background:repeating-linear-gradient(135deg,var(--cb) 0 7px,#fff 7px 11px);outline:1.5px dashed var(--ce);outline-offset:-1.5px}
+.tb.pref{background:rgba(255,255,255,.85);box-shadow:none;outline:1.5px dashed var(--warn);outline-offset:-1.5px;color:var(--ink2);z-index:1}
+button.tb,.tb[role=button],.toff[role=button]{cursor:pointer}button.tb:hover{filter:brightness(.97)}button.tb:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.toff{position:absolute;left:0;top:4px;bottom:4px;display:inline-flex;align-items:center;padding:0 10px;border-radius:8px;background:var(--bg);color:var(--ink2);font-size:12px;font-weight:700;white-space:nowrap;outline:1.5px dashed var(--line);outline-offset:-1.5px}
+.toff.xung{background:var(--warn-s);color:var(--warn);outline-color:var(--warn)}
+.ta{position:absolute;bottom:-4px;height:3px;border-radius:2px;background:var(--ink2);opacity:.75}
+.tnow{position:absolute;top:-6px;bottom:-2px;width:2px;margin-left:-1px;background:var(--acc);border-radius:1px;z-index:0;pointer-events:none;opacity:.8}.tnow::before{content:"";position:absolute;top:-3px;left:-3px;width:8px;height:8px;border-radius:4px;background:var(--acc)}
+.tempty{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mute);padding:4px 0}.tempty.z{color:var(--bad);font-weight:700}.tempty.z::before{content:"";width:22px;height:10px;border-radius:3px;flex:none}
+.stb{border-collapse:separate;border-spacing:0;width:100%;min-width:600px;font-size:12.5px}
+.stb th,.stb td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+.stb thead th{font-weight:600;color:var(--ink2);font-size:11.5px;line-height:1.25;background:#fff}.stb thead th b{display:block;font-size:13px;color:inherit;font-variant-numeric:tabular-nums}
+.stb .st{position:sticky;left:0;z-index:1;background:#fff;text-align:left;white-space:nowrap;padding-left:12px;max-width:120px;overflow:hidden;text-overflow:ellipsis;font-weight:800;color:var(--ink);font-size:13px;box-shadow:1px 0 0 var(--line)}
+.stb .st .ldot{margin-right:6px;vertical-align:-1px}
+.stb .today{background:var(--acc-s)}.stb td.past{background:#fbfafc}.stb td.past .sp3{opacity:.6}
+.stb td[data-caadd],.stb td[data-muon]{cursor:pointer}.stb td[data-caadd]:hover,.stb td[data-muon]:hover{background:var(--bg)}
+.stb .r{text-align:right;padding-right:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sp3{display:block;margin:2px auto;padding:5px 4px 5px 7px;max-width:76px;border-radius:7px;background:var(--cb);box-shadow:inset 3px 0 0 var(--ce);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink);cursor:default}
+.sp3 i{font-style:normal;color:var(--ink2);font-weight:600}.sp3[data-ca],.sp3[data-pdsua]{cursor:pointer}
+.sp3.me{box-shadow:inset 3px 0 0 var(--ce),inset 0 0 0 1.5px var(--ce)}.sp3.draft{background:repeating-linear-gradient(135deg,var(--cb) 0 6px,#fff 6px 10px);outline:1.5px dashed var(--ce);outline-offset:-1.5px}
+.sp3.pref{background:#fff;box-shadow:none;outline:1.5px dashed var(--warn);outline-offset:-1.5px;color:var(--ink2);font-weight:700}.sp3.off{background:var(--bg);box-shadow:none;color:var(--mute);font-weight:700}
+.stb tfoot th,.stb tfoot td{border-bottom:0;font-weight:800;color:var(--ink2);background:#fff}.stb tfoot .today{background:var(--acc-s)}.stb tfoot td.z{color:var(--bad);background:var(--bad-s)}
+.mcal{padding:8px}.mch,.mcg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.mch div{text-align:center;font-size:11.5px;color:var(--mute);font-weight:700;padding:2px 0 4px}
+.mc{position:relative;min-height:66px;border-radius:10px;background:var(--bg);padding:4px;color:inherit;display:flex;flex-direction:column;gap:3px;min-width:0;text-decoration:none}
+.mc b{font-size:13px;font-variant-numeric:tabular-nums;color:var(--ink)}.mc.out{opacity:.35}.mc.past:not(.today){opacity:.6}.mc.mine{background:var(--acc-s)}
+.mc.today{background:#fff;box-shadow:inset 0 0 0 2px var(--acc)}.mc.z{background:repeating-linear-gradient(45deg,var(--bad-s) 0 4px,#fff 4px 8px);box-shadow:inset 0 0 0 1.5px #f3c7c3}
+.mcp{display:flex;flex-wrap:wrap;gap:2px}.mi{display:inline-flex;align-items:center;gap:4px;border-radius:5px;background:var(--cb);box-shadow:inset 2.5px 0 0 var(--ce);padding:1px 4px 1px 5px;font-size:10.5px;font-weight:800;color:var(--ink);line-height:1.35;max-width:100%;overflow:hidden;white-space:nowrap}
+.mi i{font-style:normal}.mi em{display:none;font-style:normal;font-weight:600;color:var(--ink2);font-variant-numeric:tabular-nums}
+.mi.me{box-shadow:inset 2.5px 0 0 var(--ce),inset 0 0 0 1.5px var(--ce)}.mi.draft{background:#fff;outline:1px dashed var(--ce);outline-offset:-1px}
+.mcq{position:absolute;top:4px;right:4px;min-width:16px;height:16px;border-radius:8px;background:var(--warn);color:#fff;font:800 10px/16px var(--f);text-align:center;padding:0 4px}
+@media(min-width:700px){.mc{min-height:96px;padding:6px}.mcp{flex-direction:column}.mi{display:flex}.mi em{display:inline}.tln{height:34px}}
+.capre{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+@media print{.bar,.netbar,.side,.tabbar,.lbar,.lseg,.lnav .btn,.noprint,.devbar,.sheet,.toast,#lPend,#lWarn,#lSeen,.lme,.tdh .btn{display:none!important}
+ html,body{background:#fff}.card,.tday{box-shadow:none!important;border:1px solid #ddd}.stb{min-width:0;font-size:11px}.scroll{overflow:visible}main{padding:0!important;margin:0!important}
+ @page{size:A4 landscape;margin:10mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -195,7 +261,7 @@ label.f{display:block;font-size:13px;font-weight:700;color:var(--ink2);margin:12
 /* ===== Kết nối ===== */
 const EXEC = window.YUME_EXEC || "https://script.google.com/macros/s/AKfycbzCZN4zLhUl0K0emn6Rqy8HpyyqSWN4c1NJvTIBpm4sspG4p6c4Kl5jYYhxffua1I4z/exec";
 const GAS = !!(window.google && google.script && google.script.run);
-const APP_VER = "36"; // số phiên bản hiện trong mục "Khác" – tăng mỗi lần triển khai
+const APP_VER = "37"; // số phiên bản hiện trong mục "Khác" – tăng mỗi lần triển khai
 const MENU_URL = window.YUME_MENU_URL || "https://yumebeautyspa.com/assets/js/menu-data.js";
 
 /* ===== Từ điển: mọi chữ là cặp [日本語, Tiếng Việt] ===== */
@@ -1414,48 +1480,136 @@ const muGio = x => { if (x.loai !== "co" || !x.tu || !x.den) return 0; const d =
 const rr2 = x => Math.round(x * 100) / 100;
 const monOf = ymd => addD(ymd, -((dowOf(ymd) + 6) % 7));
 const bqText = x => mdL(x.ngay) + " " + x.ten + ": " + (ERR[x.ma] ? JP(ERR[x.ma][0], ERR[x.ma][1]) : x.ma) + (x.info ? " (" + x.info + ")" : "");
-const lichSeg = (base, mode, coToi) => `<div class="seg"><a class="${mode === "w" ? "on" : ""}" href="#/lich/${esc(base)}">${esc(JP("週", "Tuần"))}</a><a class="${mode === "m" ? "on" : ""}" href="#/lich/${esc(base)}/m">${esc(JP("月", "Tháng"))}</a>${coToi ? `<a class="${mode === "t" ? "on" : ""}" href="#/lich/${esc(base)}/t">${esc(JP("希望と実績", "Của tôi"))}</a>` : ""}</div>`;
+/* Phiên bản 37: giao diện lịch ca mới (giám đốc 2/12: "dễ nhìn, bắt mắt, hợp phong cách spa").
+   Màu cố định theo người (8 màu đã kiểm cho người mù màu, tên luôn ghi kèm), Tuần = dòng thời gian từng ngày + dải số người theo 30 phút,
+   Bảng = シフト表 người × ngày (bấm ô để thêm ca, in được), Tháng = lưới lịch. Việc quản lý gom vào một hàng nút; chỉ giao diện, máy chủ không đổi. */
+const LC = [["#f7e4eb","#d0587f"],["#deeaf8","#2f7bd2"],["#f6ebd6","#c98500"],["#dbefec","#1f9a8a"],["#ece5f8","#8a5cd6"],["#deefe2","#2f9a4a"],["#f2e2f1","#b04aa8"],["#fae7e0","#e2683c"]];
+const lcVar = (r, uid) => { const i = r.nv.map(x => x.uid).sort().indexOf(uid), c = i >= 0 && i < LC.length ? LC[i] : ["#eeedf1", "#8b8692"]; return `--cb:${c[0]};--ce:${c[1]}`; };
+const tenNgan = t => String(t || "").replace(/\s*[（(][^)）]*[)）]\s*/g, " ").trim() || String(t || "");
+const tatTen = t => { const s = tenNgan(t); return /^[\x00-\x7F]/.test(s) ? s.slice(0, 2) : s.slice(0, 1); };
+const gH = x => String(Math.round((+x || 0) * 10) / 10);
+const hmS = s => String(s || "").replace(/^0(?=\d)/, "").replace(/:00$/, "");
+const phutTokyo = () => { const d = new Date(Date.now() + 9 * 3600e3); return d.getUTCHours() * 60 + d.getUTCMinutes(); };
+const dowCls = n => { const d = dowOf(n); return d === 0 ? "sun" : d === 6 ? "sat" : ""; };
+const lichSeg = (base, mode, coToi) => `<div class="seg lseg">${[["w", "週", "Tuần", ""], ["b", "一覧", "Bảng", "/b"], ["m", "月", "Tháng", "/m"]].concat(coToi ? [["t", "希望と実績", "Của tôi", "/t"]] : [])
+  .map(x => `<a class="${mode === x[0] ? "on" : ""}" href="#/lich/${esc(base)}${x[3]}">${esc(LANG === "vi" ? x[2] : x[1])}</a>`).join("")}</div>`;
+const caTitle = s => tenNgan(s.ten) + " " + s.bat_dau + "–" + s.ket_thuc + " (" + s.gio + "h" + (s.nghi ? ", " + JP("休憩", "nghỉ") + " " + s.nghi + JP("分", " phút") : "") + ")" + (s.nhap ? " · " + JP("下書き", "nháp") : "") + (s.ghi_chu ? " · " + s.ghi_chu : "");
+const muCho = x => x.tt === "cho" || (x.loai === "nghi" && x.tt === "duyet"); // hiện trên lịch: mong muốn chờ duyệt + ngày nghỉ đã duyệt
+
 V.lich = async p => {
   p = p || []; const base = /^\d{4}-\d{2}-\d{2}$/.test(p[0] || "") ? p[0] : today();
   if (p[1] === "t") return lichToi(base, p[2]);
-  const thang = p[1] === "m";
-  const tu = thang ? base.slice(0, 8) + "01" : addD(base, -((dowOf(base) + 6) % 7)), so = thang ? new Date(Date.UTC(+tu.slice(0, 4), +tu.slice(5, 7), 0)).getUTCDate() : 7;
-  const r = await api("sched", { tu, so_ngay: so }); if (!r.ok) return errCard(r); window._sch = r;
-  const me = S.me.uid, laNv = r.nv.some(x => x.uid === me), mgr = r.quan_ly, ngays = Array.from({ length: so }, (_, i) => addD(tu, i));
-  const prev = thang ? addD(tu, -1).slice(0, 8) + "01" : addD(tu, -7), next = thang ? addD(tu, so) : addD(tu, 7), mode = thang ? "/m" : "";
-  const mine = r.ca.filter(s => s.uid === me), gio = Math.round(mine.reduce((a, s) => a + s.gio, 0) * 100) / 100;
-  const chan = r.canh_bao.filter(x => x.muc === "chan"), canh = r.canh_bao.filter(x => x.muc !== "chan");
-  const wk = monOf(r.hom_nay > tu ? r.hom_nay : tu), choR = mgr ? r.muon.filter(x => x.tt === "cho" && x.ngay >= r.hom_nay && x.uid !== (S.me.vai_tro === "owner" ? "" : me)) : [];
-  const khac = (r.cho_ngay || []).filter(n => n < tu || n > r.den), choK = Math.max(0, (r.cho_duyet || 0) - choR.length);
-  return `<div class="row" style="margin-bottom:10px;flex-wrap:wrap;gap:6px"><h1 style="margin:0">${B("sched")}</h1><span class="sp"></span>
-   ${lichSeg(base, thang ? "m" : "w", laNv || mgr)}</div>
-  <div class="row" style="margin-bottom:10px"><a class="btn ghost sm" href="#/lich/${prev}${mode}">‹</a><b style="flex:1;text-align:center">${esc(thang ? tu.slice(0, 4) + "/" + (+tu.slice(5, 7)) : mdL(tu) + " – " + mdL(r.den))}</b><a class="btn ghost sm" href="#/lich/${next}${mode}">›</a></div>
-  ${r.xem_moi ? `<div class="card" style="background:var(--warn-s)"><b>${esc(JP("シフトが公開・変更されました（" + r.xem_moi + "件）", "Lịch ca của bạn mới công bố / có thay đổi (" + r.xem_moi + " ca)"))}</b><div class="hint">${esc(JP("内容を確認して「確認しました」を押してください", "Xem lại rồi bấm \"Đã xem\" để quản lý biết"))}</div><button class="btn block" style="margin-top:8px" data-schack>${esc(JP("確認しました", "Đã xem"))}</button></div>` : ""}
-  ${laNv ? `<div class="card"><div class="row" style="gap:8px;flex-wrap:wrap"><div class="m"><b>${esc(JP("自分のシフト", "Ca của bạn"))}: ${mine.length} ${esc(JP("回", "ca"))} · ${gio} ${esc(JP("時間", "giờ"))}</b><div class="hint">${esc(JP("1週間分の希望をまとめて送信 → 店長が承認するとシフト確定", "Gửi mong muốn cả tuần một lần – quản lý bấm Đồng ý là thành ca"))}</div></div><button class="btn sm" data-muontuan="${esc(wk)}">📝 ${esc(JP("希望を出す", "Gửi mong muốn"))}</button></div></div>` : ""}
-  ${mgr && (choR.length || choK) ? `<div class="card" style="border:1.5px solid var(--warn)"><div class="row" style="gap:6px;flex-wrap:wrap"><h2 style="margin:0">${esc(JP("承認待ちの希望", "Mong muốn chờ duyệt"))} (${choR.length})</h2><span class="sp"></span>${choR.length > 1 ? `<button class="btn sm" data-pdall>✓ ${esc(JP("すべて承認", "Đồng ý tất cả"))} (${choR.length})</button>` : ""}</div>
-    ${choR.map(x => `<div class="li"><div class="m"><div class="t">${esc(mdL(x.ngay))} · ${esc(x.ten)}</div><div class="d" style="white-space:normal">${esc(muTxt(x))}${x.ghi_chu ? " · " + esc(x.ghi_chu) : ""}${x.ca_id ? " · " + esc(JP("確定済みシフトあり", "đang có ca đã chốt")) : ""}</div></div>
+  let md = p[1] || ""; if (!p[0] && !md) { try { md = localStorage.getItem("yume_lich_md") || ""; } catch (e) {} }
+  const mode = md === "m" ? "m" : md === "b" ? "b" : "w", toi = p[1] === "d" ? base : "", sfx = mode === "w" ? "" : "/" + mode;
+  if (p.length) try { localStorage.setItem("yume_lich_md", mode === "w" ? "" : mode); } catch (e) {} // nhớ kiểu xem lần sau mở "Lịch ca"
+  const thang = mode === "m", m1 = base.slice(0, 8) + "01", soTh = new Date(Date.UTC(+m1.slice(0, 4), +m1.slice(5, 7), 0)).getUTCDate();
+  const tu = thang ? monOf(m1) : monOf(base), so = thang ? Math.round((Date.parse(addD(monOf(addD(m1, soTh - 1)), 6)) - Date.parse(tu)) / 864e5) + 1 : 7;
+  const r = await api("sched", { tu, so_ngay: so }); if (!r.ok) return errCard(r);
+  const hp = location.hash.slice(2).split("/"), dangXem = hp[0] === "lich" && hp.slice(1).join("/") === p.join("/"); if (dangXem) window._sch = r;
+  const me = S.me.uid, laNv = r.nv.some(x => x.uid === me), mgr = r.quan_ly, hom = r.hom_nay, ngays = Array.from({ length: so }, (_, i) => addD(tu, i));
+  const vis = thang ? ngays.filter(n => n.slice(0, 7) === m1.slice(0, 7)) : ngays, trong = n => vis.indexOf(n) >= 0;
+  const prev = thang ? addD(m1, -1).slice(0, 8) + "01" : addD(tu, -7), next = thang ? addD(m1, soTh) : addD(tu, 7);
+  const coHom = thang ? hom.slice(0, 7) === m1.slice(0, 7) : hom >= tu && hom <= addD(tu, 6);
+  const caV = r.ca.filter(s => trong(s.ngay)), mine = caV.filter(s => s.uid === me), gio = rr2(mine.reduce((a, s) => a + s.gio, 0));
+  const gioNg = {}; caV.forEach(s => { gioNg[s.uid] = rr2((gioNg[s.uid] || 0) + s.gio); });
+  const chan = r.canh_bao.filter(x => x.muc === "chan"), canh = r.canh_bao.filter(x => x.muc !== "chan"), canhK = canh.filter(x => x.ma !== "khong_ai"), khongAi = canh.filter(x => x.ma === "khong_ai");
+  const nCanh = chan.length + canhK.length, wk = monOf(hom > tu ? hom : tu);
+  const choR = mgr ? r.muon.filter(x => x.tt === "cho" && x.ngay >= hom && x.uid !== (S.me.vai_tro === "owner" ? "" : me)) : [];
+  const rong = window.innerWidth >= 700, moCho = choR.length > 0 && rong;
+  const khac = (r.cho_ngay || []).filter(n => n < r.tu || n > r.den), choK = Math.max(0, (r.cho_duyet || 0) - choR.length);
+  if (toi && dangXem) setTimeout(() => { const el = document.getElementById("d-" + toi); if (el) { el.scrollIntoView({ block: "start" }); el.classList.add("flash"); } }, 30);
+
+  const head = `<div class="row" style="margin-bottom:8px;flex-wrap:wrap;gap:6px"><h1 style="margin:0">${B("sched")}</h1><span class="sp"></span>${lichSeg(base, mode, laNv || mgr)}</div>
+  <div class="row lnav"><a class="btn ghost sm" href="#/lich/${prev}${sfx}" aria-label="${esc(JP("前へ", "Trước"))}">‹</a><b>${esc(thang ? m1.slice(0, 4) + "/" + (+m1.slice(5, 7)) : mdL(tu) + " – " + mdL(addD(tu, 6)))}</b>
+   ${coHom ? "" : `<a class="btn ghost sm" href="#/lich/${hom}${sfx}">${esc(JP("今日", "Hôm nay"))}</a>`}<a class="btn ghost sm" href="#/lich/${next}${sfx}" aria-label="${esc(JP("次へ", "Sau"))}">›</a></div>`;
+  const xemMoi = r.xem_moi ? `<div class="card" style="background:var(--warn-s)"><b>${esc(JP("シフトが公開・変更されました（" + r.xem_moi + "件）", "Lịch ca của bạn mới công bố / có thay đổi (" + r.xem_moi + " ca)"))}</b><div class="hint">${esc(JP("内容を確認して「確認しました」を押してください", "Xem lại rồi bấm \"Đã xem\" để quản lý biết"))}</div><button class="btn block" style="margin-top:8px" data-schack>${esc(JP("確認しました", "Đã xem"))}</button></div>` : "";
+  // Hàng nút quản lý: bấm để mở / đóng từng phần (mong muốn chờ duyệt mở sẵn vì cần xử lý, cảnh báo chặn mở sẵn)
+  const lbar = mgr ? `<div class="lbar">
+    ${choR.length || choK ? `<button type="button" class="lchip warn" data-tog="lPend" aria-expanded="${moCho ? "true" : "false"}">⏳ ${esc(JP("承認待ち", "Chờ duyệt"))} ${choR.length + choK}</button>` : ""}
+    <button type="button" class="lchip ${r.nhap ? "acc" : ""}" data-schpub ${r.nhap ? "" : "disabled"}>📣 ${esc(JP("公開", "Công bố"))}${r.nhap ? " · " + r.nhap + " " + esc(JP("件の下書き", "ca nháp")) : ""}</button>
+    ${nCanh ? `<button type="button" class="lchip ${chan.length ? "bad" : "warn"}" data-tog="lWarn" aria-expanded="${chan.length ? "true" : "false"}">⚠ ${esc(JP("チェック", "Cảnh báo"))} ${nCanh}</button>` : ""}
+    ${r.chua_xem && r.chua_xem.length ? `<button type="button" class="lchip" data-tog="lSeen" aria-expanded="false">👁 ${esc(JP("未確認", "Chưa xem"))} ${r.chua_xem.length}</button>` : ""}
+    ${thang ? "" : `<button type="button" class="lchip" data-schcopy="${esc(tu)}">⧉ ${esc(JP("前週をコピー", "Chép tuần trước"))}</button>`}</div>
+   ${choR.length || choK ? `<div class="card" id="lPend" ${moCho ? "" : "hidden"} style="border:1.5px solid var(--warn)"><div class="row" style="gap:6px;flex-wrap:wrap"><h2 style="margin:0">${esc(JP("承認待ちの希望", "Mong muốn chờ duyệt"))} (${choR.length})</h2><span class="sp"></span>${choR.length > 1 ? `<button class="btn sm" data-pdall>✓ ${esc(JP("すべて承認", "Đồng ý tất cả"))} (${choR.length})</button>` : ""}</div>
+    ${choR.map(x => `<div class="li"><span class="ldot" style="${lcVar(r, x.uid)}"></span><div class="m"><div class="t">${esc(mdL(x.ngay))} · ${esc(x.ten)}</div><div class="d" style="white-space:normal">${esc(muTxt(x))}${x.ghi_chu ? " · " + esc(x.ghi_chu) : ""}${x.ca_id ? " · " + esc(JP("確定済みシフトあり", "đang có ca đã chốt")) : ""}</div></div>
       <div class="row" style="gap:4px;flex:none"><button class="btn sm" data-pdok="${esc(x.id)}" aria-label="${esc(JP("承認", "Đồng ý"))}">✓</button><button class="btn ghost sm" data-pdsua="${esc(x.id)}">${esc(JP("修正", "Sửa"))}</button><button class="btn ghost sm" style="color:var(--bad)" data-pdno="${esc(x.id)}" aria-label="${esc(JP("不可", "Không duyệt"))}">✕</button></div></div>`).join("")}
-    ${choK && khac.length ? `<a class="btn ghost sm" style="margin-top:6px" href="#/lich/${esc(khac[0])}">${esc(JP("他の週の承認待ち " + choK + "件", "Còn " + choK + " mong muốn chờ duyệt ở tuần khác"))} ›</a>` : ""}
+    ${choK && khac.length ? `<a class="btn ghost sm" style="margin-top:6px" href="#/lich/${esc(khac[0])}${sfx}">${esc(JP("他の週の承認待ち " + choK + "件", "Còn " + choK + " mong muốn chờ duyệt ở tuần khác"))} ›</a>` : ""}
     <div class="hint" style="margin-top:6px">${esc(JP("✓＝希望どおりにシフト確定・本人に通知 / 修正＝時間を変えて確定 / ✕＝不可（理由を入力）", "✓ = chốt ca đúng giờ mong muốn, báo nhân viên · Sửa = đổi giờ rồi chốt · ✕ = không duyệt (ghi lý do)"))}</div></div>` : ""}
-  ${mgr ? `<div class="card"><div class="row" style="flex-wrap:wrap;gap:6px">${thang ? "" : `<button class="btn ghost sm" data-schcopy="${esc(tu)}">${esc(JP("前週をコピー（下書き）", "Chép tuần trước (nháp)"))}</button>`}<span class="sp"></span>
-     <button class="btn sm" data-schpub ${r.nhap ? "" : "disabled"}>${esc(JP("公開", "Công bố"))} (${r.nhap} ${esc(JP("件の下書き", "ca nháp"))})</button></div>
-     <div class="hint" style="margin-top:6px">${esc(JP("点線＝下書き（スタッフには見えません）。公開するとスタッフに通知されます。", "Nét đứt = nháp (nhân viên chưa thấy). Bấm Công bố thì nhân viên nhận thông báo."))}</div>
-     ${r.chua_xem && r.chua_xem.length ? `<div class="d" style="margin-top:6px">${esc(JP("未確認", "Chưa bấm \"Đã xem\""))}: ${esc(r.chua_xem.map(x => x.ten).join(", "))}</div>` : ""}</div>` : ""}
-  ${chan.length || canh.length ? `<div class="card"><h2>${esc(JP("チェック", "Máy kiểm"))}</h2>${cbList(chan)}${cbList(canh.filter(x => x.ma !== "khong_ai"))}${canh.some(x => x.ma === "khong_ai") ? `<div class="d" style="white-space:normal;color:var(--ink2)">・ ${esc(JP("出勤者なしの日", "Ngày chưa có ai làm"))}: ${esc(canh.filter(x => x.ma === "khong_ai").map(x => mdL(x.ngay)).join(", "))} ${esc(JP("（定休日なら無視）", "(bỏ qua nếu tiệm nghỉ)"))}</div>` : ""}</div>` : ""}
-  <div class="card" style="padding:6px 10px">${ngays.map(n => { const ca = r.ca.filter(s => s.ngay === n), mu = r.muon.filter(x => x.ngay === n), d = dowOf(n), qua = n < r.hom_nay;
-    return `<div class="sday ${n === r.hom_nay ? "today" : ""} ${qua ? "past" : ""}"><div class="sd ${d === 0 ? "sun" : d === 6 ? "sat" : ""}"><b>${+n.slice(5, 7)}/${+n.slice(8, 10)}</b><span>${esc(JP(DOW[d][0], DOW[d][1]))}</span></div>
-     <div class="sl">${ca.map(s => `<span class="sc ${s.uid === me ? "me" : ""} ${s.nhap ? "draft" : ""}" ${mgr ? `data-ca="${esc(s.id)}"` : ""}>${esc(s.ten)} ${esc(s.bat_dau)}–${esc(s.ket_thuc)}${s.nhap ? " · " + esc(JP("下書き", "nháp")) : ""}</span>`).join("")}
-      ${!ca.length ? `<span class="hint">${esc(JP("出勤者なし", "Không ai làm"))}</span>` : ""}
-      ${mu.map(x => `<span class="sp2" ${mgr && x.tt === "cho" && !qua ? `data-pdsua="${esc(x.id)}" style="cursor:pointer"` : ""}>${esc(muTxt(x))}${mgr ? " · " + esc(x.ten) : ""}${x.ghi_chu ? " · " + esc(x.ghi_chu) : ""} ${ttChip(x)}</span>`).join("")}</div>
-     <div class="sa">${mgr && !qua ? `<button class="btn ghost sm" data-caadd="${n}">＋</button>` : ""}${laNv && !qua ? `<button class="btn ghost sm" data-muon="${n}">${esc(JP("希望", "Mong muốn"))}</button>` : ""}</div></div>`; }).join("")}</div>`;
+   ${nCanh ? `<div class="card" id="lWarn" ${chan.length ? "" : "hidden"}><h2>${esc(JP("チェック", "Máy kiểm"))}</h2>${cbList(chan)}${cbList(canhK)}</div>` : ""}
+   ${r.chua_xem && r.chua_xem.length ? `<div class="card" id="lSeen" hidden><div class="d" style="white-space:normal">${esc(JP("公開後まだ「確認しました」を押していない人", "Chưa bấm \"Đã xem\" sau khi công bố"))}: <b>${esc(r.chua_xem.map(x => tenNgan(x.ten)).join(", "))}</b></div></div>` : ""}` : "";
+  const toiCard = laNv ? `<div class="lme"><div class="m"><b>${esc(JP(thang ? "今月の自分のシフト" : "今週の自分のシフト", thang ? "Ca của bạn tháng này" : "Ca của bạn tuần này"))}</b><span>${mine.length} ${esc(JP("回", "ca"))} · ${gH(gio)} ${esc(JP("時間", "giờ"))}</span></div><button class="btn sm" data-muontuan="${esc(wk)}">📝 ${esc(JP("希望を出す", "Gửi mong muốn"))}</button></div>` : "";
+  const nvL = r.nv.filter(x => gioNg[x.uid] || mgr);
+  const legend = nvL.length ? `<div class="lgd">${nvL.map(x => `<span class="lg ${x.uid === me ? "me" : ""}" style="${lcVar(r, x.uid)}"><i></i>${esc(tenNgan(x.ten))} <b>${gH(gioNg[x.uid])}h</b></span>`).join("")}</div>` : "";
+  const keyW = `<div class="lkey">${mgr ? `<span><i class="k-draft"></i>${esc(JP("下書き", "Nháp"))}</span>` : ""}<span><i class="k-pref"></i>${esc(JP("希望（承認待ち）", "Mong muốn chờ duyệt"))}</span><span><i class="k-act"></i>${esc(JP("打刻の実績", "Giờ chấm công thật"))}</span>${mgr ? `<span><i class="k-z"></i>${esc(JP("出勤者なし", "Không ai làm"))}</span>` : ""}</div>`;
+
+  let body = "";
+  if (mode === "w") {
+    let a = 600, b = 1320; r.ca.forEach(s => { a = Math.min(a, hm2m(s.bat_dau)); b = Math.max(b, hm2m(s.ket_thuc)); });
+    r.muon.forEach(x => { if (x.tu) a = Math.min(a, hm2m(x.tu)); if (x.den) b = Math.max(b, hm2m(x.den)); });
+    a = Math.floor(a / 60) * 60; b = Math.ceil(b / 60) * 60; const H = (b - a) / 60, pc = m => (Math.max(0, Math.min(1, (m - a) / (b - a))) * 100).toFixed(2) + "%";
+    const buoc = H > 8 ? 120 : 60, ax = []; for (let h = a; h <= b; h += buoc) ax.push(`<span style="left:${pc(h)}">${h / 60}</span>`);
+    const bay = phutTokyo();
+    body = `<div class="card lgc">${legend}${keyW}</div>` + ngays.map(n => {
+      const cs = r.ca.filter(s => s.ngay === n).sort((x, y) => x.bat_dau < y.bat_dau ? -1 : 1), mu = r.muon.filter(x => x.ngay === n && muCho(x)), qua = n < hom;
+      const th = (r.thuc || []).filter(x => x.ngay === n), uids = [];
+      cs.forEach(s => { if (uids.indexOf(s.uid) < 0) uids.push(s.uid); }); mu.forEach(x => { if (uids.indexOf(x.uid) < 0) uids.push(x.uid); });
+      const nguoi = cs.reduce((o, s) => (o[s.uid] = 1, o), {}), soNg = Object.keys(nguoi).length, tg = rr2(cs.reduce((t, s) => t + s.gio, 0));
+      const cv = []; for (let m = a; m < b; m += 30) { const c = cs.filter(s => hm2m(s.bat_dau) <= m && hm2m(s.ket_thuc) > m).length, mo = m >= 600 && m < 1320;
+        cv.push(`<i class="${c ? "c" + Math.min(c, 3) : mo && !qua && mgr ? "z" : ""}" title="${Math.floor(m / 60)}:${m % 60 ? "30" : "00"} · ${c}${esc(JP("人", " người"))}"></i>`); }
+      const lanes = uids.map(uid => {
+        const bars = cs.filter(s => s.uid === uid).map(s => { const x0 = hm2m(s.bat_dau), x1 = hm2m(s.ket_thuc), tt = caTitle(s), tag = mgr ? "button" : "div";
+          return `<${tag} ${mgr ? `type="button" data-ca="${esc(s.id)}"` : ""} class="tb ${s.uid === me ? "me" : ""} ${s.nhap ? "draft" : ""} ${x1 - x0 < 210 ? "sm" : ""}" style="${lcVar(r, uid)};left:${pc(x0)};width:calc(${pc(x1)} - ${pc(x0)})" title="${esc(tt)}" aria-label="${esc(tt)}"><b>${esc(tenNgan(s.ten))}</b><span>${esc(hmS(s.bat_dau) + "–" + hmS(s.ket_thuc))}</span></${tag}>`; }).join("");
+        const pr = mu.filter(x => x.uid === uid).map(x => { const ten = tenNgan(x.ten), cl = mgr && x.tt === "cho" && !qua ? `data-pdsua="${esc(x.id)}" role="button" tabindex="0"` : "";
+          if (x.loai === "nghi") return `<span class="toff ${bars ? "xung" : ""}" ${cl} title="${esc(ten + " · " + muTxt(x))}">✋ ${esc(ten)} · ${esc(JP("休み", "nghỉ"))}${x.tt === "cho" ? " ?" : ""}${bars ? " · ⚠ " + esc(JP("シフトあり", "đang có ca")) : ""}</span>`;
+          if (x.tu && x.den) return `<span class="tb pref" ${cl} style="${lcVar(r, uid)};left:${pc(hm2m(x.tu))};width:calc(${pc(hm2m(x.den))} - ${pc(hm2m(x.tu))})" title="${esc(ten + " · " + muTxt(x) + (x.ghi_chu ? " · " + x.ghi_chu : ""))}"><b>○ ${esc(ten)}</b><span>${esc(hmS(x.tu) + "–" + hmS(x.den))}?</span></span>`;
+          return `<span class="toff" ${cl}>○ ${esc(ten)} · ${esc(JP("出勤可（時間未定）", "làm được, chưa ghi giờ"))}</span>`; }).join("");
+        const t = th.filter(x => x.uid === uid)[0], v0 = t && t.vao ? hm2m(t.vao) : 0, v1 = t ? (t.ra ? hm2m(t.ra) : n === hom ? bay : 0) : 0;
+        const act = t && t.vao && v1 > v0 ? `<i class="ta" style="left:${pc(v0)};width:calc(${pc(v1)} - ${pc(v0)})" title="${esc(JP("実績", "Thực tế") + " " + t.vao + "–" + (t.ra || "…"))}"></i>` : "";
+        return bars && pr ? `<div class="tln">${bars}${act}</div><div class="tln pl">${pr}</div>` : `<div class="tln">${bars}${pr}${act}</div>`; }).join("");
+      const now = n === hom && bay >= a && bay <= b ? `<i class="tnow" style="left:${pc(bay)}"></i>` : "";
+      return `<section class="tday ${n === hom ? "today" : ""} ${qua ? "past" : ""}" id="d-${n}">
+       <div class="tdh"><div class="sd ${dowCls(n)}"><b>${+n.slice(5, 7)}/${+n.slice(8, 10)}</b><span>${esc(JP(DOW[dowOf(n)][0], DOW[dowOf(n)][1]))}</span></div>${n === hom ? `<span class="chip acc">${esc(JP("今日", "Hôm nay"))}</span>` : ""}
+        <span class="sp"></span><span class="hint">${soNg ? soNg + esc(JP("人", " người")) + " · " + gH(tg) + "h" : ""}</span>
+        ${laNv && !qua ? `<button class="btn ghost sm" data-muon="${n}">${esc(JP("希望", "Mong muốn"))}</button>` : ""}${mgr && !qua ? `<button class="btn ghost sm tadd" data-caadd="${n}" aria-label="${esc(JP("シフト追加", "Thêm ca"))}">＋</button>` : ""}</div>
+       ${uids.length ? `<div class="tax">${ax.join("")}</div><div class="tcv">${cv.join("")}</div><div class="tlw" style="--h:${H}">${lanes}${now}</div>`
+        : mgr ? `<div class="tempty ${qua ? "" : "z"}">${esc(JP("出勤者なし", "Chưa có ai làm"))}${qua ? "" : esc(JP("（定休日なら無視）", " – bỏ qua nếu tiệm nghỉ"))}</div>` : `<div class="tempty">${esc(JP("シフトはまだ公開されていません", "Chưa có lịch công bố"))}</div>`}</section>`; }).join("");
+  } else if (mode === "b") {
+    const ids = r.nv.map(x => x.uid); r.ca.forEach(s => { if (ids.indexOf(s.uid) < 0) ids.push(s.uid); });
+    const tenOf = uid => (r.nv.filter(x => x.uid === uid)[0] || r.ca.filter(s => s.uid === uid)[0] || { ten: uid }).ten;
+    const rows = ids.filter(uid => mgr || gioNg[uid] || uid === me).map(uid => {
+      const tot = rr2(r.ca.filter(s => s.uid === uid).reduce((t, s) => t + s.gio, 0));
+      return `<tr><th class="st" style="${lcVar(r, uid)}"><span class="ldot"></span>${esc(tenNgan(tenOf(uid)))}</th>${ngays.map(n => {
+        const cs = r.ca.filter(s => s.uid === uid && s.ngay === n), mu = r.muon.filter(x => x.uid === uid && x.ngay === n && muCho(x)), qua = n < hom;
+        const act = mgr && !qua ? `data-caadd="${n}" data-uid="${esc(uid)}" title="${esc(JP("タップでシフト追加", "Bấm để thêm ca"))}"` : uid === me && laNv && !qua ? `data-muon="${n}" title="${esc(JP("タップで希望を出す", "Bấm để gửi mong muốn"))}"` : "";
+        return `<td class="${n === hom ? "today" : ""} ${qua ? "past" : ""}" ${act}>${cs.map(s => `<span class="sp3 ${uid === me ? "me" : ""} ${s.nhap ? "draft" : ""}" style="${lcVar(r, uid)}" ${mgr ? `data-ca="${esc(s.id)}"` : ""} title="${esc(caTitle(s))}">${esc(hmS(s.bat_dau))}<i>–</i>${esc(hmS(s.ket_thuc))}</span>`).join("")}
+          ${mu.map(x => `<span class="sp3 ${x.loai === "nghi" ? "off" : "pref"}" ${mgr && x.tt === "cho" && !qua ? `data-pdsua="${esc(x.id)}"` : ""} title="${esc(muTxt(x))}">${x.loai === "nghi" ? "✋" + esc(JP("休", "nghỉ")) : "○" + esc(x.tu ? hmS(x.tu) + "–" + hmS(x.den) : "?")}</span>`).join("")}</td>`; }).join("")}<td class="r"><b>${gH(tot)}</b>h</td></tr>`; }).join("");
+    const dem = n => Object.keys(r.ca.filter(s => s.ngay === n).reduce((o, s) => (o[s.uid] = 1, o), {})).length;
+    body = `<div class="card lgc">${legend}<div class="lkey">${mgr ? `<span><i class="k-draft"></i>${esc(JP("下書き", "Nháp"))}</span>` : ""}<span><i class="k-pref"></i>${esc(JP("希望（承認待ち）", "Mong muốn chờ duyệt"))}</span><span class="hint">${esc(mgr ? JP("空欄をタップ → その人のシフト追加", "Bấm ô trống → thêm ca cho người đó") : JP("自分の行をタップ → 希望を出す", "Bấm ô hàng của bạn → gửi mong muốn"))}</span></div></div>
+     <div class="card" style="padding:0;overflow:hidden"><div class="scroll"><table class="stb"><thead><tr><th class="st">${esc(JP("スタッフ", "Nhân viên"))}</th>${ngays.map(n => `<th class="${n === hom ? "today" : ""} ${dowCls(n)}"><b>${+n.slice(5, 7)}/${+n.slice(8, 10)}</b>${esc(JP(DOW[dowOf(n)][0], DOW[dowOf(n)][1]))}</th>`).join("")}<th class="r">${esc(JP("合計", "Tổng"))}</th></tr></thead>
+     <tbody>${rows || `<tr><td colspan="9" class="hint">—</td></tr>`}</tbody>
+     <tfoot><tr><th class="st">${esc(JP("人数", "Số người"))}</th>${ngays.map(n => { const c = dem(n); return `<td class="${n === hom ? "today" : ""} ${!c && n >= hom && mgr ? "z" : ""}">${c}</td>`; }).join("")}<td class="r"><b>${gH(caV.reduce((t, s) => t + s.gio, 0))}</b>h</td></tr></tfoot></table></div></div>
+     <div class="row noprint" style="justify-content:flex-end"><button class="btn ghost sm" data-print>🖨 ${esc(JP("印刷", "In bảng"))}</button></div>`;
+  } else {
+    body = `<div class="card lgc">${legend}<div class="lkey">${mgr ? `<span><i class="k-z"></i>${esc(JP("出勤者なし", "Không ai làm"))}</span>` : ""}<span><i class="k-q">1</i>${esc(JP("承認待ち", "Mong muốn chờ duyệt"))}</span><span class="hint">${esc(JP("日付をタップ → その日の詳細", "Bấm ngày → xem chi tiết ngày đó"))}</span></div></div>
+     <div class="card mcal"><div class="mch">${[1, 2, 3, 4, 5, 6, 0].map(d => `<div class="${d === 0 ? "sun" : d === 6 ? "sat" : ""}">${esc(JP(DOW[d][0], DOW[d][1]))}</div>`).join("")}</div><div class="mcg">${ngays.map(n => {
+      const out = !trong(n), cs = r.ca.filter(s => s.ngay === n).sort((x, y) => x.bat_dau < y.bat_dau ? -1 : 1), us = [], cho = r.muon.filter(x => x.ngay === n && x.tt === "cho").length;
+      cs.forEach(s => { if (us.indexOf(s.uid) < 0) us.push(s.uid); });
+      return `<a class="mc ${out ? "out" : ""} ${n === hom ? "today" : ""} ${n < hom ? "past" : ""} ${cs.some(s => s.uid === me) ? "mine" : ""} ${!cs.length && !out && n >= hom && mgr ? "z" : ""}" href="#/lich/${n}/d" aria-label="${esc(mdL(n) + " · " + us.length + JP("人", " người"))}">
+        <b class="${dowCls(n)}">${+n.slice(8, 10)}</b><div class="mcp">${us.map(uid => { const s = cs.filter(x => x.uid === uid);
+          return `<span class="mi ${uid === me ? "me" : ""} ${s.every(x => x.nhap) ? "draft" : ""}" style="${lcVar(r, uid)}" title="${esc(s.map(caTitle).join(" / "))}"><i>${esc(tatTen(s[0].ten))}</i><em>${esc(s.map(x => hmS(x.bat_dau) + "–" + hmS(x.ket_thuc)).join(", "))}</em></span>`; }).join("")}</div>
+        ${cho && !out ? `<span class="mcq" title="${esc(JP("承認待ち", "Chờ duyệt"))}">${cho}</span>` : ""}</a>`; }).join("")}</div></div>`;
+  }
+  return head + xemMoi + lbar + toiCard + body;
 };
-function caForm(s, ngay, pm){ const r = window._sch; let last = {}; try { last = JSON.parse(localStorage.getItem("yume_ca_last") || "{}"); } catch (e) {}
+const caPre = r => { const c = {}; (r.ca || []).forEach(x => { const k = x.bat_dau + "–" + x.ket_thuc; c[k] = (c[k] || 0) + 1; }); const ks = Object.keys(c).sort((x, y) => c[y] - c[x]).slice(0, 4);
+  return ks.length ? `<div class="capre"><span class="hint">${esc(JP("よく使う時間", "Giờ hay dùng"))}</span>${ks.map(k => `<button type="button" class="lchip" data-capre="${esc(k)}">${esc(k)}</button>`).join("")}</div>` : ""; };
+function caForm(s, ngay, pm, uid0){ const r = window._sch; let last = {}; try { last = JSON.parse(localStorage.getItem("yume_ca_last") || "{}"); } catch (e) {}
   const mu = r.muon.filter(x => x.ngay === (s ? s.ngay : ngay) && (!pm || x.id !== pm.id));
   sheet(`<h2>${pm ? esc(JP("希望を修正して確定", "Sửa mong muốn → chốt ca")) : s ? esc(JP("シフト修正", "Sửa ca")) : esc(JP("シフト追加", "Thêm ca")) } · ${esc(mdL(s ? s.ngay : ngay))}</h2>
    ${pm ? `<div class="card" style="background:var(--warn-s)"><b>${esc(pm.ten)}</b>: ${esc(muTxt(pm))}${pm.ghi_chu ? " · " + esc(pm.ghi_chu) : ""}<div class="hint">${esc(JP("時間を決めて保存するとシフト確定・本人に通知", "Đặt giờ rồi Lưu → thành ca chính thức, báo nhân viên"))}</div></div>` : ""}
    ${mu.length ? `<div class="card" style="background:var(--bg)"><div class="hint">${esc(JP("希望（タップで入力）", "Mong muốn của nhân viên (bấm để điền)"))}</div>${mu.map(x => `<div class="sp2" ${x.loai === "co" ? `data-prefpick="${esc(x.uid)}|${esc(x.tu)}|${esc(x.den)}"` : ""}>${x.loai === "nghi" ? "✋" : "○"} ${esc(x.ten)} ${x.loai === "nghi" ? esc(JP("休み希望", "muốn nghỉ")) : esc(JP("出勤可", "làm được")) + " " + esc((x.tu || "") + (x.den ? "–" + x.den : ""))}</div>`).join("")}</div>` : ""}
-   <form id="fCa"><input type="hidden" name="ca_id" value="${esc(s ? s.id : "")}"><input type="hidden" name="muon_id" value="${esc(pm ? pm.id : "")}">${fld(B("staff"), "uid", s ? s.uid : pm ? pm.uid : "", { sel: r.nv.map(x => [x.uid, x.ten + " (" + x.uid + ")"]) })}${fld(B("date"), "ngay", s ? s.ngay : ngay, { type: "date" })}
-   <div class="grid g2">${fld(J("開始", "Bắt đầu"), "bat_dau", s ? s.bat_dau : pm && pm.tu || last.bd || "10:00", { type: "time" })}${fld(J("終了", "Kết thúc"), "ket_thuc", s ? s.ket_thuc : pm && pm.den || last.kt || "19:00", { type: "time" })}</div>
+   <form id="fCa"><input type="hidden" name="ca_id" value="${esc(s ? s.id : "")}"><input type="hidden" name="muon_id" value="${esc(pm ? pm.id : "")}">${fld(B("staff"), "uid", s ? s.uid : pm ? pm.uid : uid0 || "", { sel: r.nv.map(x => [x.uid, x.ten + " (" + x.uid + ")"]) })}${fld(B("date"), "ngay", s ? s.ngay : ngay, { type: "date" })}
+   ${caPre(r)}<div class="grid g2">${fld(J("開始", "Bắt đầu"), "bat_dau", s ? s.bat_dau : pm && pm.tu || last.bd || "10:00", { type: "time" })}${fld(J("終了", "Kết thúc"), "ket_thuc", s ? s.ket_thuc : pm && pm.den || last.kt || "19:00", { type: "time" })}</div>
    ${fld(J("休憩（分）", "Nghỉ giải lao (phút)"), "nghi", s ? s.nghi : "", { num: 1, ph: JP("空欄＝自動（6h超45分・8h超60分）", "Để trống = tự tính (>6 giờ 45 phút, >8 giờ 60 phút)") })}${fld(B("note"), "ghi_chu", s ? s.ghi_chu : "")}
    ${!s || s.nhap ? `<label class="row" style="gap:8px;margin-top:10px"><input type="checkbox" name="cong_bo" ${pm ? "checked" : ""}> ${J("すぐ公開してスタッフに通知", "Công bố ngay (gửi thông báo cho nhân viên)")}</label>` : `<div class="hint" style="margin-top:8px">${esc(JP("公開済み：保存するとスタッフに変更が通知されます", "Ca đã công bố: lưu là nhân viên nhận thông báo đổi ca"))}</div>`}
    <div class="err" id="fErr"></div><button class="btn block" style="margin-top:12px">${B("save")}</button>
@@ -1485,6 +1639,7 @@ async function muonTuan(wk, btn){
    <div class="hint" style="margin-top:6px">${esc(JP("店長が承認するとシフト確定・通知が届きます。承認後に変えると再承認待ちになります。", "Quản lý bấm Đồng ý là thành ca chính thức, bạn nhận thông báo. Đổi mong muốn sau khi duyệt → chờ duyệt lại."))}</div></form>`); }
 function mtSet(sel, v){ const f = $("#fMuonTuan"); if (!f || sel.disabled) return; if (v !== undefined) sel.value = v; const n = sel.dataset.mtsel, on = sel.value === "co", a = f["t_" + n], b = f["d_" + n];
   a.disabled = b.disabled = !on; if (on && !a.value) a.value = $("#mtTu").value; if (on && !b.value) b.value = $("#mtDen").value; }
+document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("[role=button][data-pdsua]")) { e.preventDefault(); e.target.click(); } });
 document.addEventListener("change", e => { if (e.target.dataset && e.target.dataset.mtsel) mtSet(e.target); if (e.target.id === "ktUid") location.hash = "#/lich/" + e.target.dataset.tu + "/t/" + e.target.value; });
 FORMS.fMuonTuan = async (f, d, btn) => { const wk = d.wk, ex = window._mt || {}, ds = [];
   for (let i = 0; i < 7; i++) { const n = addD(wk, i), l = d["l_" + n], x = ex[n]; if (l === undefined) continue;
@@ -1524,6 +1679,9 @@ const prefRun = async (btn, ids, kq, ly) => { const r = await busy(btn, () => ap
   else toast(kq === "duyet" ? JP(r.so + "件承認・本人に通知", "Đã duyệt " + r.so + " mong muốn, đã báo nhân viên") : JP("不可を通知しました", "Đã báo không duyệt")); };
 document.addEventListener("click", async e => {
   const mt = e.target.closest("[data-muontuan]"); if (mt && !mt.disabled) return muonTuan(mt.dataset.muontuan, mt);
+  const tg = e.target.closest("[data-tog]"); if (tg) { const el = document.getElementById(tg.dataset.tog); if (el) { el.hidden = !el.hidden; tg.setAttribute("aria-expanded", String(!el.hidden)); if (!el.hidden) el.scrollIntoView({ block: "nearest", behavior: "smooth" }); } return; }
+  const cpr = e.target.closest("[data-capre]"); if (cpr) { const f = $("#fCa"), k = cpr.dataset.capre.split("–"); if (f) { f.bat_dau.value = k[0]; f.ket_thuc.value = k[1]; } return; }
+  if (e.target.closest("[data-print]")) return window.print();
   const ma = e.target.closest("[data-mtall]"); if (ma) { document.querySelectorAll("#fMuonTuan [data-mtsel]").forEach(s => mtSet(s, ma.dataset.mtall)); return; }
   const po = e.target.closest("[data-pdok]"); if (po) return prefRun(po, [po.dataset.pdok], "duyet");
   const pa = e.target.closest("[data-pdall]"); if (pa && window._sch) { const ids = window._sch.muon.filter(x => x.tt === "cho" && x.ngay >= window._sch.hom_nay).map(x => x.id);
@@ -1531,7 +1689,7 @@ document.addEventListener("click", async e => {
   const pn = e.target.closest("[data-pdno]"); if (pn) { const ly = prompt(JP("不可の理由（本人に表示されます）", "Lý do không duyệt (nhân viên sẽ thấy)"), ""); if (ly === null) return; return prefRun(pn, [pn.dataset.pdno], "tu_choi", ly); }
   const ps = e.target.closest("[data-pdsua]"); if (ps && window._sch) { const x = window._sch.muon.filter(m => m.id === ps.dataset.pdsua)[0]; if (x) return caForm(null, x.ngay, x); }
   const c = e.target.closest("[data-ca]"); if (c && window._sch) return caForm(window._sch.ca.filter(s => s.id === c.dataset.ca)[0]);
-  const a = e.target.closest("[data-caadd]"); if (a && window._sch) return caForm(null, a.dataset.caadd);
+  const a = e.target.closest("[data-caadd]"); if (a && window._sch) return caForm(null, a.dataset.caadd, null, a.dataset.uid);
   const m = e.target.closest("[data-muon]"); if (m && window._sch) return muonForm(m.dataset.muon);
   const pk = e.target.closest("[data-prefpick]"); if (pk) { const [u, tu, den] = pk.dataset.prefpick.split("|"), f = $("#fCa"); if (f) { f.uid.value = u; if (tu) f.bat_dau.value = tu; if (den) f.ket_thuc.value = den; } return; }
   const h = e.target.closest("[data-cahuy]"); if (h) { const s = window._sch.ca.filter(x => x.id === h.dataset.cahuy)[0]; if (!s || !confirm(JP("このシフトを取り消しますか？", "Hủy ca này?") + " " + s.ten + " " + s.ngay + " " + s.bat_dau + "–" + s.ket_thuc)) return;
