@@ -3,7 +3,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="yume-build" content="e084d641">
+<meta name="yume-build" content="7e38f13d">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://yumebeautyspa.com; font-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; worker-src 'self'; manifest-src 'self'">
 <meta name="referrer" content="same-origin">
 <script>if (window.top !== window.self) { try { window.top.location.replace(window.self.location.href); } catch (e) { document.documentElement.style.display = "none"; } }</script>
@@ -268,7 +268,7 @@ button.tb,.tb[role=button],.toff[role=button]{cursor:pointer}button.tb:hover{fil
 /* ===== Kết nối ===== */
 const EXEC = window.YUME_EXEC || "https://script.google.com/macros/s/AKfycbzCZN4zLhUl0K0emn6Rqy8HpyyqSWN4c1NJvTIBpm4sspG4p6c4Kl5jYYhxffua1I4z/exec";
 const GAS = !!(window.google && google.script && google.script.run);
-const APP_VER = "38"; // số phiên bản hiện trong mục "Khác" – tăng mỗi lần triển khai
+const APP_VER = "39"; // số phiên bản hiện trong mục "Khác" – tăng mỗi lần triển khai
 const MENU_URL = window.YUME_MENU_URL || "https://yumebeautyspa.com/assets/js/menu-data.js";
 
 /* ===== Từ điển: mọi chữ là cặp [日本語, Tiếng Việt] ===== */
@@ -360,7 +360,7 @@ const CAT = {hand:["ハンド","Nail tay"],fixed:["定額","Mẫu cố định"]
    tính từ menu-data.js đọc lúc chạy (WM); chưa đọc được thì dùng bảng dự phòng. menu_id giữ nguyên <cat.id>-NN nên dữ liệu cũ không đổi. */
 const CATNO0 = {hand:"A1",fixed:"A2",custom:"A3",tips:"A4",foot:"A5",care:"A6",addon:"A7",off:"A8",offonly:"A9",facial:"B1",special:"B2",light:"C1",kids:"C2",course:"C3",set:"D"}; // WAX tạm dừng 2/12 khuya (menu-data.js paused): không mã, không hiện
 const GRP0 = [["A","ネイル","Nail"],["B","フェイシャル","Chăm sóc da mặt"],["C","ムダ毛ケア","Chăm sóc lông"],["D","セット","Combo"]];
-let WM = (() => { try { const o = JSON.parse(localStorage.getItem("yume_wm2") || "null"); return o && o.no ? o : null; } catch (e) { return null; } })();
+let WM = (() => { try { const o = JSON.parse(localStorage.getItem("yume_wm3") || "null"); return o && o.no ? o : null; } catch (e) { return null; } })();
 const isWebId = id => /^[a-z]+-\d{2}$/.test(String(id || ""));
 const catNo = c => (WM && WM.no[c]) || CATNO0[c] || "";
 const mCat = m => isWebId(m.menu_id) ? m.cat : "_x";                       // dịch vụ nhập tay (custom-001…) không lẫn với A3 持ち込み (custom-01…)
@@ -372,13 +372,14 @@ function codeOf(id){ const x = String(id || "").match(/^([a-z]+)-(\d{2})$/); if 
 const codeTag = id => { const c = codeOf(id); return c ? `<span class="code">${esc(c)}</span>` : ""; };
 const catHead = c => (catNo(c) ? `<span class="code">${esc(catNo(c))}</span>` : "") + CJ(c);
 /** Đọc nhóm, số mục (cat.no), giá 6回 (six) từ menu-data.js. */
-function webMeta(Mn){ const no = {}, grp = [], six = {}, nm = {};
+function webMeta(Mn){ const no = {}, grp = [], six = {}, nm = {}, cs = {}, cd = {};
   (Mn.groups || []).forEach(g => grp.push([g.key, (g.t || {}).ja || g.en || g.key, (g.t || {}).vi || ""]));
   Mn.cats.forEach(c => { if (c.no) no[c.id] = c.no; nm[c.id] = [(c.t || {}).ja || c.id, (c.t || {}).vi || ""];
-    c.items.forEach((it, i) => { if (it.six) six[c.id + "-" + String(i + 1).padStart(2, "0")] = it.six; }); });
+    if (Array.isArray(c.courses)) cd[c.id] = c.courses; // [["six",5,6],["twelve",9,12]] = [khóa giá, trả bằng số lần, số lần]
+    c.items.forEach((it, i) => { const id = c.id + "-" + String(i + 1).padStart(2, "0"); if (it.six) six[id] = it.six; ["six", "twelve", "five"].forEach(k => { if (it[k]) (cs[id] = cs[id] || {})[k] = it[k]; }); }); });
   if (Mn.sets) no.set = Mn.sets.no || "D";
-  return { no, grp, six, nm, at: Date.now() }; }
-function setWM(Mn){ try { WM = webMeta(Mn); localStorage.setItem("yume_wm2", JSON.stringify(WM)); } catch (e) {} }
+  return { no, grp, six, nm, cs, cd, at: Date.now() }; }
+function setWM(Mn){ try { WM = webMeta(Mn); localStorage.setItem("yume_wm3", JSON.stringify(WM)); } catch (e) {} }
 let LANG = (() => { try { const v = localStorage.getItem("yume_lang"); if (/^(ja|vi|jv)$/.test(v || "")) return v; const s = localStorage.getItem("yume_sub"); return s === "0" ? "ja" : s === "1" ? "jv" : ""; } catch (e) { return ""; } })();
 let sub = LANG === "jv"; // ja = chỉ tiếng Nhật · vi = chỉ tiếng Việt · jv = Nhật to + Việt nhỏ
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -2193,7 +2194,8 @@ M.menu = async () => { const r = await api("menu_list"); if (!r.ok) return errCa
     return `<span class="mthumbs">${w ? `<span><img class="thumb" src="${esc(w)}" alt="" loading="lazy" style="${ex ? "" : "opacity:.55"}"><b>${ex ? "Web" : esc(JP("共通", "Nhóm"))}</b></span>` : `<span class="none">Web —</span>`}${S.sq ? (s ? `<span><img class="thumb" src="${esc(s)}" alt="" loading="lazy"><b>Square</b></span>` : `<span class="none">Sq —</span>`) : ""}</span>`; };
   if (!WM) loadPhotos().then(() => { if (location.hash === "#/m/menu" && !Q.touched) render(); });
   const st = window._mst || (window._mst = { grp: "", cat: "" }), list = mByGrp(r.list.filter(m => mMatch(m, st, ""))), cats = Array.from(new Set(list.map(mCat)));
-  const six = m => WM && WM.six && WM.six[m.menu_id] ? `<div class="d">${esc(JP("6回コース", "Gói 6 lần"))} ${yen(WM.six[m.menu_id])}</div>` : "";
+  const six = m => { const c = WM && WM.cs && WM.cs[m.menu_id]; if (!c) return WM && WM.six && WM.six[m.menu_id] ? `<div class="d">${esc(JP("6回コース", "Gói 6 lần"))} ${yen(WM.six[m.menu_id])}</div>` : "";
+    return `<div class="d">${Object.keys(PKC).filter(k => c[PKC[k].key]).map(k => esc(JP(PKS[k], PKC[k].vi)) + " " + yen(c[PKC[k].key]) + (m.che_do === "FROM" ? "〜" : "")).join(" · ")}</div>`; };
   return `<div class="row" style="margin-bottom:10px"><h1 style="margin:0">${B("menu")}</h1><span class="sp"></span>${S.sq ? `<button class="btn ghost sm" id="sqCheck">${B("sqCheck")}</button>` : ""}${can("menu_edit") ? `<button class="btn soft sm" id="mSync">↻ ${B("syncMenu")}</button><button class="btn sm" data-medit="">＋ ${B("custom")}</button>` : ""}</div>
   <div class="card" style="background:var(--info-s)"><div class="hint" style="color:var(--info)">${J("メニューと価格はWebサイト（Squareと同じ YumeSpa Menu.docx）から自動で同期されます。コード（A1-1、C1-6、D-2）はWebサイトと同じで、お客様への案内に使えます。「店頭価格」のメニューは会計時に金額を必ず入力。追加サービスは「＋メニュー外」、コース・1年プランは「コース契約」で入力。", "Menu và giá tự đồng bộ từ website (cùng nguồn YumeSpa Menu.docx với Square). Mã (A1-1, C1-6, D-2) giống website, dùng khi nói với khách. Món \"Giá tại quán\" phải nhập giá khi thu tiền. Dịch vụ thêm nhập ở \"＋ Ngoài menu\", gói / 1年プラン nhập ở mục \"Liệu trình\".")}</div></div>
   <div id="mmtabs">${mTabs(r.list, st).replace(/data-grp=/g, "data-mgrp=").replace(/data-cat=/g, "data-mcat=")}</div>
@@ -2271,8 +2273,8 @@ M.pkg = async p => {
     ${c.list.map(z => `<div class="li" data-fid="${esc(z.pkg_id || z.id)}"><div class="m"><div class="t">${esc(z.ten)} · <span class="money" style="color:${z.so_tien < 0 ? "var(--bad)" : "inherit"}">${yen(z.so_tien)}</span></div><div class="d">${esc(z.id)} · ${esc(z.pkg_id || "")} · ${esc(z.su_kien)}</div></div>${chip(z.trang_thai_ht === "REVIEW" ? "PENDING" : z.trang_thai_ht)}
      ${["PENDING","REVIEW"].indexOf(z.trang_thai_ht) >= 0 && S.me.vai_tro === "owner" ? `<button class="btn sm" data-hh="${esc(z.id)}">${B("approve")}</button>` : ""}</div>`).join("") || `<div class="empty">—</div>`}<p class="hint">${J("返金・解約のマイナスは確認用で、給与から自動控除しません", "Dòng âm do hoàn/hủy chỉ để xem xét, không tự trừ vào lương")}</p>` : errCard(c); }
   else { const td = r.today || today();
-    body = `${r.srv >= 38 ? "" : `<div class="flag b" style="display:block;margin-bottom:10px;padding:8px 10px">${J("サーバー（Apps Script）がバージョン38未満のため、コース種類・書面交付日・保護者などの新しい項目はまだ保存されません。オーナーがApps Scriptを更新してください。", "Máy chủ Apps Script chưa lên bản 38: các ô mới (loại gói, ngày đưa giấy, phụ huynh…) chưa lưu được. Giám đốc cần triển khai Apps Script bản mới.")}</div>`}
-    <div class="row" style="margin-bottom:8px"><span class="hint">${J("6回コース・1年プラン・店頭価格コース。前払いはAirペイ不可。", "Gói 6 lần, 1年プラン, gói giá tại quán. Không thu trước qua Airペイ.")}</span><span class="sp"></span><button class="btn sm" data-pk="">＋ ${B("new_")}</button></div>
+    body = `${r.srv >= 39 ? "" : `<div class="flag b" style="display:block;margin-bottom:10px;padding:8px 10px">${r.srv >= 38 ? J("サーバー（Apps Script）がバージョン39未満のため、12回コース・フェイシャル5回コースは種類「その他」で保存されます（回数・金額・期限は保存されます）。オーナーがApps Scriptを更新してください。", "Máy chủ Apps Script chưa lên bản 39: gói 12 lần và facial 5 lần lưu với loại \"Khác\" (số lần, giá, hạn vẫn lưu đúng). Giám đốc cần triển khai Apps Script bản mới.") : J("サーバー（Apps Script）がバージョン38未満のため、コース種類・書面交付日・保護者などの新しい項目はまだ保存されません。オーナーがApps Scriptを更新してください。", "Máy chủ Apps Script chưa lên bản 38: các ô mới (loại gói, ngày đưa giấy, phụ huynh…) chưa lưu được. Giám đốc cần triển khai Apps Script bản mới.")}</div>`}
+    <div class="row" style="margin-bottom:8px"><span class="hint">${J("6回・12回コース、フェイシャル5回コース、1年プラン、店頭価格コース。前払いはAirペイ不可。", "Gói 6 lần, 12 lần, facial 5 lần, 1年プラン, gói giá tại quán. Không thu trước qua Airペイ.")}</span><span class="sp"></span><button class="btn sm" data-pk="">＋ ${B("new_")}</button></div>
     ${r.list.map(x => { const used = x.da_dung_hl != null ? x.da_dung_hl : x.da_dung, co = x.co || pkFlags(x, used, td);
       return `<div class="li" data-fid="${esc(x.pkg_id)}" style="flex-wrap:wrap"><div class="m" style="min-width:220px"><div class="t" style="white-space:normal">${pCode(x)}${esc(x.mo_ta)} <span class="hint">${esc(x.khach || "")}</span></div>
       <div class="d" style="white-space:normal">${esc(x.pkg_id)}${x.loai_goi && PKS[x.loai_goi] ? " · " + esc(PKS[x.loai_goi]) : ""} · ${yen(x.gia_gom_thue)} · ${esc(P("recv"))} ${yen(x.da_thu)} · ${esc(JP("利用", "đã dùng"))} ${used}/${x.so_buoi}${x.ket_thuc ? " · " + esc(JP("期限", "hạn")) + " " + esc(x.ket_thuc) : ""} · ${esc(x.ten_chot)}</div>
@@ -2314,11 +2316,15 @@ document.addEventListener("click", async e => {
     ${fld(J("コース（任意）", "Liệu trình (tùy chọn)"), "pkg_id", "", { sel: [["", "—"]].concat((window._pk.list || []).map(x => [x.pkg_id, x.pkg_id + " " + x.mo_ta])) })}${fld(B("date"), "ngay", today(), { type: "date" })}${fld(B("reason"), "ly_do", "", { req: 1 })}<div class="err" id="fErr"></div><button class="btn block" style="margin-top:10px">${B("save")}</button></form>`); }
 });
 /* ===== Bản 38: gói / hợp đồng theo 特定商取引法 (quy tắc giám đốc chốt 2/12) ===== */
-const PKL = { SIX: ["6回コース（6回分を5回の料金・12か月）", "Gói 6 lần (trả giá 5 lần, dùng 12 tháng)"], YEAR: ["1年プラン（最大8回・6週間以上あけて・6回分の料金）", "1年プラン (tối đa 8 lần, cách ≥ 6 tuần, giá = 6 lần)"],
+const PKL = { SIX: ["6回コース（6回分を5回の料金・12か月）", "Gói 6 lần (trả giá 5 lần, dùng 12 tháng)"], TWELVE: ["12回コース（12回分を9回の料金・24か月）", "Gói 12 lần (trả giá 9 lần, dùng 24 tháng)"],
+  FIVE: ["フェイシャル5回コース（5回分を4回の料金・6か月）", "Facial 5 lần (trả giá 4 lần, dùng 6 tháng)"], YEAR: ["1年プラン（最大8回・6週間以上あけて・6回分の料金）", "1年プラン (tối đa 8 lần, cách ≥ 6 tuần, giá = 6 lần)"],
   WAX5: ["WAX VIO 5回（¥24,750・12か月）", "WAX VIO 5 lần (¥24,750, 12 tháng)"], ASK: ["店頭価格のコース（スペシャルケア・ムダ毛コース）", "Gói giá tại quán (liệu trình da, gói lông)"], OTHER: ["その他", "Khác"] };
 /* Loại gói đang tắt (giữ mã để bật lại): WAX VIO 5回 tạm dừng theo giám đốc 2/12 khuya. Bật lại = xóa WAX5 khỏi đây (và đưa WAX về menu-data.js). */
 const PK_OFF = { WAX5: true };
-const PKS = { SIX: "6回コース", YEAR: "1年プラン", WAX5: "WAX 5回", ASK: "店頭価格コース", OTHER: "" };
+/* Gói có giá trên website (menu-data.js courses): khóa giá, số lần trả, số lần, số tháng dùng. */
+const PKC = { SIX: { key: "six", pay: 5, n: 6, mo: 12, vi: "Gói 6 lần" }, TWELVE: { key: "twelve", pay: 9, n: 12, mo: 24, vi: "Gói 12 lần" }, FIVE: { key: "five", pay: 4, n: 5, mo: 6, vi: "Facial 5 lần" } };
+const PKM = { SIX: 12, TWELVE: 24, FIVE: 6, YEAR: 12, WAX5: 12 }; // số tháng dùng → tự tính hạn
+const PKS = { SIX: "6回コース", TWELVE: "12回コース", FIVE: "フェイシャル5回コース", YEAR: "1年プラン", WAX5: "WAX 5回", ASK: "店頭価格コース", OTHER: "" };
 const PKF = { tokusho_docs: ["bad", "特商法の書面 交付日未入力", "Chưa ghi ngày đưa giấy 特商法"], parent_consent: ["bad", "保護者の同意書 未", "Chưa có giấy đồng ý phụ huynh"],
   expired: ["warn", "有効期限切れ", "Hết hạn dùng"], cooling_off: ["info", "クーリング・オフ中", "Trong hạn hủy"] };
 const pkFlagChip = (f, x) => { const z = PKF[f]; return z ? `<span class="chip ${z[0]}">${J(z[1], z[2])}${f === "cooling_off" && x.het_huy ? " 〜" + esc(x.het_huy) : ""}</span>` : ""; };
@@ -2335,19 +2341,21 @@ function pkFlags(x, used, td){ const f = [];
 function pkRefund(x, used, paid, td){ const n = x.so_buoi || 0, gia = x.gia_gom_thue || 0, co = x.trang_thai === "SIGNED" && (x.het_huy ? td <= x.het_huy : pkTok(x) && !x.ngay_hd);
   if (co) return { kieu: "cooling_off", so_tien: Math.max(0, paid), da_dung_tien: 0 };
   const dv = n ? Math.floor(gia * Math.min(used, n) / n) : 0; return { kieu: "mid", so_tien: Math.max(0, paid - dv), da_dung_tien: dv, con_lai_buoi: Math.max(0, n - used) }; }
-function pkMenuOpts(lg, sel){ const mm = (S.home && S.home.menu || []).filter(m => isWebId(m.menu_id)), six = id => WM && WM.six && WM.six[id], hair = m => (m.cat === "light" || m.cat === "kids") && m.gia;
-  const L = lg === "SIX" ? mm.filter(m => six(m.menu_id) || hair(m)) : lg === "YEAR" ? mm.filter(hair) : lg === "WAX5" ? mm.filter(m => m.cat === "course" && m.gia)
+const pkCs = (id, k) => { const c = WM && WM.cs && WM.cs[id]; return c ? c[k] : k === "six" && WM && WM.six ? WM.six[id] : undefined; };
+function pkMenuOpts(lg, sel){ const mm = (S.home && S.home.menu || []).filter(m => isWebId(m.menu_id)), hair = m => (m.cat === "light" || m.cat === "kids") && m.gia, C = PKC[lg];
+  const L = C ? mm.filter(m => pkCs(m.menu_id, C.key) || (!(WM && WM.cs) && (lg === "FIVE" ? m.cat === "facial" : hair(m)))) : lg === "YEAR" ? mm.filter(hair) : lg === "WAX5" ? mm.filter(m => m.cat === "course" && m.gia)
     : lg === "ASK" ? mm.filter(m => (m.cat === "special" || m.cat === "course") && m.che_do === "UNPRICED") : mm;
-  const lab = m => (codeOf(m.menu_id) ? codeOf(m.menu_id) + " " : "") + m.ten_ja + " · " + (m.che_do === "UNPRICED" ? JP("店頭価格", "giá tại quán") : yen(m.gia)) + (six(m.menu_id) ? "（6回 " + yen(six(m.menu_id)) + "）" : "");
+  const lab = m => (codeOf(m.menu_id) ? codeOf(m.menu_id) + " " : "") + m.ten_ja + " · " + (m.che_do === "UNPRICED" ? JP("店頭価格", "giá tại quán") : yen(m.gia) + (m.che_do === "FROM" ? "〜" : "")) + (C && pkCs(m.menu_id, C.key) ? "（" + C.n + "回 " + yen(pkCs(m.menu_id, C.key)) + (m.che_do === "FROM" ? "〜" : "") + "）" : "");
   return `<option value="">— ${esc(JP("選択", "Chọn"))} —</option>` + (sel && !L.some(m => m.menu_id === sel) ? `<option value="${esc(sel)}" selected>${esc(codeOf(sel) || sel)}</option>` : "")
     + L.map(m => `<option value="${esc(m.menu_id)}" ${m.menu_id === sel ? "selected" : ""}>${esc(lab(m))}</option>`).join(""); }
-function pkPreset(lg, m, renew){ if (!m) return null; const code = codeOf(m.menu_id), sx = WM && WM.six && WM.six[m.menu_id];
-  if (lg === "SIX") return { so_buoi: 6, don_gia: m.gia, gia_gom_thue: sx || (m.gia ? m.gia * 5 : ""), mo_ta: "6回コース " + code + " " + m.ten_ja };
+function pkPreset(lg, m, renew){ if (!m) return null; const code = codeOf(m.menu_id), C = PKC[lg];
+  if (C) { const d = ((WM && WM.cd && WM.cd[m.cat]) || []).filter(x => x[0] === C.key)[0], n = d ? d[2] : C.n, pay = d ? d[1] : C.pay, p = pkCs(m.menu_id, C.key);
+    return { so_buoi: n, don_gia: m.gia, gia_gom_thue: p || (m.gia ? m.gia * pay : ""), mo_ta: PKS[lg] + " " + code + " " + m.ten_ja }; } // FIVE: giá 〜 (giá từ) – thêm tùy chọn thì sửa giá gói
   if (lg === "YEAR") return { so_buoi: 8, don_gia: m.gia, gia_gom_thue: m.gia ? Math.round(m.gia * 6 * (renew ? 0.8 : 1)) : "", mo_ta: "1年プラン " + code + " " + m.ten_ja + (renew ? "（更新80%）" : "") };
   if (lg === "WAX5") return { so_buoi: 5, don_gia: m.gia ? Math.round(m.gia / 5) : "", gia_gom_thue: m.gia, mo_ta: m.ten_ja + " " + code };
   return { mo_ta: (code ? code + " " : "") + m.ten_ja }; }
-const pkLegal = () => J("【コース・プランのルール】ご本人様のみ利用／妊娠・体調不良などは期限延長を相談／6回コース＝6回を5回分の料金・12か月有効／1年プラン＝12か月で最大8回・6週間以上あけて・6回分の料金・終了後は同じ部位を80%で更新可／" + (PK_OFF.WAX5 ? "" : "WAX VIO 5回 ¥24,750／") + "中途解約は（契約金額÷回数）×残り回数を返金・手数料なし／総額5万円超かつ1か月超は特定商取引法の対象：契約前に概要書面、契約後に契約書面を交付し、契約書面を受け取った日から8日間はクーリング・オフ可（全額返金）／前受金保全措置：なし／18歳未満は保護者が契約者となり同意書が必要。",
-  "[Quy tắc gói] Chỉ người mua dùng / mang thai, ốm… thì giãn hạn / Gói 6 lần = trả giá 5 lần, dùng 12 tháng / 1年プラン = tối đa 8 lần trong 12 tháng, mỗi lần cách ≥ 6 tuần, giá = 6 lần, hết gói làm lại cùng vùng giá 80% / " + (PK_OFF.WAX5 ? "" : "WAX VIO 5 lần ¥24,750 / ") + "Hủy giữa chừng hoàn (giá gói ÷ số lần) × số lần còn lại, không phí / Gói trên ¥50,000 và trên 1 tháng thuộc diện 特商法: đưa 概要書面 trước khi ký, 契約書面 sau khi ký; khách được hủy không lý do 8 ngày từ ngày nhận 契約書面 (hoàn hết) / 前受金保全: なし / Dưới 18 tuổi: phụ huynh đứng tên + giấy đồng ý.");
+const pkLegal = () => J("【コース・プランのルール】ご本人様のみ利用／妊娠・体調不良などは期限延長を相談／6回コース＝6回を5回分の料金・12か月有効／12回コース＝12回を9回分の料金・24か月有効／フェイシャル5回コース＝5回を4回分の料金・6か月有効／1年プラン＝12か月で最大8回・6週間以上あけて・6回分の料金・終了後は同じ部位を80%で更新可／" + (PK_OFF.WAX5 ? "" : "WAX VIO 5回 ¥24,750／") + "中途解約は（契約金額÷回数）×残り回数を返金・手数料なし／総額5万円超かつ1か月超は特定商取引法の対象：契約前に概要書面、契約後に契約書面を交付し、契約書面を受け取った日から8日間はクーリング・オフ可（全額返金）／前受金保全措置：なし／18歳未満は保護者が契約者となり同意書が必要。",
+  "[Quy tắc gói] Chỉ người mua dùng / mang thai, ốm… thì giãn hạn / Gói 6 lần = trả giá 5 lần, dùng 12 tháng / Gói 12 lần = trả giá 9 lần, dùng 24 tháng / Facial 5 lần = trả giá 4 lần, dùng 6 tháng / 1年プラン = tối đa 8 lần trong 12 tháng, mỗi lần cách ≥ 6 tuần, giá = 6 lần, hết gói làm lại cùng vùng giá 80% / " + (PK_OFF.WAX5 ? "" : "WAX VIO 5 lần ¥24,750 / ") + "Hủy giữa chừng hoàn (giá gói ÷ số lần) × số lần còn lại, không phí / Gói trên ¥50,000 và trên 1 tháng thuộc diện 特商法: đưa 概要書面 trước khi ký, 契約書面 sau khi ký; khách được hủy không lý do 8 ngày từ ngày nhận 契約書面 (hoàn hết) / 前受金保全: なし / Dưới 18 tuổi: phụ huynh đứng tên + giấy đồng ý.");
 /** Form gói: điền sẵn theo loại gói + dịch vụ, tự tính hạn dùng / hạn クーリング・オフ, cảnh báo 特商法 & phụ huynh. ch = tên ô vừa đổi ("" = chỉ vẽ cảnh báo). */
 function pkCalc(f, ch){ if (!f || !S.home) return; const g = n => f.elements[n], v = n => (g(n) ? g(n).value : ""), set = (n, val) => { if (g(n)) g(n).value = val == null ? "" : val; };
   if (f._hh0 === undefined) { f._hh0 = v("het_huy"); f._ky = v("ngay_ky"); }
@@ -2358,7 +2366,7 @@ function pkCalc(f, ch){ if (!f || !S.home) return; const g = n => f.elements[n],
   if (m && m.cat === "kids") g("duoi_18").checked = true; // C2 キッズ: luôn là trẻ em, phụ huynh ký
   $("#pkPh").style.display = g("duoi_18").checked ? "" : "none";
   if (ch === "ngay_ky" && (!v("bat_dau") || v("bat_dau") === f._ky)) set("bat_dau", v("ngay_ky"));
-  if (["loai_goi", "menu_id", "ngay_ky", "bat_dau"].indexOf(ch) >= 0 && ["SIX", "YEAR", "WAX5"].indexOf(lg) >= 0 && (v("bat_dau") || v("ngay_ky"))) set("ket_thuc", plusDays(plusMonths(v("bat_dau") || v("ngay_ky"), 12), -1));
+  if (["loai_goi", "menu_id", "ngay_ky", "bat_dau"].indexOf(ch) >= 0 && PKM[lg] && (v("bat_dau") || v("ngay_ky"))) set("ket_thuc", plusDays(plusMonths(v("bat_dau") || v("ngay_ky"), PKM[lg]), -1));
   f._ky = v("ngay_ky"); set("het_huy", v("ngay_hd") ? plusDays(v("ngay_hd"), 7) : f._hh0); // ngày nhận 契約書面 = ngày 1 → hết ngày thứ 8
   const x = { gia_gom_thue: intOr(v("gia_gom_thue")) || 0, so_buoi: intOr(v("so_buoi")) || 0, ngay_ky: v("ngay_ky"), bat_dau: v("bat_dau"), ket_thuc: v("ket_thuc"), ngay_khai_yeu: v("ngay_khai_yeu"), ngay_hd: v("ngay_hd") };
   const w = [], tok = pkTok(x);
