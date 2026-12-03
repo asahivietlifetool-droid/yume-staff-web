@@ -3,7 +3,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="yume-build" content="94316c91">
+<meta name="yume-build" content="7a023aeb">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://yumebeautyspa.com; font-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; worker-src 'self'; manifest-src 'self'">
 <meta name="referrer" content="same-origin">
 <script>if (window.top !== window.self) { try { window.top.location.replace(window.self.location.href); } catch (e) { document.documentElement.style.display = "none"; } }</script>
@@ -129,6 +129,9 @@ label.f{display:block;font-size:13px;font-weight:700;color:var(--ink2);margin:12
 @media(max-width:599px){.mtile .ph{aspect-ratio:16/10}.mtile .n{font-size:13px}.mtile .tx{padding:6px 8px 8px}.mgrid{gap:6px}}
 .mtile:active{transform:scale(.98)}.mtile .badge{z-index:2}
 .mgrid.ls{grid-template-columns:1fr;gap:6px}.mgrid.ls .mtile{min-height:52px;padding:8px 12px;justify-content:center}.mgrid.ls .mtile .tx{flex-direction:row;align-items:center;gap:10px}.mgrid.ls .mtile .n{flex:1;padding-right:0}.mgrid.ls .mtile .p{margin:0;white-space:nowrap}.mgrid.ls .mtile .badge{position:static;order:-1;flex:none}.mgrid.ls .mtile.sel{display:flex;flex-direction:row;align-items:center;gap:8px}.mgrid.ls .msub{margin-top:4px}
+.line{flex-wrap:wrap}.line .lx{flex-basis:100%;display:grid;grid-template-columns:auto 1fr;gap:6px;margin-top:-2px;align-items:center}.line .lx .add{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--ink2);white-space:nowrap}.line .lx .add .in{width:84px;min-height:38px;text-align:right}.line .lx>.in{min-height:38px;font-size:13px}
+.pmgrid.pm1{grid-template-columns:repeat(2,1fr)}.pmgrid.pm1 .pm{min-height:48px}.pm.on{background:var(--acc);color:#fff;box-shadow:none}.linkbtn{border:0;background:none;color:var(--acc2);font:inherit;font-weight:700;text-decoration:underline;padding:0;cursor:pointer}
+details.more{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}details.more summary{cursor:pointer;font-weight:700;font-size:13px;color:var(--ink2);min-height:32px}
 .freq{display:flex;gap:6px;overflow-x:auto;align-items:center;margin:0 0 10px;padding-bottom:2px;scrollbar-width:none}.freq .hint{flex:none;font-size:11.5px}.freq .lchip{min-height:40px}
 .legal ul{margin:6px 0 0;padding-left:18px}.legal li{margin:3px 0}.legal li.imp{font-weight:700}
 .mhead{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin:14px 2px 2px}.mhead:first-child{margin-top:2px}.mhead b{font-size:15px}
@@ -273,7 +276,7 @@ button.tb,.tb[role=button],.toff[role=button]{cursor:pointer}button.tb:hover{fil
 /* ===== Kết nối ===== */
 const EXEC = window.YUME_EXEC || "https://script.google.com/macros/s/AKfycbzCZN4zLhUl0K0emn6Rqy8HpyyqSWN4c1NJvTIBpm4sspG4p6c4Kl5jYYhxffua1I4z/exec";
 const GAS = !!(window.google && google.script && google.script.run);
-const APP_VER = "41"; // số phiên bản hiện trong mục "Khác" – tăng mỗi lần triển khai
+const APP_VER = "42"; // số phiên bản hiện trong mục "Khác" – tăng mỗi lần triển khai
 const MENU_URL = window.YUME_MENU_URL || "https://yumebeautyspa.com/assets/js/menu-data.js";
 
 /* ===== Từ điển: mọi chữ là cặp [日本語, Tiếng Việt] ===== */
@@ -284,8 +287,8 @@ const I = {
  comp:["報酬・経費","Lương & chi phí"],pkg:["コース契約","Liệu trình"],payroll:["給与（概算）","Lương (nháp)"],settings:["設定","Cài đặt"],report:["集客レポート","Báo cáo kênh"],taichinh:["財務・税金","Tài chính & thuế"],hoavon:["損益分岐点","Điểm hòa vốn"],mgr:["管理","Quản lý"],myself:["自分","Của tôi"],
  in:["出勤","Vào ca"],brk:["休憩開始","Bắt đầu nghỉ"],back:["休憩終了","Hết nghỉ"],out:["退勤","Ra ca"],
  off:["未出勤","Chưa vào ca"],on:["勤務中","Đang làm"],onb:["休憩中","Đang nghỉ"],
- newR:["新しい伝票","Phiếu mới"],myR:["最近の伝票","Phiếu gần đây"],noR:["まだ伝票はありません","Chưa có phiếu"],shift:["シフト","Ca làm"],sched:["シフト表","Lịch ca"],nextShifts:["今後のシフト","Ca sắp tới"],noShift:["シフトなし","Không có ca"],
- search:["メニューを検索","Tìm dịch vụ"],all:["すべて","Tất cả"],custom:["メニュー外","Ngoài menu"],cart:["カート","Giỏ"],toPay:["会計へ","Thanh toán"],items:["点","món"],
+ newR:["施術・売上の記録","Ghi dịch vụ & tiền"],myR:["最近の伝票","Phiếu gần đây"],noR:["まだ伝票はありません","Chưa có phiếu"],shift:["シフト","Ca làm"],sched:["シフト表","Lịch ca"],nextShifts:["今後のシフト","Ca sắp tới"],noShift:["シフトなし","Không có ca"],
+ search:["メニューを検索","Tìm dịch vụ"],all:["すべて","Tất cả"],custom:["メニュー外","Ngoài menu"],cart:["カート","Giỏ"],toPay:["確認へ","Kiểm tra"],items:["点","món"],
  cust:["お客様（呼び名）","Khách (tên gọi)"],src:["来店のきっかけ","Khách biết quán qua"],perf:["担当","Người làm"],time:["開始時刻","Giờ bắt đầu"],
  price:["金額","Giá"],reason:["理由","Lý do"],reasonNeed:["理由を入力","Ghi lý do"],disc:["値引き","Giảm giá"],discR:["値引きの理由","Lý do giảm"],
  pay:["お支払い","Thanh toán"],remain:["残り全額","Toàn bộ còn lại"],total:["合計","Tổng"],recv:["受取","Đã nhận"],bal:["未収","Còn nợ"],change:["おつり","Tiền thối"],tendered:["お預かり","Khách đưa"],
@@ -814,7 +817,7 @@ async function ensureHome(){ if (!S.home) { const r = await api("home"); if (r.o
    nếu iPhone đóng tab giữa chừng (cùng rk nên gửi lại không tạo phiếu trùng). Chỉ lưu trên máy nhân viên đó, không gửi đi đâu. */
 const lsGet = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k) || "null"); return v == null ? d : v; } catch (e) { return d; } };
 const lsSet = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
-const posList = () => lsGet("yume_posv", "") === "ls";
+const posList = () => lsGet("yume_posv", "") !== "ph"; // bản 42: mặc định danh sách theo mã (A1-1, A1-2…); bấm "写真" để xem ảnh
 function cartSave(){ if (R && R.mode === "new" && !R.done && R.d.dong.length && S.me) lsSet("yume_cart", { uid: S.me.uid, at: Date.now(), R }); }
 function cartLoad(){ const c = lsGet("yume_cart", null); lsSet("yume_cart", null); return c && S.me && c.uid === S.me.uid && Date.now() - c.at < 30 * 60000 && c.R && c.R.mode === "new" && !c.R.done && c.R.d && c.R.d.dong.length ? c.R : null; }
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") cartSave(); });
@@ -832,7 +835,8 @@ V.edit = async p => { const [h, r] = await Promise.all([ensureHome(), api("recei
 const menuFree = l => l._m === "FIXED" && l._g === 0 && l.don_gia === 0; // món menu ghi miễn phí (B2-1 soi da, A8-1 tháo gel khách mới…)
 const needR = l => { if (l.loai === "package_use") return ""; if (!l.menu_id) return "custom"; if (l._m === "UNPRICED") return ""; if (menuFree(l)) return ""; if (l.don_gia === 0) return "free"; if (l._m === "FIXED" && l.don_gia !== l._g) return "override"; if (l._m === "FROM" && l.don_gia < l._g) return "below"; return ""; };
 const askBad = l => l.loai !== "package_use" && l._m === "UNPRICED" && !(l.don_gia > 0); // món giá tại quán: bắt buộc nhập giá > ¥0
-function tot(){ const d = R.d, sum = d.dong.reduce((s, l) => s + (Number.isInteger(l.don_gia) ? l.don_gia * l.sl : 0), 0), t = Math.max(0, sum - (d.giam || 0));
+function tot(){ const d = R.d, sum = d.dong.reduce((s, l) => s + (Number.isInteger(l.don_gia) ? l.don_gia * l.sl : 0) + (l.loai !== "package_use" && l._add > 0 ? l._add : 0), 0), t = Math.max(0, sum - (d.giam || 0));
+  if (d._pt && !payAdv()) d.tt = d._pt === "none" || !t ? [] : [{ pt: d._pt, so_tien: t, tra: t, ma: "" }];
   let thu = 0; d.tt.forEach(p => { p._so = p.pt === "cash" ? Math.max(0, Math.min(p.tra || 0, t - thu)) : (p.so_tien || 0); thu += p._so; });
   const doi = d.tt.filter(p => p.pt === "cash").reduce((s, p) => s + Math.max(0, (p.tra || 0) - p._so), 0);
   return { n: d.dong.reduce((s, l) => s + l.sl, 0), t, thu, no: t - thu, doi }; }
@@ -905,28 +909,41 @@ function loadPhotos(){
   phBusy = Promise.all([web, sq]).then(() => { phBusy = null; const el = $("#mgrid"); if (el && R && R.step === "menu" && S.home) { el.innerHTML = tilesHtml(); const t = $("#mtabs"); if (t) t.innerHTML = mTabs(S.home.menu, R); } });
   return phBusy;
 }
+/* Bản 42 (giám đốc 3/12): thanh toán chạy bằng Airペイ bên ngoài → app chỉ GHI dịch vụ + số tiền cho chủ kiểm cuối ngày.
+   Mỗi dòng: giá tự điền theo mã, ô "＋追加" (khách yêu cầu thêm, không bắt buộc) và ô メモ. Cách trả chọn một chạm (số tiền = tổng);
+   "分割・おつり" mở lại cách nhập chi tiết cũ (sửa phiếu luôn dùng cách chi tiết). */
+const PAYS = [["card", "Airペイ カード", "Airペイ thẻ"], ["qr", "Airペイ QR", "Airペイ QR"], ["emoney", "Airペイ 電子マネー", "Airペイ tiền điện tử"], ["paypay", "PayPay", "PayPay"], ["cash", "現金", "Tiền mặt"], ["bank", "振込", "Chuyển khoản"], ["none", "未収（後で）", "Chưa thu (thu sau)"]];
+const payAdv = () => R.adv || R.mode === "edit";
+const MEMO_PH = () => JP("メモ（任意）例：ストーン追加", "Ghi chú (không bắt buộc) VD: thêm đá");
+function lineHtml(l, i){ const nr = needR(l), u = l.menu_id ? phUrl(l.menu_id) : "", pu = l.loai === "package_use", ab = askBad(l);
+  return `<div class="line">${u && !posList() ? `<img class="thumb" src="${esc(u)}" alt="" loading="lazy">` : ""}<div class="m"><div class="n">${pu ? `${codeTag(l.menu_id)}${l.menu_id ? J(l._n, l._v) : esc(l._n || l.ten || "")}` : l.menu_id ? codeTag(l.menu_id) + J(l._n, l._v) : `<input class="in" data-l="${i}" data-f="ten" placeholder="${esc(P("custom"))}" value="${esc(l.ten || "")}">`}</div>
+    ${pu ? `<div class="hint"><span class="chip info">${J("コース利用", "Dùng gói")} ${esc(l.pkg_id || "")}</span>${l._pk ? ` ${esc(JP("残り", "còn"))} ${l._pk.so_buoi - l._pk.da_dung}/${l._pk.so_buoi}${l._pk.ket_thuc ? " · " + esc(JP("期限", "hạn")) + " " + esc(l._pk.ket_thuc) : ""}` : ""}</div>${l._w ? `<div class="hint" style="color:var(--warn)">⚠ ${esc(l._w)}</div>` : ""}`
+      : l._m === "UNPRICED" ? `<div class="hint" style="color:${ab ? "var(--bad)" : "var(--ink2)"}">${J("店頭価格：金額を入力（必須・¥0不可）", "Giá tại quán: nhập giá (bắt buộc, không để ¥0)")}</div>`
+      : menuFree(l) ? `<div class="hint">${J("メニュー上 無料", "Miễn phí theo menu")}</div>`
+      : l.menu_id ? `<div class="hint">${J("定価", "Giá menu")} ${yen(l._g)}${l._m === "FROM" ? "〜" : ""}</div>` : ""}
+</div>
+    <div style="text-align:right;display:grid;gap:6px;justify-items:end"><input class="in num" style="width:110px;text-align:right;min-height:40px;${ab ? "border-color:var(--bad);background:var(--bad-s)" : ""}" inputmode="numeric" data-l="${i}" data-f="don_gia" value="${l.don_gia == null ? "" : l.don_gia}" placeholder="${l._m === "UNPRICED" && !pu ? esc(JP("¥ 必須", "¥ bắt buộc")) : "¥"}" ${pu ? "disabled" : ""}>
+    <div class="step"><button type="button" data-q="${i}" data-dv="-1" aria-label="-">${l.sl > 1 ? "−" : ico("x")}</button><span>${l.sl}</span><button type="button" data-q="${i}" data-dv="1" aria-label="+">＋</button></div></div>
+${pu ? "" : `<div class="lx"><label class="add">${esc(JP("＋追加", "＋Thêm"))}<input class="in num" inputmode="numeric" data-l="${i}" data-f="_add" value="${l._add || ""}" placeholder="¥0" aria-label="${esc(JP("追加料金（任意）", "Tiền thêm (không bắt buộc)"))}"></label>
+      <input class="in" data-l="${i}" data-f="ly_do" value="${esc(l.ly_do || "")}" maxlength="200" placeholder="${esc(nr ? P("reasonNeed") : MEMO_PH())}" style="${nr && !(l.ly_do && l.ly_do.length >= 2) ? "border-color:#efb9b4" : ""}"></div>`}</div>`; }
+function payPick(){ const d = R.d;
+  return `<div class="pmgrid pm1">${PAYS.map(p => `<button type="button" class="pm ${d._pt === p[0] ? "on" : ""}" data-pt="${p[0]}" aria-pressed="${d._pt === p[0]}">${J(p[1], p[2])}</button>`).join("")}</div>
+    <div class="hint" style="margin-top:6px">${esc(JP("金額は合計で自動入力。分けて払った・おつりを計算する場合は → ", "Số tiền tự lấy bằng tổng. Trả nhiều cách / tính tiền thối → "))}<button type="button" class="linkbtn" data-padv="1">${esc(JP("分割・おつり", "Chia / tiền thối"))}</button></div>`; }
 function payStep(){
-  const d = R.d, h = S.home;
+  const d = R.d, h = S.home, adv = payAdv();
   return `<div class="row" style="margin-bottom:6px">${R.mode === "new" ? `<button class="btn ghost sm" data-pos="tomenu">← ${B("menu")}</button>` : `<a class="btn ghost sm" href="#/r/${esc(R.id)}">← ${B("cancel")}</a>`}<span class="sp"></span>
-    <h1 style="margin:0;font-size:18px">${R.mode === "new" ? B("pay") : esc(R.id) + " → REV" + (R.base + 1)}</h1></div>
-  <div class="card"><div class="row"><h2 style="margin:0">${B("cart")}</h2><span class="sp"></span>${R.mode === "new" ? `<button class="btn ghost sm" data-pos="pkguse">＋ ${J("コース利用", "Dùng gói")}</button>` : ""}<button class="btn soft sm" data-pos="tomenu">＋ ${B("add")}</button></div>
-    ${d.dong.length ? d.dong.map((l, i) => { const nr = needR(l), u = l.menu_id ? phUrl(l.menu_id) : "", pu = l.loai === "package_use", ab = askBad(l); return `<div class="line">${u ? `<img class="thumb" src="${esc(u)}" alt="" loading="lazy">` : ""}<div class="m"><div class="n">${pu ? `${codeTag(l.menu_id)}${l.menu_id ? J(l._n, l._v) : esc(l._n || l.ten || "")}` : l.menu_id ? codeTag(l.menu_id) + J(l._n, l._v) : `<input class="in" data-l="${i}" data-f="ten" placeholder="${esc(P("custom"))}" value="${esc(l.ten || "")}">`}</div>
-      ${pu ? `<div class="hint"><span class="chip info">${J("コース利用", "Dùng gói")} ${esc(l.pkg_id || "")}</span>${l._pk ? ` ${esc(JP("残り", "còn"))} ${l._pk.so_buoi - l._pk.da_dung}/${l._pk.so_buoi}${l._pk.ket_thuc ? " · " + esc(JP("期限", "hạn")) + " " + esc(l._pk.ket_thuc) : ""}` : ""}</div>${l._w ? `<div class="hint" style="color:var(--warn)">⚠ ${esc(l._w)}</div>` : ""}`
-        : l._m === "UNPRICED" ? `<div class="hint" style="color:${ab ? "var(--bad)" : "var(--ink2)"}">${J("店頭価格：金額を入力（必須・¥0不可）", "Giá tại quán: nhập giá (bắt buộc, không để ¥0)")}</div>`
-        : menuFree(l) ? `<div class="hint">${J("メニュー上 無料", "Miễn phí theo menu")}</div>`
-        : l.menu_id ? `<div class="hint">${J("定価", "Giá menu")} ${yen(l._g)}${l._m === "FROM" ? "〜" : ""}</div>` : ""}
-      ${nr ? `<input class="in" style="margin-top:6px;${l.ly_do && l.ly_do.length >= 2 ? "" : "border-color:#efb9b4"}" data-l="${i}" data-f="ly_do" placeholder="${esc(P("reasonNeed"))}" value="${esc(l.ly_do || "")}">` : ""}</div>
-      <div style="text-align:right;display:grid;gap:6px;justify-items:end"><input class="in num" style="width:110px;text-align:right;min-height:40px;${ab ? "border-color:var(--bad);background:var(--bad-s)" : ""}" inputmode="numeric" data-l="${i}" data-f="don_gia" value="${l.don_gia == null ? "" : l.don_gia}" placeholder="${l._m === "UNPRICED" && !pu ? esc(JP("¥ 必須", "¥ bắt buộc")) : "¥"}" ${pu ? "disabled" : ""}>
-      <div class="step"><button type="button" data-q="${i}" data-dv="-1" aria-label="-">${l.sl > 1 ? "−" : ico("x")}</button><span>${l.sl}</span><button type="button" data-q="${i}" data-dv="1" aria-label="+">＋</button></div></div></div>`; }).join("") : `<div class="empty">${B("noR")}</div>`}
-    <div class="grid g2" style="margin-top:4px"><div><label class="f">${B("disc")}</label><input class="in num" inputmode="numeric" data-k="giam" value="${d.giam || ""}" placeholder="¥0"></div><div><label class="f">${B("discR")}</label><input class="in" data-k="ly_do_giam" value="${esc(d.ly_do_giam)}"></div></div></div>
-  <div class="card"><h2>${B("perf")}</h2><div class="row">${h.staff.map(x => `<button type="button" class="btn sm ${d.nguoi_lam.indexOf(x.uid) >= 0 ? "" : "ghost"}" data-perf="${esc(x.uid)}">${esc(x.ten)}</button>`).join("")}</div>
-    <div class="grid g3"><div><label class="f">${B("cust")}</label><input class="in" data-k="khach" value="${esc(d.khach)}" maxlength="60" placeholder="${esc(JP("例：田中様", "VD: chị Lan"))}"></div>
-    <div><label class="f">${B("src")}</label><select class="in" data-k="nguon">${["walkin","google","instagram","facebook","line","square","hotpepper","referral","flyer","phone","other"].map(x => `<option value="${x}" ${d.nguon === x ? "selected" : ""}>${esc(P(x))}</option>`).join("")}</select></div>
-    <div><label class="f">${B("time")}</label><input class="in" type="time" data-k="gio" value="${esc(d.gio)}"></div></div></div>
-  <div class="card"><h2>${B("pay")}</h2><div class="pmgrid">${TENDERS.map(p => `<button type="button" class="pm" data-tender="${p}">${B(p)}</button>`).join("")}</div>
-    <div id="pays">${paysHtml()}</div></div>
-  <div class="card"><h2>${B("photo")}</h2><div class="photos" id="phs">${photosHtml()}</div><div class="hint" style="margin-top:6px">${B("photoHint")}</div>
-    <label class="f">${B("note")}</label><textarea class="in" data-k="ghi_chu" maxlength="500" placeholder="${esc(JP("必要最小限", "Tối thiểu cần thiết"))}">${esc(d.ghi_chu)}</textarea>
+    <h1 style="margin:0;font-size:18px">${R.mode === "new" ? J("確認して送信", "Kiểm tra & gửi") : esc(R.id) + " → REV" + (R.base + 1)}</h1></div>
+  <div class="card"><div class="row"><h2 style="margin:0">${J("サービスと金額", "Dịch vụ & số tiền")}</h2><span class="sp"></span>${R.mode === "new" ? `<button class="btn ghost sm" data-pos="pkguse">＋ ${J("コース利用", "Dùng gói")}</button>` : ""}<button class="btn soft sm" data-pos="tomenu">＋ ${B("add")}</button></div>
+    ${d.dong.length ? d.dong.map(lineHtml).join("") : `<div class="empty">${B("noR")}</div>`}</div>
+  <div class="card"><h2>${B("perf")}</h2><div class="row">${h.staff.map(x => `<button type="button" class="btn sm ${d.nguoi_lam.indexOf(x.uid) >= 0 ? "" : "ghost"}" data-perf="${esc(x.uid)}">${esc(x.ten)}</button>`).join("")}</div></div>
+  <div class="card"><h2>${J("お支払い方法", "Khách trả bằng")}</h2>${adv ? `<div class="pmgrid">${TENDERS.map(p => `<button type="button" class="pm" data-tender="${p}">${B(p)}</button>`).join("")}</div><div id="pays">${paysHtml()}</div>` : payPick()}</div>
+  <div class="card"><label class="f" style="margin-top:0">${B("note")}</label><textarea class="in" data-k="ghi_chu" maxlength="500" placeholder="${esc(JP("例：次回はフレンチ希望・肌が敏感", "VD: lần sau muốn french, da nhạy cảm"))}">${esc(d.ghi_chu)}</textarea>
+    <div class="grid g2"><div><label class="f">${B("cust")}</label><input class="in" data-k="khach" value="${esc(d.khach)}" maxlength="60" placeholder="${esc(JP("例：田中様", "VD: chị Lan"))}"></div>
+    <div><label class="f">${B("time")}</label><input class="in" type="time" data-k="gio" value="${esc(d.gio)}"></div></div>
+    <details class="more" ${d.giam || R.photos.length || (d.nguon && d.nguon !== "walkin") ? "open" : ""}><summary>${J("詳細（任意）：来店きっかけ・割引・写真", "Thêm (không bắt buộc): nguồn khách, giảm giá, ảnh")}</summary>
+    <label class="f">${B("src")}</label><select class="in" data-k="nguon">${["walkin","google","instagram","facebook","line","square","hotpepper","referral","flyer","phone","other"].map(x => `<option value="${x}" ${d.nguon === x ? "selected" : ""}>${esc(P(x))}</option>`).join("")}</select>
+    <div class="grid g2"><div><label class="f">${B("disc")}</label><input class="in num" inputmode="numeric" data-k="giam" value="${d.giam || ""}" placeholder="¥0"></div><div><label class="f">${B("discR")}</label><input class="in" data-k="ly_do_giam" value="${esc(d.ly_do_giam)}"></div></div>
+    <label class="f">${B("photo")}</label><div class="photos" id="phs">${photosHtml()}</div><div class="hint" style="margin-top:6px">${B("photoHint")}</div></details>
     ${R.mode === "edit" ? `<label class="f">${B("editR")} *</label><input class="in" id="editReason" value="${esc(R.ly_do || "")}">` : ""}</div>
   <div class="card" id="sumc">${sumHtml()}</div><div style="height:10px"></div>`;
 }
@@ -943,7 +960,7 @@ function photosHtml(){ return R.photos.map((p, i) => `<div class="ph" style="bac
 function sumHtml(){ const s = tot(); return `<div class="totals"><span>${B("total")}</span><span class="big num">${yen(s.t)}</span><span>${B("recv")}</span><span class="money">${yen(s.thu)}</span>
   <span style="color:${s.no ? "var(--warn)" : "var(--mute)"}">${B("bal")}</span><span class="money" style="color:${s.no ? "var(--warn)" : "inherit"}">${yen(s.no)}</span>
   ${s.doi ? `<span>${B("change")}</span><span class="big num" style="color:var(--ok)">${yen(s.doi)}</span>` : ""}</div>
-  <div class="err" id="rErr"></div><button type="button" class="btn block" style="margin-top:12px;min-height:54px;font-size:16px" data-pos="submit" ${R.saving ? "disabled" : ""}>${R.saving ? B("saving") : B("submit")}</button>`; }
+  <div class="err" id="rErr"></div><button type="button" class="btn block" style="margin-top:12px;min-height:54px;font-size:16px" data-pos="submit" ${R.saving ? "disabled" : ""}>${R.saving ? B("saving") : R.mode === "new" ? J("送信（オーナーが確認）", "Gửi (chủ kiểm tra)") : B("submit")}</button>`; }
 const numv = v => { v = String(v).replace(/[^\d]/g, ""); return v === "" ? null : parseInt(v, 10); };
 function refreshPay(part){ if (!$("#sumc")) return; if (part !== "sum") $("#pays").innerHTML = paysHtml(); else tot(); $("#sumc").innerHTML = sumHtml(); }
 document.addEventListener("input", e => {
@@ -952,9 +969,9 @@ document.addEventListener("input", e => {
   if (el.id === "editReason") { R.ly_do = el.value; return; }
   if (!$("#sumc")) return;
   if (el.dataset.k) { R.d[el.dataset.k] = el.dataset.k === "giam" ? (numv(el.value) || 0) : el.value; refreshPay("sum"); return; }
-  if (el.dataset.l != null) { const l = R.d.dong[+el.dataset.l], f = el.dataset.f; l[f] = f === "don_gia" ? numv(el.value) : el.value;
+  if (el.dataset.l != null) { const l = R.d.dong[+el.dataset.l], f = el.dataset.f; l[f] = f === "don_gia" || f === "_add" ? numv(el.value) : el.value;
     if (f === "don_gia" && l._m === "UNPRICED") { const b = askBad(l); el.style.borderColor = b ? "var(--bad)" : ""; el.style.background = b ? "var(--bad-s)" : ""; }
-    if (f === "don_gia") { const had = !!el.closest(".line").querySelector('[data-f="ly_do"]'); if (had !== !!needR(l)) { const pos = el.selectionStart; $("#main").innerHTML = payStep(); const n = document.querySelector(`[data-l="${el.dataset.l}"][data-f="don_gia"]`); n.focus(); try { n.setSelectionRange(pos, pos); } catch (x) {} return; } }
+    if (f === "don_gia" || f === "ly_do") { const m = el.closest(".line").querySelector('[data-f="ly_do"]'), nr = needR(l); if (m) { m.placeholder = nr ? P("reasonNeed") : MEMO_PH(); m.style.borderColor = nr && !(l.ly_do && l.ly_do.length >= 2) ? "#efb9b4" : ""; } }
     refreshPay("sum"); return; }
   if (el.dataset.p != null) { const p = R.d.tt[+el.dataset.p], f = el.dataset.pf; p[f] = f === "ma" ? el.value : (numv(el.value) || 0); refreshPay("sum"); }
 });
@@ -979,6 +996,8 @@ document.addEventListener("click", async e => {
   if (el.dataset.phdel != null) { R.photos.splice(+el.dataset.phdel, 1); $("#phs").innerHTML = photosHtml(); return; }
   if (el.dataset.perf) { const u = el.dataset.perf, i = d.nguoi_lam.indexOf(u); i >= 0 ? d.nguoi_lam.splice(i, 1) : d.nguoi_lam.push(u); el.classList.toggle("ghost"); return; }
   if (el.dataset.q != null) { const i = +el.dataset.q, l = d.dong[i]; l.sl += +el.dataset.dv; if (l.sl < 1) d.dong.splice(i, 1); main.innerHTML = payStep(); return; }
+  if (el.dataset.pt) { d._pt = el.dataset.pt; main.querySelectorAll("[data-pt]").forEach(b => { b.classList.toggle("on", b === el); b.setAttribute("aria-pressed", b === el); }); refreshPay("sum"); return; }
+  if (el.dataset.padv) { R.adv = true; d._pt = ""; d.tt = []; main.innerHTML = payStep(); return; }
   if (el.dataset.tender) { const s = tot(); d.tt.push(el.dataset.tender === "cash" ? { pt: "cash", tra: Math.max(0, s.no) } : { pt: el.dataset.tender, so_tien: Math.max(0, s.no), ma: "" }); refreshPay(); return; }
   if (el.dataset.pq != null) { d.tt[+el.dataset.pq].tra = +el.dataset.v; refreshPay(); return; }
   if (el.dataset.pfull != null) { const p = d.tt[+el.dataset.pfull]; p.so_tien = 0; p.so_tien = Math.max(0, tot().no); refreshPay(); return; }
@@ -987,13 +1006,15 @@ document.addEventListener("click", async e => {
     const s = tot(); $("#rErr").textContent = ""; if (R.saving) return;
     const ai = d.dong.findIndex(askBad); // bản 38: món giá tại quán phải có giá thật trước khi gửi
     if (ai >= 0) { $("#rErr").textContent = JP("店頭価格のメニューは金額を入力してください（¥0不可）", "Món giá tại quán: nhập giá (không để ¥0)") + " #" + (ai + 1); const n = document.querySelector(`[data-l="${ai}"][data-f="don_gia"]`); if (n) n.focus(); return; }
+    if (!payAdv() && !d._pt && s.t > 0) { $("#rErr").textContent = JP("お支払い方法を選んでください（まだなら「未収」）", "Chọn khách trả bằng gì (chưa thu thì chọn “Chưa thu”)"); return; }
     d.dong.forEach(l => { if (menuFree(l) && !l.ly_do) l.ly_do = "メニュー上無料 / Miễn phí theo menu"; }); // máy chủ cũ (trước bản 38) vẫn đòi lý do cho ¥0
     R.saving = true; // gõ thêm trong lúc lưu cũng không bật lại nút (tránh gửi hai lần)
     await busy(el, async () => { try {
       const ups = await Promise.all(R.photos.map(p => p.id ? { ok: true, id: p.id } : api("photo_up", { data: p.data }, newRk()))); // tải ảnh song song
       const bad = ups.filter(u => !u.ok)[0]; ups.forEach((u, i) => { if (u.ok) R.photos[i].id = u.id; }); if (bad) { $("#rErr").textContent = errText(bad); return; }
       const phieu = { khach: d.khach, nguon: d.nguon, hen: d.hen || "", gio: d.gio, nguoi_lam: d.nguoi_lam, ghi_chu: d.ghi_chu, giam: d.giam || 0, ly_do_giam: d.ly_do_giam, anh: R.photos.map(p => p.id),
-        dong: d.dong.map(l => ({ menu_id: l.menu_id || undefined, ten: l.ten, sl: l.sl, don_gia: l.don_gia, ly_do: l.ly_do, loai: l.loai, pkg_id: l.pkg_id })),
+        dong: d.dong.reduce((a, l) => { a.push({ menu_id: l.menu_id || undefined, ten: l.ten, sl: l.sl, don_gia: l.don_gia, ly_do: l.ly_do, loai: l.loai, pkg_id: l.pkg_id });
+          if (l.loai !== "package_use" && l._add > 0) a.push({ ten: ("追加 " + (codeOf(l.menu_id || "") || l._n || l.ten || "")).slice(0, 80), sl: 1, don_gia: l._add, ly_do: (l.ly_do && l.ly_do.length >= 2 ? l.ly_do : "お客様のご要望で追加 / Khách yêu cầu thêm").slice(0, 200), loai: "service" }); return a; }, []),
         tt: d.tt.map(p => ({ pt: p.pt, so_tien: p._so, ma: p.ma || "" })).filter(p => p.so_tien > 0) };
       const r = R.mode === "new" ? await api("receipt_create", { rk: R.rk, phieu }, R.rk) : await api("receipt_revise", { id: R.id, base_rev: R.base, ly_do: R.ly_do, rk: R.rk, phieu }, R.rk);
       if (!r.ok) { if ($("#rErr")) $("#rErr").textContent = errText(r); if (R.mode === "edit" && r.err !== "net" && r.err !== "busy") R.rk = newRk(); return; }
