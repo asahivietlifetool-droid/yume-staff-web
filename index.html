@@ -3,7 +3,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="yume-build" content="7a023aeb">
+<meta name="yume-build" content="d1560dd7">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://yumebeautyspa.com; font-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; worker-src 'self'; manifest-src 'self'">
 <meta name="referrer" content="same-origin">
 <script>if (window.top !== window.self) { try { window.top.location.replace(window.self.location.href); } catch (e) { document.documentElement.style.display = "none"; } }</script>
@@ -22,7 +22,12 @@
  --ok:#1f8a5b;--ok-s:#e3f5ec;--warn:#b36b00;--warn-s:#fff3dc;--bad:#c4382f;--bad-s:#fdeceb;--info:#2f6fb0;--info-s:#e8f1fb;
  --r:16px;--sh:0 1px 2px rgba(20,16,30,.05),0 4px 16px rgba(20,16,30,.05);--sb:env(safe-area-inset-bottom,0px);
  --f:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo","Noto Sans JP",sans-serif}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{touch-action:manipulation}
+#main.pg{animation:pgIn .18s ease-out}@keyframes pgIn{from{opacity:.35;transform:translateY(6px)}}@media(prefers-reduced-motion:reduce){#main.pg{animation:none}}
+.btn,.li,.lchip,.pm,.mtile,.tabbar a{transition:transform .08s ease,background-color .12s}.btn:active,.lchip:active,.pm:active,a.li:active,button.li:active{transform:scale(.97)}
+#obPill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));z-index:40;border:0;border-radius:999px;padding:8px 14px;font:700 13px/1 var(--f);background:var(--ink,#222);color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.2);display:flex;align-items:center;gap:8px;cursor:pointer}#obPill.bad{background:var(--bad)}
+#obPill .dot,.sending .dot{width:8px;height:8px;border-radius:50%;background:#7fd3a8;animation:obp 1s ease-in-out infinite alternate}@keyframes obp{to{opacity:.3}}.sending{display:inline-flex;align-items:center;gap:8px;font-size:16px;color:var(--ink2)}
+@media(min-width:900px){#obPill{bottom:24px}}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--f);-webkit-text-size-adjust:100%}
 button,input,select,textarea{font:inherit;color:inherit}
 a{color:var(--acc2);text-decoration:none}
@@ -276,7 +281,7 @@ button.tb,.tb[role=button],.toff[role=button]{cursor:pointer}button.tb:hover{fil
 /* ===== Kết nối ===== */
 const EXEC = window.YUME_EXEC || "https://script.google.com/macros/s/AKfycbzCZN4zLhUl0K0emn6Rqy8HpyyqSWN4c1NJvTIBpm4sspG4p6c4Kl5jYYhxffua1I4z/exec";
 const GAS = !!(window.google && google.script && google.script.run);
-const APP_VER = "42"; // số phiên bản hiện trong mục "Khác" – tăng mỗi lần triển khai
+const APP_VER = "43"; // số phiên bản hiện trong mục "Khác" – tăng mỗi lần triển khai
 const MENU_URL = window.YUME_MENU_URL || "https://yumebeautyspa.com/assets/js/menu-data.js";
 
 /* ===== Từ điển: mọi chữ là cặp [日本語, Tiếng Việt] ===== */
@@ -640,7 +645,7 @@ async function render(){
   if (!S.me) { const r = await api("me"); if (!r.ok) { if (S.token) $("#app").innerHTML = `<div class="auth"><div class="box">${errCard(r)}<button class="btn block" onclick="location.reload()">${B("retry")}</button></div></div>`; return; } S.me = r.me; }
   if (S.me.stage === "change_pw") { shellOk = false; $("#app").innerHTML = pwView(); return; }
   if (S.me.stage === "mfa") { shellOk = false; $("#app").innerHTML = await mfaView(); return; }
-  if (!shellOk) { shell(); shellOk = true; } else markNav();
+  if (!shellOk) { shell(); shellOk = true; setTimeout(obFlush, 1500); paintOb(); } else markNav();
   const parts = (location.hash || "#/home").slice(2).split("/"), main = $("#main"), seq = ++renderSeq;
   const fn = parts[0] === "m" && isMgr() ? (M[parts[1]] || M.dash) : (V[parts[0]] || V.home), args = parts[0] === "m" ? parts.slice(2) : parts.slice(1);
   const route = location.hash, sameRoute = main.dataset.route === route && main.firstChild;
@@ -665,7 +670,7 @@ async function render(){
   }
   prefetchSoon();
 }
-function paintMain(html, keepScroll){ const main = $("#main"), y = window.scrollY; if (!main) return; main.innerHTML = html; Q.touched = false; if (keepScroll) window.scrollTo(0, y); afterPaint(); }
+function paintMain(html, keepScroll){ const main = $("#main"), y = window.scrollY; if (!main) return; main.innerHTML = html; Q.touched = false; if (keepScroll) window.scrollTo(0, y); else { main.classList.remove("pg"); void main.offsetWidth; main.classList.add("pg"); } afterPaint(); } // bản 43: trang mới hiện mờ dần 0,18 giây
 /* người dùng đang gõ → không vẽ lại đè lên */
 ["input", "change", "focusin"].forEach(ev => document.addEventListener(ev, e => { if (e.target.closest && e.target.closest("#main") && /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) Q.touched = true; }));
 /* Tải trước các trang hay dùng khi máy rảnh (mỗi phiên một lần) */
@@ -822,6 +827,48 @@ function cartSave(){ if (R && R.mode === "new" && !R.done && R.d.dong.length && 
 function cartLoad(){ const c = lsGet("yume_cart", null); lsSet("yume_cart", null); return c && S.me && c.uid === S.me.uid && Date.now() - c.at < 30 * 60000 && c.R && c.R.mode === "new" && !c.R.done && c.R.d && c.R.d.dong.length ? c.R : null; }
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") cartSave(); });
 window.addEventListener("pagehide", cartSave);
+/* Bản 43: GỬI PHIẾU KHÔNG CHỜ (hàng chờ trên máy). Bấm gửi → màn ✓ hiện ngay, máy gửi ở nền; mất sóng thì tự gửi lại
+   khi có mạng / mở lại app / mỗi 20 giây. Cùng rk nên gửi lại bao nhiêu lần máy chủ cũng chỉ tạo một phiếu.
+   Máy chủ từ chối (vd. ngày đã chốt) → giữ lại, nút "未送信" để mở sửa hoặc bỏ. Phiếu có ảnh vẫn gửi trực tiếp (ảnh phải tải lên trước). */
+const OB = { busy: false, t: null };
+const obAll = () => lsGet("yume_outbox", []);
+const obMine = () => obAll().filter(x => S.me && x.uid === S.me.uid);
+function obSet(it){ lsSet("yume_outbox", obAll().filter(x => x.rk !== it.rk).concat(it ? [it] : [])); }
+function obDel(rk){ lsSet("yume_outbox", obAll().filter(x => x.rk !== rk)); }
+function paintOb(){ let p = $("#obPill"); const l = obMine(), bad = l.filter(x => x.err).length;
+  if (!l.length) { if (p) p.remove(); return; }
+  if (!p) { p = document.createElement("button"); p.type = "button"; p.id = "obPill"; p.addEventListener("click", obSheet); document.body.appendChild(p); }
+  p.className = bad ? "bad" : ""; p.innerHTML = bad ? "⚠ " + esc(JP("未送信 ", "Chưa gửi được ")) + bad : `<span class="dot"></span>${esc(JP("送信中 ", "Đang gửi "))}${l.length}`; }
+function obSheet(){ const l = obMine(); if (!l.length) return;
+  sheet(`<h2>${J("送信待ちの記録", "Phiếu chờ gửi")}</h2><div class="hint" style="margin-bottom:8px">${esc(JP("この端末に保存済み。電波が戻ると自動で送信します（二重登録なし）。", "Đã lưu trên máy này. Có mạng là tự gửi (không bị trùng)."))}</div>
+    ${l.map(x => `<div class="li" style="align-items:flex-start"><div class="m"><div class="t">${esc(x.sum || "")} · ${yen(x.tong || 0)}</div><div class="d" style="white-space:normal">${esc(tokyo(x.at).slice(5, 16))}${x.err ? ` · <b style="color:var(--bad)">${esc(x.err)}</b>` : ` · ${esc(JP("送信待ち", "chờ gửi"))}`}</div></div>
+      ${x.err ? `<button type="button" class="btn sm" data-obfix="${esc(x.rk)}">${esc(JP("直す", "Sửa"))}</button><button type="button" class="btn ghost sm" data-obdel="${esc(x.rk)}">${esc(JP("削除", "Bỏ"))}</button>` : ""}</div>`).join("")}
+    <button type="button" class="btn block" style="margin-top:12px" data-obnow="1">${esc(JP("今すぐ送信", "Gửi ngay"))}</button>`); }
+document.addEventListener("click", e => { const t = e.target.closest("[data-obfix],[data-obdel],[data-obnow]"); if (!t) return;
+  if (t.dataset.obnow) { closeSheet(); obFlush(true); return; }
+  const it = obAll().filter(x => x.rk === (t.dataset.obfix || t.dataset.obdel))[0]; if (!it) return;
+  if (t.dataset.obdel) { if (!confirm(JP("この記録を削除しますか？（元に戻せません）", "Bỏ phiếu này? (không lấy lại được)"))) return; obDel(it.rk); closeSheet(); paintOb(); return; }
+  obDel(it.rk); closeSheet(); paintOb(); R = it.R; R.rk = newRk(); R.done = false; R.saving = false; R.step = "pay"; R.photos = []; location.hash = "#/sell"; if (location.hash === "#/sell") render();
+  setTimeout(() => { const e2 = $("#rErr"); if (e2) e2.textContent = it.err; }, 300); });
+async function obFlush(force){
+  if (OB.busy || !S.me || !S.token && !hasRt()) return; const l = obMine().filter(x => force || !x.err); if (!l.length) { paintOb(); return; }
+  OB.busy = true; paintOb();
+  try { for (const it of l) {
+      const r = await api("receipt_create", { rk: it.rk, phieu: it.phieu }, it.rk);
+      if (r.ok) { obDel(it.rk); obDone(it, r); continue; }
+      if (r.err === "net" || r.err === "busy" || r.err === "auth" || r.err === "server") break; // thử lại sau
+      it.err = errText(r); obSet(it); toast(JP("送信できない記録があります：", "Có phiếu chưa gửi được: ") + it.err, true);
+    } } finally { OB.busy = false; paintOb(); clearTimeout(OB.t); if (obMine().some(x => !x.err)) OB.t = setTimeout(obFlush, 20000); } }
+function obDone(it, r){
+  if (S.home) { S.home.receipts = [{ id: r.id, rev: r.rev, trang_thai: "PENDING", tong: r.tong, pay_state: r.pay_state, khach: it.phieu.khach, dich_vu: it.sum, dich_vu_vi: it.sumv || it.sum }].concat((S.home.receipts || []).filter(x => x.id !== r.id)); setHome(S.home); }
+  const ok = document.querySelector(`[data-obrk="${it.rk}"]`);
+  if (ok) ok.innerHTML = `${esc(r.id)} <span class="chip acc" style="font-size:15px;vertical-align:middle">REV${r.rev}</span>`;
+  const hs = ok && ok.parentElement.querySelector(".hint"); if (hs) hs.innerHTML = B("okSub");
+  const st = document.querySelector(`[data-obst="${it.rk}"]`); if (st) st.innerHTML = `${chip(r.pay_state)} ${chip("PENDING")}`;
+  const v = document.querySelector(`[data-obview="${it.rk}"]`); if (v) { v.href = "#/r/" + r.id; v.classList.remove("hide"); }
+  if (!ok) toast(r.id + " " + JP("送信済み", "đã gửi")); }
+window.addEventListener("online", () => setTimeout(obFlush, 500));
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") setTimeout(obFlush, 800); });
 function freqRow(){ if (R.q || R.step !== "menu") return ""; const f = lsGet("yume_freq", {}), by = {}; S.home.menu.forEach(m => { by[m.menu_id] = m; });
   const top = Object.keys(f).filter(k => by[k] && f[k] >= 2).sort((a, b) => f[b] - f[a]).slice(0, 6); if (top.length < 2) return "";
   return `<div class="freq"><span class="hint">${esc(JP("よく使う", "Hay dùng"))}</span>${top.map(k => `<button type="button" class="lchip" data-add="${esc(k)}">${codeTag(k)}${J(by[k].ten_ja, LANG === "vi" ? by[k].ten_vi : "")}</button>`).join("")}</div>`; }
@@ -926,6 +973,16 @@ function lineHtml(l, i){ const nr = needR(l), u = l.menu_id ? phUrl(l.menu_id) :
     <div class="step"><button type="button" data-q="${i}" data-dv="-1" aria-label="-">${l.sl > 1 ? "−" : ico("x")}</button><span>${l.sl}</span><button type="button" data-q="${i}" data-dv="1" aria-label="+">＋</button></div></div>
 ${pu ? "" : `<div class="lx"><label class="add">${esc(JP("＋追加", "＋Thêm"))}<input class="in num" inputmode="numeric" data-l="${i}" data-f="_add" value="${l._add || ""}" placeholder="¥0" aria-label="${esc(JP("追加料金（任意）", "Tiền thêm (không bắt buộc)"))}"></label>
       <input class="in" data-l="${i}" data-f="ly_do" value="${esc(l.ly_do || "")}" maxlength="200" placeholder="${esc(nr ? P("reasonNeed") : MEMO_PH())}" style="${nr && !(l.ly_do && l.ly_do.length >= 2) ? "border-color:#efb9b4" : ""}"></div>`}</div>`; }
+const buildPhieu = (d, anh) => ({ khach: d.khach, nguon: d.nguon, hen: d.hen || "", gio: d.gio, nguoi_lam: d.nguoi_lam, ghi_chu: d.ghi_chu, giam: d.giam || 0, ly_do_giam: d.ly_do_giam, anh: anh || [],
+  dong: d.dong.reduce((a, l) => { a.push({ menu_id: l.menu_id || undefined, ten: l.ten, sl: l.sl, don_gia: l.don_gia, ly_do: l.ly_do, loai: l.loai, pkg_id: l.pkg_id });
+    if (l.loai !== "package_use" && l._add > 0) a.push({ ten: ("追加 " + (codeOf(l.menu_id || "") || l._n || l.ten || "")).slice(0, 80), sl: 1, don_gia: l._add, ly_do: (l.ly_do && l.ly_do.length >= 2 ? l.ly_do : "お客様のご要望で追加 / Khách yêu cầu thêm").slice(0, 200), loai: "service" }); return a; }, []),
+  tt: d.tt.map(p => ({ pt: p.pt, so_tien: p._so, ma: p.ma || "" })).filter(p => p.so_tien > 0) });
+const okHtml = o => `<div class="card okscreen"><div class="c">✓</div><div class="hint">${o.id ? B("okSub") : esc(JP("この端末に保存しました。送信は自動で行います。", "Đã lưu trên máy. App tự gửi lên máy chủ."))}</div>
+  <div class="id" data-obrk="${esc(o.rk || "")}">${o.id ? `${esc(o.id)} <span class="chip acc" style="font-size:15px;vertical-align:middle">REV${o.rev}</span>` : `<span class="sending"><span class="dot"></span>${esc(JP("送信中…", "Đang gửi…"))}</span>`}</div>
+  <div class="totals" style="max-width:300px;margin:14px auto 0;text-align:left"><span>${B("total")}</span><span class="money">${yen(o.tong)}</span><span>${B("recv")}</span><span class="money">${yen(o.da_thu)}</span>
+  ${o.con_no ? `<span>${B("bal")}</span><span class="money" style="color:var(--warn)">${yen(o.con_no)}</span>` : ""}${o.doi ? `<span>${B("change")}</span><span class="big num" style="color:var(--ok)">${yen(o.doi)}</span>` : ""}</div>
+  <div style="margin-top:8px" data-obst="${esc(o.rk || "")}">${o.id ? chip(o.pay_state) + " " + chip("PENDING") : ""}</div>
+  <div class="grid" style="max-width:320px;margin:20px auto 0"><a class="btn block" href="#/sell">${B("nextR")}</a><a class="btn ghost block ${o.id ? "" : "hide"}" data-obview="${esc(o.rk || "")}" href="#/r/${esc(o.id || "")}">${B("view")}</a></div></div>`;
 function payPick(){ const d = R.d;
   return `<div class="pmgrid pm1">${PAYS.map(p => `<button type="button" class="pm ${d._pt === p[0] ? "on" : ""}" data-pt="${p[0]}" aria-pressed="${d._pt === p[0]}">${J(p[1], p[2])}</button>`).join("")}</div>
     <div class="hint" style="margin-top:6px">${esc(JP("金額は合計で自動入力。分けて払った・おつりを計算する場合は → ", "Số tiền tự lấy bằng tổng. Trả nhiều cách / tính tiền thối → "))}<button type="button" class="linkbtn" data-padv="1">${esc(JP("分割・おつり", "Chia / tiền thối"))}</button></div>`; }
@@ -1006,27 +1063,27 @@ document.addEventListener("click", async e => {
     const s = tot(); $("#rErr").textContent = ""; if (R.saving) return;
     const ai = d.dong.findIndex(askBad); // bản 38: món giá tại quán phải có giá thật trước khi gửi
     if (ai >= 0) { $("#rErr").textContent = JP("店頭価格のメニューは金額を入力してください（¥0不可）", "Món giá tại quán: nhập giá (không để ¥0)") + " #" + (ai + 1); const n = document.querySelector(`[data-l="${ai}"][data-f="don_gia"]`); if (n) n.focus(); return; }
+    if (!d.nguoi_lam.length) { $("#rErr").textContent = JP("担当者を選んでください", "Chọn người làm"); return; }
     if (!payAdv() && !d._pt && s.t > 0) { $("#rErr").textContent = JP("お支払い方法を選んでください（まだなら「未収」）", "Chọn khách trả bằng gì (chưa thu thì chọn “Chưa thu”)"); return; }
     d.dong.forEach(l => { if (menuFree(l) && !l.ly_do) l.ly_do = "メニュー上無料 / Miễn phí theo menu"; }); // máy chủ cũ (trước bản 38) vẫn đòi lý do cho ¥0
+    if (R.mode === "new" && !R.photos.length && S.me) { // bản 43: không chờ máy chủ
+      const phieu = buildPhieu(d, []), sum = d.dong.map(l => l._n || l.ten).join("・"), sumv = d.dong.map(l => l._v || l._n || l.ten).join("・");
+      obSet({ rk: R.rk, uid: S.me.uid, at: Date.now(), phieu, R: JSON.parse(JSON.stringify(R)), sum, sumv, tong: s.t });
+      R.done = true; lsSet("yume_cart", null);
+      const fq = lsGet("yume_freq", {}); d.dong.forEach(l => { if (l.menu_id && l.loai !== "package_use") fq[l.menu_id] = (fq[l.menu_id] || 0) + 1; }); lsSet("yume_freq", fq);
+      $("#main").innerHTML = okHtml({ rk: R.rk, tong: s.t, da_thu: s.thu, con_no: s.no, doi: s.doi }); window.scrollTo(0, 0); paintOb(); obFlush(); return; }
     R.saving = true; // gõ thêm trong lúc lưu cũng không bật lại nút (tránh gửi hai lần)
     await busy(el, async () => { try {
       const ups = await Promise.all(R.photos.map(p => p.id ? { ok: true, id: p.id } : api("photo_up", { data: p.data }, newRk()))); // tải ảnh song song
       const bad = ups.filter(u => !u.ok)[0]; ups.forEach((u, i) => { if (u.ok) R.photos[i].id = u.id; }); if (bad) { $("#rErr").textContent = errText(bad); return; }
-      const phieu = { khach: d.khach, nguon: d.nguon, hen: d.hen || "", gio: d.gio, nguoi_lam: d.nguoi_lam, ghi_chu: d.ghi_chu, giam: d.giam || 0, ly_do_giam: d.ly_do_giam, anh: R.photos.map(p => p.id),
-        dong: d.dong.reduce((a, l) => { a.push({ menu_id: l.menu_id || undefined, ten: l.ten, sl: l.sl, don_gia: l.don_gia, ly_do: l.ly_do, loai: l.loai, pkg_id: l.pkg_id });
-          if (l.loai !== "package_use" && l._add > 0) a.push({ ten: ("追加 " + (codeOf(l.menu_id || "") || l._n || l.ten || "")).slice(0, 80), sl: 1, don_gia: l._add, ly_do: (l.ly_do && l.ly_do.length >= 2 ? l.ly_do : "お客様のご要望で追加 / Khách yêu cầu thêm").slice(0, 200), loai: "service" }); return a; }, []),
-        tt: d.tt.map(p => ({ pt: p.pt, so_tien: p._so, ma: p.ma || "" })).filter(p => p.so_tien > 0) };
+      const phieu = buildPhieu(d, R.photos.map(p => p.id));
       const r = R.mode === "new" ? await api("receipt_create", { rk: R.rk, phieu }, R.rk) : await api("receipt_revise", { id: R.id, base_rev: R.base, ly_do: R.ly_do, rk: R.rk, phieu }, R.rk);
       if (!r.ok) { if ($("#rErr")) $("#rErr").textContent = errText(r); if (R.mode === "edit" && r.err !== "net" && r.err !== "busy") R.rk = newRk(); return; }
       R.done = true; const doi = s.doi; lsSet("yume_cart", null);
       if (R.mode === "new") { const f = lsGet("yume_freq", {}); d.dong.forEach(l => { if (l.menu_id && l.loai !== "package_use") f[l.menu_id] = (f[l.menu_id] || 0) + 1; }); lsSet("yume_freq", f); }
       if (d.hen && BK) BK.list.forEach(b => { if (b.id === d.hen) b.receipt_id = r.id; });
       if (S.home) { S.home.receipts = [{ id: r.id, rev: r.rev, trang_thai: "PENDING", tong: r.tong, pay_state: r.pay_state, khach: d.khach, dich_vu: d.dong.map(l => l._n || l.ten).join("・"), dich_vu_vi: d.dong.map(l => l._v || l._n || l.ten).join("・") }].concat((S.home.receipts || []).filter(x => x.id !== r.id)); setHome(S.home); }
-      $("#main").innerHTML = `<div class="card okscreen"><div class="c">✓</div><div class="hint">${B("okSub")}</div><div class="id">${esc(r.id)} <span class="chip acc" style="font-size:15px;vertical-align:middle">REV${r.rev}</span></div>
-        <div class="totals" style="max-width:300px;margin:14px auto 0;text-align:left"><span>${B("total")}</span><span class="money">${yen(r.tong)}</span><span>${B("recv")}</span><span class="money">${yen(r.da_thu)}</span>
-        ${r.con_no ? `<span>${B("bal")}</span><span class="money" style="color:var(--warn)">${yen(r.con_no)}</span>` : ""}${doi ? `<span>${B("change")}</span><span class="big num" style="color:var(--ok)">${yen(doi)}</span>` : ""}</div>
-        <div style="margin-top:8px">${chip(r.pay_state)} ${chip("PENDING")}</div>
-        <div class="grid" style="max-width:320px;margin:20px auto 0"><a class="btn block" href="#/sell">${B("nextR")}</a><a class="btn ghost block" href="#/r/${esc(r.id)}">${B("view")}</a></div></div>`;
+      $("#main").innerHTML = okHtml({ id: r.id, rev: r.rev, tong: r.tong, da_thu: r.da_thu, con_no: r.con_no, pay_state: r.pay_state, doi });
       window.scrollTo(0, 0);
     } finally { R.saving = false; if (!R.done && $("#sumc")) refreshPay("sum"); } });
   }
@@ -1227,7 +1284,9 @@ function tienCard(t){ if (!t) return "";
    <div class="hint">${esc(t.neo ? JP("銀行残高 " + t.neo + " 基準の見込", "Ước tính, neo số dư ngân hàng ngày " + t.neo) : JP("銀行残高が未入力：財務 → 設定 で入力すると正確になります", "Chưa nhập số dư ngân hàng thật: nhập ở Tài chính → Cài đặt để số chính xác"))}</div></a>`; }
 const csCard = () => can("ops") ? `<div class="card" id="csCard"><div class="row"><h2 style="margin:0">${J("今後7日の予約の埋まり具合", "Công suất khách 7 ngày tới")}</h2><span class="sp"></span><a class="hint" href="#/lich">${J("シフト表", "Lịch ca")} ›</a></div><div id="csBox">${sk(30, 3)}</div></div>` : "";
 async function fillCongSuat(){
-  const box = $("#csBox"); if (!box) return; const r = await api("cong_suat"); if (!$("#csBox")) return; if (!r.ok) { box.innerHTML = errCard(r); return; }
+  const box = $("#csBox"); if (!box) return; const old = lsGet("yume_cs", null); if (old && old.r && Date.now() - old.at < 6 * 3600000 && !box._cs) { box._cs = 1; csPaint(old.r); }
+  const r = await api("cong_suat"); if (!$("#csBox")) return; if (!r.ok) { if (!old) box.innerHTML = errCard(r); return; } lsSet("yume_cs", { at: Date.now(), r }); csPaint(r); }
+function csPaint(r){ const box = $("#csBox"); if (!box) return;
   const h = p => Math.round(p / 6) / 10;
   const rows = r.ngay.map((d, i) => { const pt = d.pt, mau = pt == null ? "#e5e0e8" : pt >= 80 ? "var(--ok)" : pt >= 50 ? "#c2416f" : "var(--warn)";
     return `<div class="li" style="min-height:44px"><div style="min-width:64px"><b>${esc(THU(d.ngay))}</b> <span class="hint">${esc(d.ngay.slice(5).replace("-", "/"))}</span></div>
