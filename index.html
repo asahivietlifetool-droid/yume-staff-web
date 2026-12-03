@@ -3,7 +3,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="yume-build" content="8d50527b">
+<meta name="yume-build" content="94316c91">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://yumebeautyspa.com; font-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; worker-src 'self'; manifest-src 'self'">
 <meta name="referrer" content="same-origin">
 <script>if (window.top !== window.self) { try { window.top.location.replace(window.self.location.href); } catch (e) { document.documentElement.style.display = "none"; } }</script>
@@ -128,6 +128,9 @@ label.f{display:block;font-size:13px;font-weight:700;color:var(--ink2);margin:12
 .mtile .tx{display:flex;flex-direction:column;gap:2px;flex:1;padding:8px 10px 10px}.mtile:not(.img) .tx{padding:0}
 @media(max-width:599px){.mtile .ph{aspect-ratio:16/10}.mtile .n{font-size:13px}.mtile .tx{padding:6px 8px 8px}.mgrid{gap:6px}}
 .mtile:active{transform:scale(.98)}.mtile .badge{z-index:2}
+.mgrid.ls{grid-template-columns:1fr;gap:6px}.mgrid.ls .mtile{min-height:52px;padding:8px 12px;justify-content:center}.mgrid.ls .mtile .tx{flex-direction:row;align-items:center;gap:10px}.mgrid.ls .mtile .n{flex:1;padding-right:0}.mgrid.ls .mtile .p{margin:0;white-space:nowrap}.mgrid.ls .mtile .badge{position:static;order:-1;flex:none}.mgrid.ls .mtile.sel{display:flex;flex-direction:row;align-items:center;gap:8px}.mgrid.ls .msub{margin-top:4px}
+.freq{display:flex;gap:6px;overflow-x:auto;align-items:center;margin:0 0 10px;padding-bottom:2px;scrollbar-width:none}.freq .hint{flex:none;font-size:11.5px}.freq .lchip{min-height:40px}
+.legal ul{margin:6px 0 0;padding-left:18px}.legal li{margin:3px 0}.legal li.imp{font-weight:700}
 .mhead{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin:14px 2px 2px}.mhead:first-child{margin-top:2px}.mhead b{font-size:15px}
 .mhead .gph{display:flex;gap:8px}.mhead .gph span{display:flex;flex-direction:column;align-items:center;gap:2px;width:72px}.mhead .gph img{width:72px;height:54px;border-radius:10px;object-fit:cover;background:#f3edf1}.mhead .gph small{font-size:10px;color:var(--mute);text-align:center;line-height:1.2}
 .mhead .hint{flex-basis:100%;font-size:11px;margin:0}
@@ -270,7 +273,7 @@ button.tb,.tb[role=button],.toff[role=button]{cursor:pointer}button.tb:hover{fil
 /* ===== Kết nối ===== */
 const EXEC = window.YUME_EXEC || "https://script.google.com/macros/s/AKfycbzCZN4zLhUl0K0emn6Rqy8HpyyqSWN4c1NJvTIBpm4sspG4p6c4Kl5jYYhxffua1I4z/exec";
 const GAS = !!(window.google && google.script && google.script.run);
-const APP_VER = "40"; // số phiên bản hiện trong mục "Khác" – tăng mỗi lần triển khai
+const APP_VER = "41"; // số phiên bản hiện trong mục "Khác" – tăng mỗi lần triển khai
 const MENU_URL = window.YUME_MENU_URL || "https://yumebeautyspa.com/assets/js/menu-data.js";
 
 /* ===== Từ điển: mọi chữ là cặp [日本語, Tiếng Việt] ===== */
@@ -512,8 +515,11 @@ function rawNet(op, d, rk, then){
   if (Q.fresh && op === "staff_list") req.d = Object.assign({ sync: 1 }, req.d); // nút làm mới: áp dụng ngay tab "Nhân viên" trong Sheets
   return new Promise(res => {
     if (GAS) { google.script.run.withSuccessHandler(res).withFailureHandler(() => res({ok:false,err:"net"})).nbApi(req); return; }
-    fetch(EXEC, { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify({ fn:"nbApi", args:[req] }), cache:"no-store", credentials:"omit" })
-      .then(r => r.json()).then(res).catch(() => res({ ok:false, err:"net" }));
+    // Bản 41: sóng 4G yếu có thể treo fetch nhiều phút → dừng sau 45 giây (tải ảnh / xuất lương: 120 giây) và báo lỗi mạng để bấm lại.
+    // Lệnh ghi có rk nên bấm lại không tạo bản ghi trùng.
+    const ac = typeof AbortController === "function" ? new AbortController() : null, lim = /^(photo_up|payroll_export|export|nv_anh_up|backup_key_new)$/.test(op) ? 120000 : 45000, tm = ac && setTimeout(() => ac.abort(), lim);
+    fetch(EXEC, { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify({ fn:"nbApi", args:[req] }), cache:"no-store", credentials:"omit", signal: ac ? ac.signal : undefined })
+      .then(r => r.json()).then(res).catch(() => res({ ok:false, err:"net" })).finally(() => tm && clearTimeout(tm));
   }).then(r => { r = r || { ok:false, err:"net" }; if (r.ok && op !== "logout") { try { sessionStorage.setItem("yume_ta", String(Date.now())); } catch (e) {} } return r; });
 }
 const newRk = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
@@ -804,7 +810,21 @@ document.addEventListener("click", async e => {
 let R = null;
 const blankR = () => ({ khach:"", nguon:"walkin", hen:"", gio: tokyo(Date.now() + S.offset).slice(11, 16), nguoi_lam: S.home && S.home.staff.some(x => x.uid === S.me.uid) ? [S.me.uid] : [], dong:[], tt:[], giam:0, ly_do_giam:"", ghi_chu:"" });
 async function ensureHome(){ if (!S.home) { const r = await api("home"); if (r.ok) setHome(r); } return S.home; }
-V.sell = async () => { const h = await ensureHome(); if (!h) return errCard({ err: "net" }); if (!R || R.mode !== "new" || R.done) R = { mode:"new", rk:newRk(), d:blankR(), cat:"", grp:"", q:"", step:"menu", photos:[] }; setTimeout(loadPhotos, 0); return posHtml(); };
+/* Bản 41 (rà soát cùng ChatGPT YUME-UX-41): máy nhớ nhóm vừa chọn + cách xem (ảnh / danh sách gọn) + món hay bán; giỏ đang nhập được giữ 30 phút
+   nếu iPhone đóng tab giữa chừng (cùng rk nên gửi lại không tạo phiếu trùng). Chỉ lưu trên máy nhân viên đó, không gửi đi đâu. */
+const lsGet = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k) || "null"); return v == null ? d : v; } catch (e) { return d; } };
+const lsSet = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const posList = () => lsGet("yume_posv", "") === "ls";
+function cartSave(){ if (R && R.mode === "new" && !R.done && R.d.dong.length && S.me) lsSet("yume_cart", { uid: S.me.uid, at: Date.now(), R }); }
+function cartLoad(){ const c = lsGet("yume_cart", null); lsSet("yume_cart", null); return c && S.me && c.uid === S.me.uid && Date.now() - c.at < 30 * 60000 && c.R && c.R.mode === "new" && !c.R.done && c.R.d && c.R.d.dong.length ? c.R : null; }
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") cartSave(); });
+window.addEventListener("pagehide", cartSave);
+function freqRow(){ if (R.q || R.step !== "menu") return ""; const f = lsGet("yume_freq", {}), by = {}; S.home.menu.forEach(m => { by[m.menu_id] = m; });
+  const top = Object.keys(f).filter(k => by[k] && f[k] >= 2).sort((a, b) => f[b] - f[a]).slice(0, 6); if (top.length < 2) return "";
+  return `<div class="freq"><span class="hint">${esc(JP("よく使う", "Hay dùng"))}</span>${top.map(k => `<button type="button" class="lchip" data-add="${esc(k)}">${codeTag(k)}${J(by[k].ten_ja, LANG === "vi" ? by[k].ten_vi : "")}</button>`).join("")}</div>`; }
+V.sell = async () => { const h = await ensureHome(); if (!h) return errCard({ err: "net" }); if (!R || R.mode !== "new" || R.done) { const old = !R ? cartLoad() : null, g = lsGet("yume_posg", {}), ok = x => x && h.menu.some(m => grpOf(m) === x);
+    R = old || { mode:"new", rk:newRk(), d:blankR(), cat:"", grp: ok(g.grp) ? g.grp : "", q:"", step:"menu", photos:[] }; if (old) { R.step = "menu"; R.photos = (R.photos || []).filter(p => p && p.id); setTimeout(() => toast(JP("前回の入力を復元しました（30分以内）", "Đã khôi phục giỏ đang nhập (trong 30 phút)")), 300); } }
+  setTimeout(loadPhotos, 0); return posHtml(); };
 V.edit = async p => { const [h, r] = await Promise.all([ensureHome(), api("receipt_get", { id: p[0] }, null, { fresh: true })]); if (!h) return errCard({ err: "net" }); if (!r.ok) return errCard(r);
   const d = JSON.parse(JSON.stringify(r.receipt.du_lieu)); d.dong = d.dong.map(l => ({ menu_id: l.menu_id, ten: l.menu_id ? "" : l.ten_ja, sl: l.sl, don_gia: l.don_gia, ly_do: l.ly_do, loai: l.loai, pkg_id: l.pkg_id, _g: l.gia_niem_yet, _m: l.che_do, _n: l.ten_ja, _v: l.ten_vi }));
   d.tt = d.tt.map(x => x.pt === "cash" ? { pt: "cash", tra: x.so_tien } : { pt: x.pt, so_tien: x.so_tien, ma: x.ma || "" });
@@ -831,10 +851,10 @@ const mMatch = (m, st, q) => (!st.grp || grpOf(m) === st.grp) && (!st.cat || mCa
   && (!q || (m.ten_ja + " " + (m.ten_vi || "") + " " + m.menu_id + " " + codeOf(m.menu_id) + " " + codeOf(m.menu_id).replace("-", "")).toLowerCase().indexOf(q) >= 0);
 function menuStep(){
   const h = S.home, s = tot();
-  return `<div class="row" style="margin-bottom:4px"><h1 style="margin:0">${B("newR")}</h1><span class="sp"></span><button class="btn ghost sm" data-pos="custom">＋ ${B("custom")}</button></div>
+  return `<div class="row" style="margin-bottom:4px"><h1 style="margin:0">${B("newR")}</h1><span class="sp"></span><button class="btn ghost sm" data-posv="1" aria-pressed="${posList()}" title="${esc(JP("表示切替（写真 / リスト）", "Đổi cách xem (ảnh / danh sách)"))}">${esc(posList() ? JP("写真", "Ảnh") : JP("リスト", "Danh sách"))}</button><button class="btn ghost sm" data-pos="custom">＋ ${B("custom")}</button></div>
   <div class="search"><div style="position:relative"><input class="in" id="mq" type="search" placeholder="${esc(P("search") + JP("・コード（例 C1-6）", " · mã (VD C1-6)"))}" value="${esc(R.q)}" autocomplete="off" style="padding-left:40px"><span style="position:absolute;left:12px;top:11px;color:var(--mute)">${ico("search")}</span></div>
   <div id="mtabs">${mTabs(h.menu, R)}</div></div>
-  <div class="mgrid" id="mgrid">${tilesHtml()}</div><div style="height:90px"></div>
+  <div id="mfreq">${freqRow()}</div><div class="mgrid${posList() ? " ls" : ""}" id="mgrid">${tilesHtml()}</div><div style="height:90px"></div>
   ${s.n ? `<div class="cartbar" data-pos="topay"><div><b class="num">${yen(s.t)}</b><div style="font-size:12px;opacity:.75">${s.n} ${esc(P("items"))}</div></div><div class="go">${B("toPay")} →</div></div>` : ""}`;
 }
 const priceTxt = m => m.che_do === "UNPRICED" ? esc(JP("店頭価格", "Giá tại quán")) : m.gia === 0 && m.che_do === "FIXED" ? esc(JP("無料", "Miễn phí")) : yen(m.gia) + (m.che_do === "FROM" ? "〜" : "");
@@ -850,13 +870,13 @@ function tilesHtml(){ const q = R.q.toLowerCase().trim(), cnt = {}; R.d.dong.for
   const head = !R.cat || groups.length > 1, seen = {}, multiG = new Set(groups.map(g => g.grp)).size > 1; // mỗi ảnh chỉ hiện một lần trên cả trang (vd. nhóm 初回 không lặp ảnh của Nail tay)
   return groups.map((g, gi) => {
     const urls = g.items.map(m => { const u = phUrl(m.menu_id); if (!u || seen[u]) return ""; seen[u] = 1; return u; });
-    const tileImg = urls.filter(Boolean).length * 2 >= g.items.length; // phần lớn có ảnh riêng → ảnh trên từng ô
-    const gp = tileImg ? [] : (WPH && WPH.g && WPH.g[g.cat] || []);
+    const ls = posList(), tileImg = !ls && urls.filter(Boolean).length * 2 >= g.items.length; // phần lớn có ảnh riêng → ảnh trên từng ô; xem dạng danh sách (bản 41) → không ảnh
+    const gp = tileImg || ls ? [] : (WPH && WPH.g && WPH.g[g.cat] || []);
     const gh = multiG && (!gi || groups[gi - 1].grp !== g.grp) ? `<div class="ghead">${/^[A-D]$/.test(g.grp) ? `<span class="code">${g.grp}</span>` : ""}${grpName(g.grp)}</div>` : "";
     const h = head || gp.length ? `<div class="mhead"><b>${catHead(g.cat)}</b>${gp.length ? `<span class="gph">${gp.slice(0, 4).map(x => `<span><img src="${esc(IMG_BASE + x[0] + "-360.webp")}" alt="" loading="lazy"><small>${esc(LANG === "vi" ? x[2] || x[1] : x[1])}</small></span>`).join("")}</span><span class="hint">${esc(JP("写真はイメージ（グループ共通・個別メニューの写真ではありません）", "Ảnh minh họa chung cho cả nhóm, không phải ảnh riêng của từng dịch vụ"))}</span>` : ""}</div>` : "";
     const sc = m => WM && WM.sec && WM.sec[m.menu_id]; // bản 40: tiêu đề nhỏ + ảnh tiêu đề như website (vd. C1 人気セット / 顔 / ワキ・VIO…)
     return gh + h + g.items.map((m, k) => { const s = sc(m), p = k ? sc(g.items[k - 1]) : null;
-      return (s && (!p || p[3] !== s[3]) ? `<div class="msub">${s[0] ? `<img src="${esc(IMG_BASE + s[0] + "-360.webp")}" alt="" loading="lazy" decoding="async">` : ""}<b>${J(s[1], s[2])}${s[0] ? `<small>${esc(JP("写真はイメージ", "Ảnh minh họa"))}</small>` : ""}</b></div>` : "")
+      return (s && (!p || p[3] !== s[3]) ? `<div class="msub">${s[0] && !ls ? `<img src="${esc(IMG_BASE + s[0] + "-360.webp")}" alt="" loading="lazy" decoding="async">` : ""}<b>${J(s[1], s[2])}${s[0] && !ls ? `<small>${esc(JP("写真はイメージ", "Ảnh minh họa"))}</small>` : ""}</b></div>` : "")
         + tileHtml(m, tileImg ? urls[k] : "", tileImg, cnt); }).join("");
   }).join(""); }
 /* ===== Ảnh dịch vụ: đúng ảnh trên website (menu-data.js + assets/img/menu); website không có ảnh riêng thì ảnh trên Square (máy chủ đọc, chỉ đọc) ===== */
@@ -944,7 +964,8 @@ document.addEventListener("click", async e => {
   const main = $("#main"); if (!main || !(main.contains(el))) return;
   if (!/^#\/(sell|edit)/.test(location.hash)) return;
   const d = R.d;
-  if (el.dataset.grp != null || el.dataset.cat != null) { if (el.dataset.grp != null) { R.grp = el.dataset.grp; R.cat = ""; } else R.cat = R.cat === el.dataset.cat ? "" : el.dataset.cat;
+  if (el.dataset.posv != null) { lsSet("yume_posv", posList() ? "ph" : "ls"); main.innerHTML = menuStep(); return; }
+  if (el.dataset.grp != null || el.dataset.cat != null) { if (el.dataset.grp != null) { R.grp = el.dataset.grp; R.cat = ""; lsSet("yume_posg", { grp: R.grp }); } else R.cat = R.cat === el.dataset.cat ? "" : el.dataset.cat;
     $("#mtabs").innerHTML = mTabs(S.home.menu, R); $("#mgrid").innerHTML = tilesHtml(); return; }
   if (el.dataset.add) { const m = S.home.menu.filter(x => x.menu_id === el.dataset.add)[0]; if (!m) return; const ex = d.dong.filter(l => l.menu_id === m.menu_id && l.loai !== "package_use")[0];
     if (ex) ex.sl = Math.min(99, ex.sl + 1); else d.dong.push({ menu_id: m.menu_id, sl: 1, don_gia: m.che_do === "UNPRICED" ? null : m.gia, ly_do: "", _g: m.gia, _m: m.che_do, _n: m.ten_ja, _v: m.ten_vi });
@@ -976,7 +997,8 @@ document.addEventListener("click", async e => {
         tt: d.tt.map(p => ({ pt: p.pt, so_tien: p._so, ma: p.ma || "" })).filter(p => p.so_tien > 0) };
       const r = R.mode === "new" ? await api("receipt_create", { rk: R.rk, phieu }, R.rk) : await api("receipt_revise", { id: R.id, base_rev: R.base, ly_do: R.ly_do, rk: R.rk, phieu }, R.rk);
       if (!r.ok) { if ($("#rErr")) $("#rErr").textContent = errText(r); if (R.mode === "edit" && r.err !== "net" && r.err !== "busy") R.rk = newRk(); return; }
-      R.done = true; const doi = s.doi;
+      R.done = true; const doi = s.doi; lsSet("yume_cart", null);
+      if (R.mode === "new") { const f = lsGet("yume_freq", {}); d.dong.forEach(l => { if (l.menu_id && l.loai !== "package_use") f[l.menu_id] = (f[l.menu_id] || 0) + 1; }); lsSet("yume_freq", f); }
       if (d.hen && BK) BK.list.forEach(b => { if (b.id === d.hen) b.receipt_id = r.id; });
       if (S.home) { S.home.receipts = [{ id: r.id, rev: r.rev, trang_thai: "PENDING", tong: r.tong, pay_state: r.pay_state, khach: d.khach, dich_vu: d.dong.map(l => l._n || l.ten).join("・"), dich_vu_vi: d.dong.map(l => l._v || l._n || l.ten).join("・") }].concat((S.home.receipts || []).filter(x => x.id !== r.id)); setHome(S.home); }
       $("#main").innerHTML = `<div class="card okscreen"><div class="c">✓</div><div class="hint">${B("okSub")}</div><div class="id">${esc(r.id)} <span class="chip acc" style="font-size:15px;vertical-align:middle">REV${r.rev}</span></div>
@@ -1123,6 +1145,9 @@ async function syncMenu(force){
     if (Mn.sets) Mn.sets.items.forEach((it, i) => { const [m, g, on] = mode(it); items.push({ menu_id: "set-" + String(i + 1).padStart(2, "0"), cat: "set", ten_ja: nn(it.n).ja, ten_vi: nn(it.n).vi, phut: it.min || null, che_do: m, gia: g, hoat_dong: on }); });
     if (Mn.opening) Mn.opening.items.forEach((it, i) => items.push({ menu_id: "open-" + String(i + 1).padStart(2, "0"), cat: "open", ten_ja: "初回 " + nn(it.n).ja, ten_vi: "Lần đầu · " + nn(it.n).vi, phut: null, che_do: "FIXED", gia: it.price, hoat_dong: true }));
     const s = JSON.stringify(items); let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0;
+    // Bản 41: tệp menu website bị lỗi / thiếu (vd. đang sửa dở) → không tự ẩn hàng loạt dịch vụ; chỉ áp khi chủ bấm "đồng bộ" thủ công.
+    const cur = S.home && S.home.menu ? S.home.menu.filter(m => isWebId(m.menu_id)).length : 0, now = items.filter(x => x.hoat_dong).length;
+    if (!force && cur >= 10 && now < cur * 0.6) { menuSynced = false; toast(JP("Webサイトのメニューが通常より少ないため自動同期を止めました（" + now + " / " + cur + "）", "Menu website ít bất thường nên đã dừng tự đồng bộ (" + now + " / " + cur + ")"), true); return { ok: false, err: "menu_small" }; }
     const hv = h.toString(16) + "-" + items.length; if (!force) { try { if (localStorage.getItem("yume_menu_hash") === hv) return { ok: true, giong: true }; } catch (x) {} } // menu web không đổi → khỏi gọi máy chủ
     const r = await api("menu_sync", { items, hash: hv }, newRk());
     if (r.ok && (r.them || r.cap_nhat || r.an)) { toast(P("menuSynced") + ` (+${r.them} / ↻${r.cap_nhat} / −${r.an})`); const hh = await api("home", {}, null, { fresh: true }); if (hh.ok) setHome(hh); }
@@ -2392,8 +2417,12 @@ function pkWebNote(){ const n = WM && WM.cn; if (!n || !n.ja) return "";
   return `<details class="webnote"><summary>${J("お客様への説明（Webサイトと同じ文）", "Lời giải thích cho khách (giống website)")}${n.t && n.t[0] ? ` · ${J(n.t[0], n.t[1])}` : ""}</summary>${body}</details>`; }
 async function ensureWM(){ if (WM && WM.cn && Date.now() - (WM.at || 0) < 86400000) return;
   try { const txt = await (await fetch(MENU_URL + "?t=" + Math.floor(Date.now() / 600000), { cache: "no-store" })).text(); const w = {}; new Function("window", txt)(w); if (w.YUME_MENU && w.YUME_MENU.cats) setWM(w.YUME_MENU); } catch (e) {} }
-const pkLegal = () => J("【コース・プランのルール】ご本人様のみ利用／妊娠・体調不良などは期限延長を相談／6回コース＝6回を5回分の料金・12か月有効／12回コース＝12回を9回分の料金・24か月有効／フェイシャル5回コース＝5回を4回分の料金・6か月有効／1年プラン＝12か月で最大8回・6週間以上あけて・6回分の料金・終了後は同じ部位を80%で更新可／" + (PK_OFF.WAX5 ? "" : "WAX VIO 5回 ¥24,750／") + "中途解約は（契約金額÷回数）×残り回数を返金・手数料なし／総額5万円超かつ1か月超は特定商取引法の対象：契約前に概要書面、契約後に契約書面を交付し、契約書面を受け取った日から8日間はクーリング・オフ可（全額返金）／前受金保全措置：なし／18歳未満は保護者が契約者となり同意書が必要。",
-  "[Quy tắc gói] Chỉ người mua dùng / mang thai, ốm… thì giãn hạn / Gói 6 lần = trả giá 5 lần, dùng 12 tháng / Gói 12 lần = trả giá 9 lần, dùng 24 tháng / Facial 5 lần = trả giá 4 lần, dùng 6 tháng / 1年プラン = tối đa 8 lần trong 12 tháng, mỗi lần cách ≥ 6 tuần, giá = 6 lần, hết gói làm lại cùng vùng giá 80% / " + (PK_OFF.WAX5 ? "" : "WAX VIO 5 lần ¥24,750 / ") + "Hủy giữa chừng hoàn (giá gói ÷ số lần) × số lần còn lại, không phí / Gói trên ¥50,000 và trên 1 tháng thuộc diện 特商法: đưa 概要書面 trước khi ký, 契約書面 sau khi ký; khách được hủy không lý do 8 ngày từ ngày nhận 契約書面 (hoàn hết) / 前受金保全: なし / Dưới 18 tuổi: phụ huynh đứng tên + giấy đồng ý.");
+/* Bản 41: quy tắc gói hiện thành danh sách từng dòng (trước là một đoạn dài khó đọc khi đang nói với khách); dòng 中途解約 / 特商法 in đậm. */
+const pkLegal = () => { const s = pkLegalTxt(), a = s[0].split("／"), b = s[1].split(" / "), t0 = a[0].match(/^【(.+?)】(.*)$/), t1 = b[0].match(/^\[(.+?)\]\s*(.*)$/);
+  if (!t0 || !t1 || a.length !== b.length) return J(s[0], s[1]); a[0] = t0[2]; b[0] = t1[2];
+  return `<b>${J(t0[1], t1[1])}</b><ul>${a.map((x, i) => `<li class="${/中途解約|特定商取引法|18歳/.test(x) ? "imp" : ""}">${J(x.replace(/。$/, ""), b[i].replace(/\.$/, ""))}</li>`).join("")}</ul>`; };
+const pkLegalTxt = () => ["【コース・プランのルール】ご本人様のみ利用／妊娠・体調不良などは期限延長を相談／6回コース＝6回を5回分の料金・12か月有効／12回コース＝12回を9回分の料金・24か月有効／フェイシャル5回コース＝5回を4回分の料金・6か月有効／1年プラン＝12か月で最大8回・6週間以上あけて・6回分の料金・終了後は同じ部位を80%で更新可／" + (PK_OFF.WAX5 ? "" : "WAX VIO 5回 ¥24,750／") + "中途解約は（契約金額÷回数）×残り回数を返金・手数料なし／総額5万円超かつ1か月超は特定商取引法の対象：契約前に概要書面、契約後に契約書面を交付し、契約書面を受け取った日から8日間はクーリング・オフ可（全額返金）／前受金保全措置：なし／18歳未満は保護者が契約者となり同意書が必要。",
+  "[Quy tắc gói] Chỉ người mua dùng / mang thai, ốm… thì giãn hạn / Gói 6 lần = trả giá 5 lần, dùng 12 tháng / Gói 12 lần = trả giá 9 lần, dùng 24 tháng / Facial 5 lần = trả giá 4 lần, dùng 6 tháng / 1年プラン = tối đa 8 lần trong 12 tháng, mỗi lần cách ≥ 6 tuần, giá = 6 lần, hết gói làm lại cùng vùng giá 80% / " + (PK_OFF.WAX5 ? "" : "WAX VIO 5 lần ¥24,750 / ") + "Hủy giữa chừng hoàn (giá gói ÷ số lần) × số lần còn lại, không phí / Gói trên ¥50,000 và trên 1 tháng thuộc diện 特商法: đưa 概要書面 trước khi ký, 契約書面 sau khi ký; khách được hủy không lý do 8 ngày từ ngày nhận 契約書面 (hoàn hết) / 前受金保全: なし / Dưới 18 tuổi: phụ huynh đứng tên + giấy đồng ý."];
 /** Form gói: điền sẵn theo loại gói + dịch vụ, tự tính hạn dùng / hạn クーリング・オフ, cảnh báo 特商法 & phụ huynh. ch = tên ô vừa đổi ("" = chỉ vẽ cảnh báo). */
 function pkCalc(f, ch){ if (!f || !S.home) return; const g = n => f.elements[n], v = n => (g(n) ? g(n).value : ""), set = (n, val) => { if (g(n)) g(n).value = val == null ? "" : val; };
   if (f._hh0 === undefined) { f._hh0 = v("het_huy"); f._ky = v("ngay_ky"); }
