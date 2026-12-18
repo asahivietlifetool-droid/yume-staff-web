@@ -3,7 +3,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="yume-build" content="d3bd9b0d">
+<meta name="yume-build" content="70953026">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://yumebeautyspa.com; font-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; worker-src 'self'; manifest-src 'self'">
 <meta name="referrer" content="same-origin">
 <script>if (window.top !== window.self) { try { window.top.location.replace(window.self.location.href); } catch (e) { document.documentElement.style.display = "none"; } }</script>
@@ -317,7 +317,7 @@ button.tb,.tb[role=button],.toff[role=button]{cursor:pointer}button.tb:hover{fil
 /* ===== Kết nối ===== */
 const EXEC = window.YUME_EXEC || "https://script.google.com/macros/s/AKfycbzCZN4zLhUl0K0emn6Rqy8HpyyqSWN4c1NJvTIBpm4sspG4p6c4Kl5jYYhxffua1I4z/exec";
 const GAS = !!(window.google && google.script && google.script.run);
-const APP_VER = "45"; // số phiên bản hiện trong mục "Khác" – tăng mỗi lần triển khai
+const APP_VER = "46"; // số phiên bản hiện trong mục "Khác" – tăng mỗi lần triển khai
 const MENU_URL = window.YUME_MENU_URL || "https://yumebeautyspa.com/assets/js/menu-data.js";
 
 /* ===== Từ điển: mọi chữ là cặp [日本語, Tiếng Việt] ===== */
@@ -409,11 +409,11 @@ const FLAG = {professional_review_required:["専門家確認 未","Chưa có chu
  fixed_prorated:["固定給を日割り","Cố định chia theo ngày"],guarantee_prorated:["月額保障を日割り","Bảo đảm tháng chia theo ngày"],negative_adjustment_review:["マイナス調整を確認","Điều chỉnh âm cần xem"],incomplete_cost:["経費データ不足","Thiếu dữ liệu chi phí"]};
 const CAT = {hand:["ハンド","Nail tay"],fixed:["定額","Mẫu cố định"],custom:["持ち込み","Mẫu khách mang"],tips:["長さ出し","Nối móng"],foot:["フット","Nail chân"],care:["ケア","Chăm sóc"],
  addon:["オプション","Tùy chọn"],off:["付替オフ","Tháo gel"],offonly:["オフのみ","Chỉ tháo"],facial:["フェイシャル","Da mặt"],special:["スペシャルケア","Liệu trình da"],
- light:["光ムダ毛","Lông ánh sáng"],kids:["キッズ","Trẻ em"],wax:["WAX（休止中）","Wax (tạm dừng)"],course:["コース","Gói lông"],hair:["光ムダ毛（旧）","Lông (cũ)"],hairpass:["回数券（旧）","Vé (cũ)"],set:["セット","Combo"],open:["初回限定","Lần đầu"],
+ light:["光ムダ毛","Lông ánh sáng"],kids:["キッズ","Trẻ em"],wax:["WAX（休止中）","Wax (tạm dừng)"],course:["コース","Gói lông"],hair:["光ムダ毛（旧）","Lông (cũ)"],hairpass:["回数券（旧）","Vé (cũ)"],set:["セット","Combo"],open:["初回限定","Lần đầu"],model:["ネイルモデル","Làm mẫu nail"],
  _x:["メニュー外（手入力）","Ngoài menu (nhập tay)"]};
 /* Menu bản 2 (giám đốc 2/12): nhóm A ネイル · B フェイシャル · C ムダ毛ケア · D セット. Mã dịch vụ cho khách = <cat.no>-<thứ tự trong nhóm> (A1-1, C1-6, D-2),
    tính từ menu-data.js đọc lúc chạy (WM); chưa đọc được thì dùng bảng dự phòng. menu_id giữ nguyên <cat.id>-NN nên dữ liệu cũ không đổi. */
-const CATNO0 = {hand:"A1",fixed:"A2",custom:"A3",tips:"A4",foot:"A5",care:"A6",addon:"A7",off:"A8",offonly:"A9",facial:"B1",special:"B2",light:"C1",kids:"C2",course:"C3",set:"D"}; // WAX tạm dừng 2/12 khuya (menu-data.js paused): không mã, không hiện
+const CATNO0 = {hand:"A1",fixed:"A2",custom:"A3",tips:"A4",foot:"A5",care:"A6",addon:"A7",off:"A8",offonly:"A9",facial:"B1",special:"B2",light:"C1",kids:"C2",course:"C3",set:"D",model:"A10"}; // WAX tạm dừng 2/12 khuya (menu-data.js paused): không mã, không hiện
 const GRP0 = [["A","ネイル","Nail"],["B","フェイシャル","Chăm sóc da mặt"],["C","ムダ毛ケア","Chăm sóc lông"],["D","セット","Combo"]];
 let WM = (() => { try { const o = JSON.parse(localStorage.getItem("yume_wm4") || "null"); return o && o.no ? o : null; } catch (e) { return null; } })();
 const isWebId = id => /^[a-z]+-\d{2}$/.test(String(id || ""));
@@ -1273,7 +1273,9 @@ async function syncMenu(force){
   try { const txt = await (await fetch(MENU_URL + "?t=" + Math.floor(Date.now() / 600000), { cache: "no-store" })).text(); const w = {}; new Function("window", txt)(w); const Mn = w.YUME_MENU; if (!Mn || !Mn.cats) throw new Error("menu"); setWM(Mn);
     const items = [], mode = it => it.soon ? ["UNPRICED", null, false] : it.ask ? ["UNPRICED", null, true] : it.free ? ["FIXED", 0, true] : it.from ? ["FROM", it.price, true] : ["FIXED", it.price, true];
     const nn = n => n || {};
-    Mn.cats.forEach(c => c.items.forEach((it, i) => { const [m, g, on] = mode(it); items.push({ menu_id: c.id + "-" + String(i + 1).padStart(2, "0"), cat: c.id, ten_ja: nn(it.n).ja, ten_vi: nn(it.n).vi, phut: it.min || null, che_do: m, gia: g, hoat_dong: on }); }));
+    // Bản 46: mục có thời hạn trên website (cat.period = [ngày đầu, ngày cuối], VD A10 ネイルモデル 19/12/2026–18/2/2027) tự ẩn khi ngày Tokyo đã qua ngày cuối.
+    const hom = tokyo(Date.now() + S.offset).slice(0, 10), het = c => Array.isArray(c.period) && c.period[1] && hom > String(c.period[1]);
+    Mn.cats.forEach(c => c.items.forEach((it, i) => { const [m, g, on] = mode(it); items.push({ menu_id: c.id + "-" + String(i + 1).padStart(2, "0"), cat: c.id, ten_ja: nn(it.n).ja, ten_vi: nn(it.n).vi, phut: it.min || null, che_do: m, gia: g, hoat_dong: on && !het(c) }); }));
     if (Mn.sets) Mn.sets.items.forEach((it, i) => { const [m, g, on] = mode(it); items.push({ menu_id: "set-" + String(i + 1).padStart(2, "0"), cat: "set", ten_ja: nn(it.n).ja, ten_vi: nn(it.n).vi, phut: it.min || null, che_do: m, gia: g, hoat_dong: on }); });
     if (Mn.opening) Mn.opening.items.forEach((it, i) => items.push({ menu_id: "open-" + String(i + 1).padStart(2, "0"), cat: "open", ten_ja: "初回 " + nn(it.n).ja, ten_vi: "Lần đầu · " + nn(it.n).vi, phut: null, che_do: "FIXED", gia: it.price, hoat_dong: true }));
     const s = JSON.stringify(items); let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0;
