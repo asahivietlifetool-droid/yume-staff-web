@@ -3,7 +3,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="yume-build" content="30c672c2">
+<meta name="yume-build" content="524a7a2a">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://yumebeautyspa.com; font-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; worker-src 'self'; manifest-src 'self'">
 <meta name="referrer" content="same-origin">
 <link rel="preconnect" href="https://script.google.com" crossorigin>
@@ -385,7 +385,7 @@ body:has(.cartbar) .toast,body:has(.wksave) .toast{bottom:calc(146px + var(--sb)
 /* ===== Kết nối ===== */
 const EXEC = window.YUME_EXEC || "https://script.google.com/macros/s/AKfycbzCZN4zLhUl0K0emn6Rqy8HpyyqSWN4c1NJvTIBpm4sspG4p6c4Kl5jYYhxffua1I4z/exec";
 const GAS = !!(window.google && google.script && google.script.run);
-const APP_VER = "47"; // số phiên bản hiện trong mục "Khác" – tăng mỗi lần triển khai
+const APP_VER = "48"; // số phiên bản hiện trong mục "Khác" – tăng mỗi lần triển khai
 const MENU_URL = window.YUME_MENU_URL || "https://yumebeautyspa.com/assets/js/menu-data.js";
 
 /* ===== Từ điển: mọi chữ là cặp [日本語, Tiếng Việt] ===== */
@@ -1295,6 +1295,7 @@ function notifGo(n){ const L = n.loai || "", ref = String(n.ref || ""), mgr = is
   if (L === "bl" || L === "bl_ai") return G("#/m/report", ref, "開く", "Mở thảo luận");
   if (L === "login_lock") return G("#/m/staff", ref, "スタッフを開く", "Mở Nhân sự");
   if (L === "login_mgr") return G("#/m/settings", "", "セキュリティを確認", "Kiểm tra bảo mật");
+  if (L === "sl_dung") return G("#/m/settings", "", "バックアップを確認", "Xem sao lưu"); // Bản 48
   if (L === "sq_booking") return G(mgr ? "#/m/dash" : "#/home", "", "予約を見る", "Xem lịch hẹn");
   return null; }
 const notifLi = n => { const g = notifGo(n); return `<div class="li ${g ? "nli" : ""}" style="${n.doc && !n.xl ? "opacity:.55" : ""}" ${g ? `data-nid="${esc(n.id)}"` : ""}><div class="m"><div class="t" style="font-weight:${n.doc ? 500 : 700};white-space:normal">${esc(n.noi_dung)}</div><div class="d">${esc(n.luc)}</div></div>${n.doc ? "" : `<span class="chip acc">NEW</span>`}${g ? `<span class="go">${esc(g.lb)} ›</span>` : ""}</div>`; };
@@ -1371,6 +1372,7 @@ M.dash = async () => {
     [(r.dang_lam || []).filter(x => x.can_nghi).length, "#/m/att", "clock", J("休憩が必要なスタッフ（5時間超は30分以上）", "Cần bố trí nghỉ (làm trên 5 giờ phải nghỉ ít nhất 30 phút)"), "bad"],
     [(r.dang_lam || []).filter(x => x.qua_lau).length, "#/m/att", "clock", J("退勤漏れの可能性", "Có thể quên bấm ra ca"), "bad"],
     [(r.viec || {}).chua_chot ? 1 : 0, "#/m/close/" + ((r.viec || {}).chua_chot || ""), "lock", J("昨日の締めがまだです", "Hôm qua chưa chốt ngày"), "bad"],
+    [(r.viec || {}).sl ? 1 : 0, "#/m/settings", "refresh", slTxt((r.viec || {}).sl), (r.viec || {}).sl && r.viec.sl.muc === "lau" ? "warn" : "bad"],
     [!d.da_chot && gio >= "22:00" && can("close_day") ? 1 : 0, "#/m/close", "lock", J("本日の締めがまだです", "Chưa chốt ngày hôm nay"), "warn"],
     [r.cho_duyet, "#/m/receipts/PENDING", "rc", J("承認待ちの伝票", "Phiếu chờ duyệt"), "warn"],
     [r.yeu_cau, "#/m/att", "clock", J("スタッフからの依頼", "Yêu cầu của nhân viên"), "warn"],
@@ -3063,21 +3065,37 @@ async function fillBkStrip(all){
 }
 document.addEventListener("click", e => { if (e.target.closest("[data-bkall]")) fillBkStrip(true); });
 function afterPaint(){ applyFocus(); if ($("#bkStrip")) fillBkStrip(); if ($("#bkBox")) fillBookings(); if ($("#bkClose")) fillCloseBk(); if ($("#sqSt")) fillSqStatus(); if ($("#slSt")) fillSl(); }
-/* Cài đặt (chủ): sao lưu ra máy tính. Khóa do máy chủ tạo, tải về một lần thành tệp; máy chủ chỉ giữ mã băm. Tạo khóa mới → khóa cũ hết hiệu lực. */
+/* Cài đặt (chủ): sao lưu ra máy tính. Khóa do máy chủ tạo, tải về một lần thành tệp; máy chủ chỉ giữ mã băm. Tạo khóa mới → khóa cũ hết hiệu lực.
+   Bản 48 (sự cố 18/12, giám đốc "Thêm cảnh báo"): trạng thái theo máy chủ (sai khóa / chờ khóa mới / lâu chưa sao lưu), cảnh báo ở Tổng quan + chuông;
+   tạo lại khóa phải qua hộp xác nhận nói rõ máy tính sẽ ngừng sao lưu (trước đây bấm 2 lần liền là tạo – dễ chạm nhầm). */
+function slTxt(s){ if (!s) return "";
+  if (s.muc === "sai") return J("PCバックアップ停止：PCのキーが古いため拒否されています", "Sao lưu ra máy tính đang dừng: máy tính dùng khóa cũ nên bị từ chối");
+  if (s.muc === "cho") return J("新しいバックアップキーがまだPCで使われていません", "Khóa sao lưu mới chưa được máy tính dùng (chưa lấy được bản nào)");
+  return J(`PCバックアップが${s.gio}時間できていません（事務所PCの電源を確認）`, `Đã ${s.gio} giờ chưa sao lưu ra máy tính (máy tính văn phòng đang tắt?)`); }
+const SL_HUONG = () => J("事務所のPCで作成すると、PCのバックアップが「ダウンロード」フォルダの新しいキーを次の実行時（30分以内）に自動で取り込みます。スマホで作成した場合は、ファイルをPCの 03_Sao_luu_du_lieu/_he_thong に置いてください。", "Tạo trên máy tính văn phòng: chương trình sao lưu tự nhận tệp khóa mới trong thư mục Tải về ở lần chạy tới (trong vòng 30 phút). Tạo trên điện thoại: chuyển tệp sang máy tính, đặt vào 03_Sao_luu_du_lieu/_he_thong.");
 async function fillSl(){
   const r = await api("backup_info", {}, null, { fresh: true }); const el = $("#slSt"); if (!el) return;
   if (!r.ok) { el.innerHTML = `<div class="err">${esc(errText(r))}</div>`; return; }
-  const old = r.lan && (Date.now() - new Date(r.lan.replace(" ", "T") + "+09:00").getTime()) > 2 * 3600000;
-  el.innerHTML = `<div class="row">${!r.co_khoa ? `<span class="chip">${esc(JP("未設定", "Chưa cài"))}</span>` : r.lan ? `<span class="chip ${old ? "bad" : "ok"}">${old ? "⚠" : "✓"} ${esc(JP("最終バックアップ ", "Lần sao lưu gần nhất "))}${esc(r.lan.slice(5, 16))}</span>` : `<span class="chip">${esc(JP("PC からの取得待ち", "Chờ máy tính lấy bản đầu tiên"))}</span>`}</div>
+  const m = r.muc || "", st = !r.co_khoa ? ["", JP("未設定", "Chưa cài")]
+    : m === "sai" ? ["bad", "⚠ " + JP("PCのキーが古いため拒否されています ", "Máy tính dùng khóa cũ, bị từ chối lúc ") + String(r.sai).slice(5, 16)]
+    : m === "cho" ? ["bad", "⚠ " + JP("新しいキーでまだ取得されていません（作成 ", "Máy tính chưa lấy được bản nào với khóa mới (tạo lúc ") + String(r.tao).slice(5, 16) + ")"]
+    : r.lan ? [m === "lau" ? "warn" : m ? "bad" : "ok", (m ? "⚠ " : "✓ ") + JP("最終バックアップ ", "Lần sao lưu gần nhất ") + r.lan.slice(5, 16)]
+    : ["", JP("PC からの取得待ち", "Chờ máy tính lấy bản đầu tiên")];
+  el.innerHTML = `<div class="row"><span class="chip ${st[0]}" style="white-space:normal;height:auto;line-height:1.4;padding:5px 10px;text-align:left">${esc(st[1])}</span></div>
+   ${m === "sai" || m === "cho" ? `<div class="hint" style="margin-top:6px;color:var(--bad)">${m === "sai" ? J("PCは古いキーを使っています。下のボタンでキーを作り直してください。", "Máy tính đang dùng khóa cũ. Bấm nút dưới để tạo lại khóa.") + " " : ""}${SL_HUONG()}</div>` : m ? `<div class="hint" style="margin-top:6px">${J("事務所のPCが電源オフ・スリープ中の可能性があります。PCを起動すると自動で再開します。", "Có thể máy tính văn phòng đang tắt hoặc ngủ. Bật máy lên là tự sao lưu lại.")}</div>` : ""}
    <div class="hint" style="margin-top:6px">${J("事務所のPCが30分ごとに全データを取得し、D:/DU_LIEU_GOC/01_YUME_SPA/11_App_noi_bo_nhan_vien/03_Sao_luu_du_lieu に保存します（パスワード・PIN・個人情報シートは含みません）。", "Máy tính văn phòng tự lấy toàn bộ dữ liệu 30 phút/lần, lưu vào D:/DU_LIEU_GOC/01_YUME_SPA/11_App_noi_bo_nhan_vien/03_Sao_luu_du_lieu (không gồm mật khẩu, PIN, tab hồ sơ riêng).")}${r.nen ? `<br>${esc(JP("バックグラウンド更新 ", "Máy chủ làm ấm dữ liệu lần cuối "))}${esc(r.nen.slice(11, 16))}` : ""}</div>
-   <button type="button" class="btn ghost sm" style="margin-top:8px" id="slKey">${J(r.co_khoa ? "キーを作り直す（古いキーは無効）" : "バックアップキーを作成", r.co_khoa ? "Tạo lại khóa (khóa cũ hết hiệu lực)" : "Tạo khóa sao lưu")}</button>`;
+   <button type="button" class="btn ghost sm" style="margin-top:8px" id="slKey" data-co="${r.co_khoa ? 1 : ""}">${J(r.co_khoa ? "キーを作り直す…" : "バックアップキーを作成…", r.co_khoa ? "Tạo lại khóa…" : "Tạo khóa sao lưu…")}</button>`;
 }
-document.addEventListener("click", async e => { const b = e.target.closest("#slKey"); if (!b) return;
-  if (b.dataset.ok !== "1") { b.dataset.ok = "1"; b.textContent = JP("もう一度押すと作成・ダウンロード", "Bấm lần nữa để tạo và tải tệp khóa"); return; }
+document.addEventListener("click", e => { const b = e.target.closest("#slKey"); if (!b) return; const co = !!b.dataset.co;
+  sheet(`<h2>${J(co ? "バックアップキーを作り直しますか？" : "バックアップキーを作成", co ? "Tạo lại khóa sao lưu?" : "Tạo khóa sao lưu")}</h2>
+   ${co ? `<div class="hint" style="color:var(--bad);font-weight:600">${J("古いキーはすぐに無効になります。新しいキーがPCで使われるまで、PCのバックアップは止まります。", "Khóa cũ hết hiệu lực ngay. Máy tính ngừng sao lưu cho tới khi dùng tệp khóa mới.")}</div>` : ""}
+   <div class="hint" style="margin-top:6px">${SL_HUONG()}</div>
+   <div class="grid g2" style="margin-top:14px"><button type="button" class="btn ghost" data-closesheet>${B("cancel")}</button><button type="button" class="btn${co ? " bad" : ""}" id="slKeyGo">${J(co ? "旧キーを無効化して再発行" : "作成してダウンロード", co ? "Vô hiệu khóa cũ và tạo mới" : "Tạo và tải tệp khóa")}</button></div>`); });
+document.addEventListener("click", async e => { const b = e.target.closest("#slKeyGo"); if (!b) return;
   const r = await busy(b, () => api("backup_key_new", {})); if (!r.ok) return toast(errText(r), true);
   const file = new Blob([JSON.stringify({ exec: EXEC, key: r.key })], { type: "application/json" }), u = URL.createObjectURL(file), l = document.createElement("a");
   l.href = u; l.download = "yume_sao_luu_khoa.json"; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 2000);
-  toast(JP("キーをダウンロードしました。PCの 03_Sao_luu_du_lieu/_he_thong に置いてください", "Đã tải tệp khóa. Đặt vào 03_Sao_luu_du_lieu/_he_thong trên máy tính")); fillSl(); });
+  closeSheet(true); toast(JP("キーをダウンロードしました。PCでは自動で取り込まれます（スマホの場合は _he_thong に置いてください）", "Đã tải tệp khóa. Trên máy tính văn phòng sẽ tự nhận; tạo trên điện thoại thì đặt tệp vào _he_thong")); fillSl(); });
 /* Lịch hẹn → phiếu mới đã điền sẵn khách, giờ, người làm, dịch vụ (giá theo menu app = website) */
 document.addEventListener("click", async e => {
   if (e.target.closest("[data-bkre]")) { fillBookings(true); return; }
