@@ -3,7 +3,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="yume-build" content="524a7a2a">
+<meta name="yume-build" content="107035d5">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://yumebeautyspa.com; font-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; worker-src 'self'; manifest-src 'self'">
 <meta name="referrer" content="same-origin">
 <link rel="preconnect" href="https://script.google.com" crossorigin>
@@ -302,7 +302,7 @@ button.tb,.tb[role=button],.toff[role=button]{cursor:pointer}button.tb:hover{fil
 .ccp .no{font:800 22px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--acc2);letter-spacing:.5px}.ccp b{font-size:19px;line-height:1.25;word-break:break-word}
 .ccp.s-in{box-shadow:inset 0 0 0 2.5px var(--ok),var(--sh)}.ccp.s-break{box-shadow:inset 0 0 0 2.5px var(--warn),var(--sh)}.ccp:active{transform:scale(.98)}
 .ccwho{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}.ccwho .no{font:800 24px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--acc2)}.ccwho b{font-size:22px}
-.pindots{display:flex;justify-content:center;gap:16px;margin:16px 0 6px}.pindots i{width:18px;height:18px;border-radius:50%;border:2px solid var(--ink2)}.pindots i.on{background:var(--ink)}
+.pindots{display:flex;justify-content:center;gap:16px;margin:16px 0 6px}.pindots.six{gap:12px}.cam.ccam video{max-width:200px}.pindots i{width:18px;height:18px;border-radius:50%;border:2px solid var(--ink2)}.pindots i.on{background:var(--ink)}
 .pinpad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
 .pinpad button{min-height:66px;border-radius:16px;border:0;background:var(--bg);font:800 26px var(--f);cursor:pointer;color:var(--ink)}.pinpad button.lt{font-size:15px;color:var(--ink2)}
 .ccdone{text-align:center;padding:14px 6px}.ccdone .big{font-size:60px;line-height:1;color:var(--ok)}.ccdone .tm{font-size:44px;font-weight:800;font-variant-numeric:tabular-nums}
@@ -385,7 +385,8 @@ body:has(.cartbar) .toast,body:has(.wksave) .toast{bottom:calc(146px + var(--sb)
 /* ===== Kết nối ===== */
 const EXEC = window.YUME_EXEC || "https://script.google.com/macros/s/AKfycbzCZN4zLhUl0K0emn6Rqy8HpyyqSWN4c1NJvTIBpm4sspG4p6c4Kl5jYYhxffua1I4z/exec";
 const GAS = !!(window.google && google.script && google.script.run);
-const APP_VER = "48"; // số phiên bản hiện trong mục "Khác" – tăng mỗi lần triển khai
+const CC_PAGE = !!window.YUME_CC_PAGE; // bản 49: trang chấm công riêng /chamcong/ (build_staff.js đặt cờ) – chỉ có máy chấm công chung
+const APP_VER = "49"; // số phiên bản hiện trong mục "Khác" – tăng mỗi lần triển khai
 const MENU_URL = window.YUME_MENU_URL || "https://yumebeautyspa.com/assets/js/menu-data.js";
 
 /* ===== Từ điển: mọi chữ là cặp [日本語, Tiếng Việt] ===== */
@@ -460,7 +461,7 @@ const ERR = {
  bad_time:["時刻が正しくありません","Giờ không hợp lệ"],target_required:["対象を入力してください","Nhập đối tượng"],hourly_rate_missing:["時給が未設定です","Chưa đặt lương giờ"],policy_not_approved:["原価ポリシーが未承認です","Chính sách chi phí chưa duyệt"],bad_period:["期間が正しくありません","Kỳ không hợp lệ"],
  rule_not_approved:["承認済みの手当ルールがありません","Chưa có quy tắc hoa hồng đã duyệt"],cancelled:["解約済みです","Đã hủy"],bad_op:["この操作は使えません（アプリを再読み込み）","Thao tác không dùng được (tải lại app)"],
  square_auth:["Squareのアクセストークンが無効です（設定で貼り直し）","Mã truy cập Square không hợp lệ (dán lại ở Cài đặt)"],square_error:["Squareに接続できません。しばらくして再試行","Không kết nối được Square, thử lại sau"],
- cc_auth:["共用打刻は終了しています。管理者・オーナーがログインして開き直してください","Máy chấm công chung đã tắt – quản lý / chủ đăng nhập để bật lại"],cc_too_many:["共用端末が多すぎます（最大10台）。使っていない端末を停止してください","Quá nhiều máy chung (tối đa 10) – tắt bớt máy không dùng"],
+ cc_auth:["この端末の共用打刻は終了しました。オーナーか担当者がスタッフアプリでペアリングコードを発行し、もう一度開始してください","Máy chấm công này đã tắt – chủ hoặc người được giao tạo mã ghép trong app Yume Staff rồi bật lại"],bad_code:["コードが違うか、期限が切れています","Mã không đúng hoặc đã hết hạn"],cc_too_many:["共用端末が多すぎます（最大10台）。使っていない端末を停止してください","Quá nhiều máy chung (tối đa 10) – tắt bớt máy không dùng"],
  bad_pin:["暗証番号が違います","Sai mã PIN"],no_pin:["暗証番号が未設定です。管理者に設定を依頼するか、自分のアプリ「自分」で設定してください","Chưa có mã PIN – nhờ quản lý đặt, hoặc tự đặt trong app (mục Của tôi)"],
  weak_pin:["推測されやすい番号は使えません（1111・1234など）","PIN quá dễ đoán (không dùng 1111, 1234…)"],bad_pin_format:["暗証番号は4桁の数字です","PIN phải đúng 4 chữ số"],
  already_in:["すでに出勤しています","Đã chấm vào ca rồi"],not_in:["まだ出勤していません（打刻漏れは管理者へ修正申請）","Chưa chấm vào ca (quên chấm thì xin quản lý sửa)"],
@@ -751,7 +752,7 @@ let shellOk = false, renderSeq = 0;
 async function render(){
   document.documentElement.lang = LANG === "vi" ? "vi" : "ja";
   if (!LANG) { shellOk = false; $("#app").innerHTML = langPick(); return; }
-  if (ccGet()) { shellOk = false; ccRender(); return; } // bản 45: máy chấm công chung – không giữ phiên cá nhân nào
+  if (CC_PAGE) { shellOk = false; if (ccGet()) ccRender(); else ccSetup(); return; } // bản 49: trang chấm công riêng – không giữ phiên cá nhân nào; app chính không bị máy chung chiếm nữa
   if (!S.token && !hasRt()) { shellOk = false; $("#app").innerHTML = loginView(); return; } // có mã gia hạn → vào thẳng, lệnh đầu tiên tự lấy phiên mới
   if (!S.me) { const r = await api("me"); if (!r.ok) { if (S.token) $("#app").innerHTML = `<div class="auth"><div class="box">${errCard(r)}<button class="btn block" onclick="location.reload()">${B("retry")}</button></div></div>`; return; } S.me = r.me; }
   if (S.me.stage === "change_pw") { shellOk = false; $("#app").innerHTML = pwView(); return; }
@@ -841,7 +842,7 @@ async function checkUpdate(){ if (!BUILD || GAS) return;
   try { const t = await (await fetch(location.pathname, { cache: "no-store", credentials: "omit" })).text(), m = t.match(/name="yume-build" content="([^"]+)"/); if (m && m[1] !== BUILD) applyUpdate(); } catch (e) { /* mất mạng: lần sau */ } }
 setInterval(() => { if (updPending) applyUpdate(); }, 5000); // đang chờ: nhập xong là cập nhật
 if ("serviceWorker" in navigator && !GAS && location.protocol === "https:") {
-  navigator.serviceWorker.register("sw.js").catch(() => {});
+  navigator.serviceWorker.register(CC_PAGE ? "../sw.js" : "sw.js").catch(() => {});
   navigator.serviceWorker.addEventListener("message", e => { if (e.data === "yume-update") checkUpdate(); });
 }
 setTimeout(checkUpdate, 4000); setInterval(checkUpdate, 600000);
@@ -2184,13 +2185,17 @@ FORMS.fAttFix = async (f, d, btn) => { d.delta = parseFloat(String(d.delta).repl
    Chủ chọn người giữ máy (quyền "shared_clock"). Người đó bật trên một máy của quán → máy chỉ còn giữ "mã máy" (localStorage yume_cc);
    tài khoản cá nhân bị đăng xuất, bộ nhớ đệm dữ liệu cá nhân bị xóa. Máy chung chỉ đọc được mã số + tên + trạng thái ca, và gửi chấm công.
    Nhân viên: chạm ô "mã số + tên" → PIN 4 số của mình → 出勤 / 休憩開始 / 休憩終了 / 退勤 → xác nhận → máy chủ ghi giờ (giờ máy chủ, JST).
-   Mất mạng: báo rõ "CHƯA GỬI", không báo thành công giả; gửi lại dùng cùng mã lượt (không ghi trùng). Thoát: chủ / quản lý phải đăng nhập lại. */
-const CC = { st: null, at: 0, x: null, pin: "", type: "", eid: "", off: 0, t: {}, idle: null };
+   Mất mạng: báo rõ "CHƯA GỬI", không báo thành công giả; gửi lại dùng cùng mã lượt (không ghi trùng). Thoát: chủ / quản lý phải đăng nhập lại.
+   Bản 49 (giám đốc 19/12): máy chung chạy ở trang riêng /chamcong/ (biểu tượng "Yume 打刻"), bật bằng mã ghép 6 số → app chính trên cùng máy không bị đăng xuất.
+   Mỗi lượt xác nhận tự chụp 1 ảnh camera trước (vào/ra ca luôn, nghỉ theo công tắc); camera không dùng được thì vẫn ghi giờ, máy chủ báo quản lý. */
+const CC = { st: null, at: 0, x: null, pin: "", type: "", eid: "", off: 0, t: {}, idle: null, cam: "", camWhy: "", camT: null, photo: "" };
 const CC_K = { in: "in", break: "brk", back: "back", out: "out" };
 const ccGet = () => { try { return localStorage.getItem("yume_cc") || ""; } catch (e) { return ""; } };
 const ccNow = () => tokyo(Date.now() + CC.off);
 const CC_NOTE = () => J("【勤怠打刻について】出勤・退勤・休憩開始・休憩終了の際は、受付の共用端末から必ずご本人が打刻してください。代理打刻は禁止です。打刻を忘れた場合や誤りがある場合は、管理者へ修正を申請してください。開店準備、閉店作業など、業務に従事した時間も正しく記録してください。暗証番号は他のスタッフと共有しないでください。",
-  "【Về chấm công】Khi vào ca, ra ca, bắt đầu nghỉ và hết nghỉ, mỗi người phải tự chấm trên máy chung ở quầy. Không chấm hộ người khác. Quên chấm hoặc chấm sai thì xin quản lý sửa. Giờ chuẩn bị mở cửa, dọn dẹp đóng cửa cũng là giờ làm – hãy ghi đúng. Không cho người khác biết mã PIN của mình.");
+  "【Về chấm công】Khi vào ca, ra ca, bắt đầu nghỉ và hết nghỉ, mỗi người phải tự chấm trên máy chung ở quầy. Không chấm hộ người khác. Quên chấm hoặc chấm sai thì xin quản lý sửa. Giờ chuẩn bị mở cửa, dọn dẹp đóng cửa cũng là giờ làm – hãy ghi đúng. Không cho người khác biết mã PIN của mình.")
+  + "<br><br>" + J("【打刻時の写真撮影について】本人確認と代理打刻の防止のため、打刻を確定するときに正面カメラで写真を1枚撮影します（出勤・退勤は毎回、休憩は設定による）。写真は勤怠の確認にだけ使い、見られるのはオーナーと権限のある管理者だけです。写真は90日後に自動で削除されます。カメラが使えないときも打刻は記録され、管理者に通知されます。質問は管理者へどうぞ。",
+  "【Về chụp ảnh khi chấm công】Để xác nhận đúng người và chống chấm công hộ, khi bấm xác nhận máy tự chụp 1 ảnh bằng camera trước (vào ca, ra ca lần nào cũng chụp; lúc nghỉ tùy cài đặt). Ảnh chỉ dùng để kiểm tra chấm công, chỉ chủ và quản lý có quyền được xem, tự xóa sau 90 ngày. Camera không dùng được thì giờ vẫn được ghi và quản lý được báo. Có thắc mắc thì hỏi quản lý.");
 const ccChip = x => x.cu ? `<span class="chip warn">${esc(JP("前回の退勤なし", "Lần trước chưa ra ca"))} ${esc(x.since)}</span>` : x.st === "in" ? `<span class="chip ok">${B("on")} ${esc(x.since)}〜</span>`
   : x.st === "break" ? `<span class="chip warn">${B("onb")} ${esc(x.since)}〜</span>` : `<span class="chip">${B("off")}</span>`;
 const ccWho = (noChip) => `<div class="ccwho"><span class="no">${esc(CC.x.uid)}</span><b>${esc(CC.x.ten)}</b></div>${noChip ? "" : ccChip(CC.x)}`;
@@ -2218,30 +2223,58 @@ async function ccLoad(quiet){
   CC.st = r; CC.at = Date.now(); CC.off = r.now - Date.now(); const b = $("#ccBy"); if (b) b.textContent = ccBy(); ccPaint();
 }
 function ccPaint(){ const el = $("#ccBody"); if (!el || !CC.st) return; const l = CC.st.staff || [];
-  el.innerHTML = l.length ? `<div class="hint" style="margin:0 2px 10px;font-size:14px">${J("自分の番号と名前をタップしてください", "Chạm vào mã số và tên của bạn")}</div><div class="ccgrid">${l.map(x => `<button type="button" class="ccp s-${x.cu ? "off" : x.st}" data-cc="${esc(x.uid)}"><span class="no">${esc(x.uid)}</span><b>${esc(x.ten)}</b>${ccChip(x)}${x.ca ? `<span class="hint">${B("shift")} ${esc(x.ca)}</span>` : ""}</button>`).join("")}</div>`
+  el.innerHTML = l.length ? `<div class="hint" style="margin:0 2px 10px;font-size:14px">${J("自分の番号と名前をタップしてください（確定時に写真を1枚撮影します）", "Chạm vào mã số và tên của bạn (khi xác nhận, máy chụp 1 ảnh)")}</div><div class="ccgrid">${l.map(x => `<button type="button" class="ccp s-${x.cu ? "off" : x.st}" data-cc="${esc(x.uid)}"><span class="no">${esc(x.uid)}</span><b>${esc(x.ten)}</b>${ccChip(x)}${x.ca ? `<span class="hint">${B("shift")} ${esc(x.ca)}</span>` : ""}</button>`).join("")}</div>`
     : `<div class="card empty">${J("打刻できるスタッフがいません（「スタッフ」で在籍を確認）", "Chưa có nhân viên nào để chấm công (kiểm tra mục Nhân sự)")}</div>`; }
 function ccLeave(){ try { localStorage.removeItem("yume_cc"); } catch (e) {} ccTimers(false); clearTimeout(CC.idle); CC.st = null; CC.x = null; CC.pin = ""; shellOk = false; }
-function ccEnded(){ ccLeave(); closeSheet(true);
-  $("#app").innerHTML = `<div class="auth"><div class="box"><div class="head"><div class="logo">Y</div><b>${B("chung")}</b></div><div class="card">${esc(P("cc_auth"))}</div><button type="button" class="btn block" id="ccToLogin">${B("login")}</button></div></div>`; }
+function ccEnded(){ ccLeave(); closeSheet(true); ccSetup(P("cc_auth")); }
 /* Bảng trượt của máy chung: tự đóng sau 45 giây không thao tác (PIN xóa khỏi bộ nhớ) */
 function ccIdle(){ clearTimeout(CC.idle); CC.idle = setTimeout(() => { if ($("#sheet") && CC.x && !$("#ccSend button[disabled]")) closeSheet(); }, 45000); }
-function ccSheet(html){ sheet(html, () => { CC.x = null; CC.pin = ""; CC.type = ""; CC.eid = ""; clearTimeout(CC.idle); }); ccIdle(); }
+function ccSheet(html){ sheet(html, () => { CC.x = null; CC.pin = ""; CC.type = ""; CC.eid = ""; CC.photo = ""; CC.cam = ""; clearTimeout(CC.idle); clearTimeout(CC.camT); }); ccIdle(); }
 function ccPinStep(err){ CC.pin = "";
   ccSheet(`${ccWho()}<h2 style="margin-top:14px;text-align:center">${B("pinT")}</h2><div class="pindots" id="ccDots"><i></i><i></i><i></i><i></i></div><div class="err" id="ccPinErr" style="text-align:center;min-height:20px">${err ? esc(err) : ""}</div>
    <div class="pinpad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button type="button" data-ccpin="${n}">${n}</button>`).join("")}<button type="button" class="lt" data-closesheet>${B("cancel")}</button><button type="button" data-ccpin="0">0</button><button type="button" class="lt" data-ccpin="del" aria-label="${esc(JP("1文字消す", "Xóa một số"))}">⌫</button></div>`); }
-function ccActStep(){ const x = CC.x; if (!x) return;
+function ccActStep(){ const x = CC.x; if (!x) return; clearTimeout(CC.camT); CC.cam = ""; CC.photo = "";
   const acts = x.cu || x.st === "off" ? ["in"] : x.st === "in" ? ["break", "out"] : ["back", "out"];
   ccSheet(`${ccWho()}${x.cu ? `<div class="card" style="background:var(--warn-s);margin:10px 0 0">${J("前回の退勤が記録されていません。出勤後、管理者に修正を申請してください。", "Lần trước chưa chấm ra ca. Vào ca xong hãy xin quản lý sửa giờ ca trước.")}</div>` : ""}
    <div class="punchrow" style="margin-top:14px">${acts.map(t => `<button type="button" class="pbtn ${acts.length === 1 ? "full" : ""} ${t === "break" ? "brk" : t === "out" ? "out" : ""}" data-ccact="${t}">${B(CC_K[t])}</button>`).join("")}</div>
    <button type="button" class="btn ghost block" style="margin-top:12px" data-closesheet>${B("cancel")}</button>`); }
-function ccConfirm(){ const t = ccNow();
-  ccSheet(`${ccWho(true)}<div class="ccdone"><div class="hint">${esc(t.slice(0, 10))} JST</div><div style="font-size:26px;font-weight:800;margin:6px 0">${B(CC_K[CC.type])}</div><div class="tm">${t.slice(11, 16)}</div><div class="hint">${J("時刻はサーバーの時計で記録されます", "Giờ ghi theo đồng hồ máy chủ")}</div></div>
-   <div id="ccSend"><button type="button" class="btn block" style="min-height:64px;font-size:19px" id="ccGo">${J("この内容で打刻する", "Xác nhận chấm công")}</button><button type="button" class="btn ghost block" style="margin-top:10px" data-ccback>${J("戻る", "Quay lại")}</button></div>`); }
-async function ccSend(){ const box = $("#ccSend"); if (!box || !CC.x || !CC.type) return; const x = CC.x, type = CC.type;
+const ccNeedAnh = () => CC.type === "in" || CC.type === "out" || !CC.st || CC.st.anh_nghi !== false;
+const ccGoTxt = k => k === "wait" ? J("カメラを準備中…", "Đang mở camera…") : k === "ok" ? ico("cam") + " " + J("撮影して打刻する", "Chụp ảnh & chấm công") : k === "fail" ? J("写真なしで打刻（管理者に通知）", "Chấm công không ảnh (báo quản lý)") : J("この内容で打刻する", "Xác nhận chấm công");
+function ccConfirm(){ const t = ccNow(), cam = ccNeedAnh(); clearTimeout(CC.camT); CC.photo = ""; CC.camWhy = ""; CC.cam = cam ? "wait" : "";
+  ccSheet(`${ccWho(true)}<div class="ccdone" style="padding-bottom:4px"><div class="hint">${esc(t.slice(0, 10))} JST</div><div style="font-size:24px;font-weight:800;margin:4px 0">${B(CC_K[CC.type])}</div><div class="tm">${t.slice(11, 16)}</div><div class="hint">${J("時刻はサーバーの時計で記録されます", "Giờ ghi theo đồng hồ máy chủ")}</div></div>
+   ${cam ? `<div class="cam selfie ccam" id="ccCam"><video id="ccV" playsinline autoplay muted></video><div class="err" id="ccCamE" style="text-align:center"></div><div class="hint" id="ccCamH" style="text-align:center;margin-top:6px">${J("カメラを見てください。確定ボタンで写真を1枚撮影します", "Nhìn vào camera – bấm xác nhận là máy chụp 1 ảnh")}</div></div>` : ""}
+   <div id="ccSend"><button type="button" class="btn block" style="min-height:64px;font-size:19px" id="ccGo" ${cam ? "disabled" : ""}>${ccGoTxt(cam ? "wait" : "")}</button><button type="button" class="btn ghost block" style="margin-top:10px" data-ccback>${J("戻る", "Quay lại")}</button></div>`);
+  if (cam) ccCamStart(); }
+/* Camera trước của máy chung: mở khi tới màn xác nhận, tắt ngay khi chụp / quay lại / đóng bảng (closeSheet tự gọi Cam.stop).
+   Chờ quá 15 giây (vd. iPhone đang hỏi quyền) → cho chấm không ảnh; nếu sau đó camera lên thì tự chuyển về chụp được. */
+function ccCamFail(why){ if (CC.cam !== "wait" && !(CC.cam === "fail" && why !== "cho")) return; CC.cam = "fail"; CC.camWhy = why; if (why !== "cho") Cam.stop();
+  const v = $("#ccV"), h = $("#ccCamH"); if (v && why !== "cho") v.classList.add("hide"); if (h && why !== "cho") h.classList.add("hide");
+  const e = $("#ccCamE"); if (e) e.innerHTML = J("カメラが使えません。打刻はできますが、管理者に通知されます。", "Không dùng được camera – vẫn chấm công được nhưng quản lý sẽ được báo.") + (why === "tu_choi" ? "<br>" + camHelp() : "");
+  const g = $("#ccGo"); if (g && !$("#ccSend button[disabled]:not(#ccGo)")) { g.disabled = false; g.innerHTML = ccGoTxt("fail"); } }
+async function ccCamStart(){ clearTimeout(CC.camT); CC.camT = setTimeout(() => { if (CC.cam === "wait") ccCamFail("cho"); }, 15000);
+  if (!Cam.supported()) return ccCamFail("khong_co");
+  let s = null;
+  try { s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 720 } }, audio: false }); }
+  catch (x) { return ccCamFail(x && (x.name === "NotAllowedError" || x.name === "SecurityError") ? "tu_choi" : x && (x.name === "NotFoundError" || x.name === "OverconstrainedError") ? "khong_co" : "loi"); }
+  const v = $("#ccV"), g0 = $("#ccGo");
+  if (!v || !g0 || !(CC.cam === "wait" || (CC.cam === "fail" && CC.camWhy === "cho"))) { s.getTracks().forEach(t => t.stop()); return; } // đã đóng / đã gửi
+  Cam.stop(); Cam.stream = s; v.srcObject = s; v.classList.remove("hide"); await v.play().catch(() => {});
+  const ready = (n) => { const g = $("#ccGo"); if (!g || Cam.stream !== s) return; if (!v.videoWidth && n < 50) return setTimeout(() => ready(n + 1), 100);
+    if (!v.videoWidth) return ccCamFail("loi");
+    CC.cam = "ok"; clearTimeout(CC.camT); const e = $("#ccCamE"), h = $("#ccCamH"); if (e) e.textContent = ""; if (h) h.classList.remove("hide"); g.disabled = false; g.innerHTML = ccGoTxt("ok"); };
+  ready(0); }
+function ccSnap(){ const v = $("#ccV"); if (!v || !v.videoWidth) return Promise.resolve("");
+  const c = document.createElement("canvas"); c.width = v.videoWidth; c.height = v.videoHeight; const x = c.getContext("2d"); x.translate(c.width, 0); x.scale(-1, 1); x.drawImage(v, 0, 0);
+  return Cam.shrink(c.toDataURL("image/jpeg", .9), 640, .72).then(d => d || ""); }
+async function ccSend(){ const box = $("#ccSend"); if (!box || !CC.x || !CC.type || CC.cam === "wait") return; const x = CC.x, type = CC.type;
   box.innerHTML = `<button type="button" class="btn block" disabled style="min-height:64px;font-size:19px">${B("saving")}</button>`;
-  const r = await rawNet("cc_punch", { ct: ccGet(), uid: x.uid, type, pin: CC.pin, eid: CC.eid, ua: navigator.userAgent.slice(0, 40) });
+  if (ccNeedAnh() && CC.cam === "ok" && !CC.photo) CC.photo = await ccSnap(); // chụp đúng lúc bấm xác nhận
+  clearTimeout(CC.camT); Cam.stop(); const cb = $("#ccCam"); if (cb && CC.photo) cb.innerHTML = `<img src="${CC.photo}" alt="" style="display:block;width:180px;height:180px;object-fit:cover;border-radius:50%;margin:0 auto">`;
+  const anhLoi = !ccNeedAnh() || CC.photo ? "" : CC.cam === "fail" ? (CC.camWhy === "cho" ? "loi" : CC.camWhy) : "loi";
+  if (CC.x !== x || !$("#ccSend")) return;
+  const r = await rawNet("cc_punch", { ct: ccGet(), uid: x.uid, type, pin: CC.pin, eid: CC.eid, ua: navigator.userAgent.slice(0, 40), photo: ccNeedAnh() ? CC.photo : "", anh_loi: anhLoi });
   const still = CC.x === x && $("#ccSend");
-  if (r.ok) { CC.pin = ""; x.st = type === "out" ? "off" : type === "break" ? "break" : "in"; x.since = type === "out" ? "" : String(r.time || "").slice(0, 5); x.cu = false; ccPaint();
+  if (r.ok) { CC.pin = ""; CC.photo = ""; x.st = type === "out" ? "off" : type === "break" ? "break" : "in"; x.since = type === "out" ? "" : String(r.time || "").slice(0, 5); x.cu = false; ccPaint();
     const id = newRk(), w = r.warn ? `<div class="card" style="background:var(--warn-s)">⚠ ${esc(r.warn)}</div>` : "";
     if (still) { ccSheet(`<div class="ccdone" id="ccD${id}"><div class="big">✓</div><div class="ccwho" style="justify-content:center"><span class="no">${esc(x.uid)}</span><b>${esc(x.ten)}</b></div><div style="font-size:24px;font-weight:800;margin-top:6px">${B(CC_K[type])}</div><div class="tm">${esc(String(r.time || "").slice(0, 5))}</div>${r.hours ? `<div class="hint">${esc(r.hours)} ${B("hours")}</div>` : ""}<div class="hint">${B("okSub")}</div></div>${w}<button type="button" class="btn block" data-closesheet>OK</button>`);
       setTimeout(() => { if ($("#ccD" + id)) closeSheet(); }, r.warn ? 9000 : 4000); }
@@ -2286,7 +2319,7 @@ function ccExitReset(){ CCX.uid = ""; CCX.ten = ""; CCX.pin = ""; clearTimeout(C
 function ccExitStart(){ if (CC.st && CC.st.xpin === false) return ccExitFree(); const ra = (CC.st && CC.st.ra) || []; if (!ra.length) return ccExitPw(true);
   sheet(`<h2>${J("共用打刻を終了", "Thoát chấm công chung")}</h2><div class="hint" style="margin-bottom:12px">${J("終了できるのはオーナーと担当者だけです。ご自分の名前を選び、打刻用PIN（4桁）を入力してください。", "Chỉ chủ và người được giao mới thoát được. Chọn tên của bạn rồi nhập PIN chấm công 4 số.")}</div>
    <div class="ccgrid">${ra.map(x => `<button type="button" class="ccp" data-ccxw="${esc(x.uid)}"><span class="no">${esc(x.uid)}</span><b>${esc(x.ten)}</b></button>`).join("")}</div>
-   <button type="button" class="btn ghost block" style="margin-top:14px" data-ccxpw>${J("ID・パスワードで終了", "Thoát bằng ID + mật khẩu")}</button>`, ccExitReset); ccExitIdle(); }
+   <button type="button" class="btn ghost block" style="margin-top:14px" data-ccxpw>${J("ID・パスワードで終了", "Thoát bằng ID + mật khẩu")}</button><div class="hint" style="margin-top:12px">${J("スタッフアプリを使うだけなら終了は不要です。ホーム画面の「Yume Staff」アイコンから開いてください。", "Chỉ muốn dùng app nhân viên thì KHÔNG cần thoát – mở biểu tượng \"Yume Staff\" trên màn hình chính.")}</div>`, ccExitReset); ccExitIdle(); }
 function ccExitPin(uid, err){ const x = ((CC.st && CC.st.ra) || []).find(y => y.uid === uid); if (!x) return; CCX.uid = x.uid; CCX.ten = x.ten; CCX.pin = "";
   sheet(`<div class="ccwho"><span class="no">${esc(x.uid)}</span><b>${esc(x.ten)}</b></div><h2 style="margin-top:14px;text-align:center">${J("PIN（4桁）を入力", "Nhập PIN (4 số)")}</h2><div class="pindots" id="ccxDots"><i></i><i></i><i></i><i></i></div><div class="err" id="ccxPinErr" style="text-align:center;min-height:20px">${err ? esc(err) : ""}</div>
    <div class="pinpad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button type="button" data-ccxpin="${n}">${n}</button>`).join("")}<button type="button" class="lt" data-closesheet>${B("cancel")}</button><button type="button" data-ccxpin="0">0</button><button type="button" class="lt" data-ccxpin="del" aria-label="${esc(JP("1文字消す", "Xóa một số"))}">⌫</button></div>`, ccExitReset); ccExitIdle(); }
@@ -2297,42 +2330,81 @@ async function ccExitKey(v){ if (!CCX.uid || !$("#ccxDots")) return; ccExitIdle(
   CCX.busy = true; document.querySelectorAll("[data-ccxpin]").forEach(b => b.disabled = true); if (er) er.innerHTML = `<span class="sending"><span class="dot"></span>${esc(JP("確認中…", "Đang kiểm tra…"))}</span>`;
   const uid = CCX.uid, r = await rawNet("cc_exit", { ct: ccGet(), uid, pin: CCX.pin }); CCX.busy = false;
   if (!r.ok) { if (r.err === "cc_auth") return ccEnded(); return ccExitPin(uid, errText(r)); }
-  ccExitReset(); ccLeave(); closeSheet(true); render();
-  setTimeout(() => { const u = document.querySelector("#fLogin [name=uid]"); if (u) { u.value = uid; const pw = document.querySelector("#fLogin [name=pw]"); if (pw) pw.focus(); } toast(JP("共用打刻を終了しました", "Đã thoát chấm công chung")); }, 60); }
+  ccExitReset(); ccLeave(); closeSheet(true); render(); setTimeout(() => toast(JP("共用打刻を終了しました", "Đã thoát chấm công chung")), 60); }
 /* Bản 47 (giám đốc 19/12 "có cái bật tắt dùng PIN cho tiện"): chủ tắt "Thoát cần PIN" ở trang Chấm công chung → chỉ hỏi lại một lần rồi thoát, máy về màn đăng nhập. */
-function ccExitFree(){ sheet(`<h2>${J("共用打刻を終了しますか？", "Thoát chấm công chung?")}</h2><div class="hint">${J("終了すると、この端末はログイン画面に戻ります。また使うときは、オーナーか担当者が「共用打刻」から開始してください。", "Thoát xong máy về màn đăng nhập. Muốn dùng lại, chủ hoặc người được giao bật lại ở mục Chấm công chung.")}</div><div class="err" id="ccxErr"></div>
+function ccExitFree(){ sheet(`<h2>${J("共用打刻を終了しますか？", "Thoát chấm công chung?")}</h2><div class="hint">${J("終了すると、この画面はペアリングコードの入力に戻ります。また使うときは、オーナーか担当者がコードを発行してください。", "Thoát xong, màn này về bước nhập mã ghép. Muốn dùng lại, chủ hoặc người được giao tạo mã ghép mới.")}</div><div class="hint" style="margin-top:12px">${J("スタッフアプリを使うだけなら終了は不要です。ホーム画面の「Yume Staff」アイコンから開いてください。", "Chỉ muốn dùng app nhân viên thì KHÔNG cần thoát – mở biểu tượng \"Yume Staff\" trên màn hình chính.")}</div><div class="err" id="ccxErr"></div>
    <div class="grid g2" style="margin-top:14px"><button type="button" class="btn ghost" data-closesheet>${B("cancel")}</button><button type="button" class="btn" id="ccxFree">${ico("lock")} ${J("終了する", "Thoát")}</button></div>`, ccExitReset); ccExitIdle(); }
 async function ccExitFreeGo(b){ const r = await busy(b, () => rawNet("cc_exit", { ct: ccGet() }));
   if (!r.ok) { if (r.err === "cc_auth") return ccEnded(); if (r.err === "forbidden" || r.err === "bad_pin") { if (CC.st) CC.st.xpin = true; return ccExitStart(); } const er = $("#ccxErr"); if (er) er.textContent = errText(r); return; } // chủ vừa bật lại PIN → chuyển sang chọn tên + PIN
   ccExitReset(); ccLeave(); closeSheet(true); render(); setTimeout(() => toast(JP("共用打刻を終了しました", "Đã thoát chấm công chung")), 60); }
-function ccExitPw(noPin){ sheet(`${noPin ? `<div class="hint" style="margin-bottom:8px">${J("オーナーまたは担当者が「その他 → PIN」を設定すると、次回からPINだけで終了できます。PINなしで終了したい場合は、オーナーが「共用打刻」画面でオフにできます。", "Chủ hoặc người được giao đặt PIN ở mục Khác → PIN thì lần sau thoát chỉ cần PIN. Muốn thoát không cần PIN, chủ tắt ở trang Chấm công chung.")}</div>` : ""}<h2>${J("共用打刻を終了", "Thoát chấm công chung")}</h2><div class="hint">${J("終了するには、権限のある管理者またはオーナーがログインしてください。終了後、この端末はその人のアカウントで開きます。", "Muốn thoát, quản lý có quyền hoặc chủ phải đăng nhập. Thoát xong máy mở bằng tài khoản người đó.")}</div>
+function ccExitPw(noPin){ sheet(`${noPin ? `<div class="hint" style="margin-bottom:8px">${J("オーナーまたは担当者が「その他 → PIN」を設定すると、次回からPINだけで終了できます。PINなしで終了したい場合は、オーナーが「共用打刻」画面でオフにできます。", "Chủ hoặc người được giao đặt PIN ở mục Khác → PIN thì lần sau thoát chỉ cần PIN. Muốn thoát không cần PIN, chủ tắt ở trang Chấm công chung.")}</div>` : ""}<h2>${J("共用打刻を終了", "Thoát chấm công chung")}</h2><div class="hint">${J("終了するには、権限のある管理者またはオーナーがログインしてください（ログインはこの端末に保存されません）。", "Muốn thoát, quản lý có quyền hoặc chủ đăng nhập (máy chung không lưu đăng nhập).")}</div>
    <form id="fCcExit" autocomplete="off"><label class="f">${B("uid")}</label><input class="in" name="uid" autocapitalize="characters" autocomplete="off" required><label class="f">${B("pw")}</label><input class="in" name="pw" type="password" autocomplete="off" required>
-   <div id="ccOtp" class="hide"><label class="f">${B("otp")}</label><input class="in" name="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></div><div class="err" id="ccxErr"></div><button class="btn block" style="margin-top:12px">${J("ログインして終了", "Đăng nhập & thoát")}</button></form>`, ccExitReset); }
-document.addEventListener("click", e => { if (e.target.closest("#ccToLogin")) render(); });
+   <div id="ccOtp" class="hide"><label class="f">${B("otp")}</label><input class="in" name="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></div><div class="err" id="ccxErr"></div><button class="btn block" style="margin-top:12px">${J("ログインして終了", "Đăng nhập & thoát")}</button></form><div class="hint" style="margin-top:12px">${J("スタッフアプリを使うだけなら終了は不要です。ホーム画面の「Yume Staff」アイコンから開いてください。", "Chỉ muốn dùng app nhân viên thì KHÔNG cần thoát – mở biểu tượng \"Yume Staff\" trên màn hình chính.")}</div>`, ccExitReset); }
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && $("#cc") && !$("#sheet")) ccLoad(true); });
 FORMS.fCcExit = async (f, d, btn) => {
   const r = await busy(btn, () => rawNet("login", { uid: String(d.uid || "").trim().toUpperCase(), pw: d.pw, otp: d.otp, nho: false, may: "共用打刻 / máy chung" }));
   if (!r.ok) { if (r.err === "otp_required" || r.err === "otp_sent") $("#ccOtp").classList.remove("hide"); $("#ccxErr").textContent = errText(r); return; }
   const bye = () => { const t = S.token; S.token = r.token; rawNet("logout", {}); S.token = t; };
   const me = r.me || {}; if (!(me.vai_tro === "owner" || (me.vai_tro === "manager" && (me.quyen || []).indexOf("shared_clock") >= 0))) { bye(); $("#ccxErr").textContent = P("forbidden"); return; }
-  S.token = r.token; const c = await busy(btn, () => rawNet("cc_close", { ct: ccGet() }, newRk()));
-  if (!c.ok && c.err !== "cc_auth") { S.token = ""; bye(); $("#ccxErr").textContent = errText(c); return; }
-  ccLeave(); closeSheet(true); S.me = me; try { sessionStorage.setItem("yume_t", r.token); } catch (x) {} if (r.home) setHome(r.home);
-  if (location.hash === "#/m/chung") render(); else location.hash = "#/m/chung";
+  S.token = r.token; const c = await busy(btn, () => rawNet("cc_close", { ct: ccGet() }, newRk())); S.token = ""; bye(); // bản 49: phiên vừa đăng nhập hủy ngay, máy chung không giữ tài khoản nào
+  if (!c.ok && c.err !== "cc_auth") { $("#ccxErr").textContent = errText(c); return; }
+  ccLeave(); closeSheet(true); render(); setTimeout(() => toast(JP("共用打刻を終了しました", "Đã thoát chấm công chung")), 60);
 };
+/* Bản 49: trang chấm công riêng chưa bật → nhập mã ghép 6 số (chủ / người được giao tạo trong app chính: Chấm công chung → Tạo mã ghép).
+   Không đăng nhập trên máy chung. iPhone / iPad: biểu tượng trên màn hình chính có bộ nhớ riêng với Safari → phải nhập mã trong biểu tượng. */
+const CCP = { code: "", busy: false };
+const ccStandalone = () => { try { return !!(navigator.standalone || matchMedia("(display-mode: standalone)").matches); } catch (e) { return false; } };
+const ccIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+function ccSetup(msg){ ccTimers(false); CCP.code = ""; CCP.busy = false; const mob = ccIOS() || /Android/.test(navigator.userAgent);
+  $("#app").innerHTML = `<div class="auth"><div class="box"><div class="head"><div class="logo">Y</div><b>Yume 打刻</b><span>${J("店の端末で打刻する画面", "Màn chấm công trên máy của quán")}</span></div>${langSeg()}
+   ${msg ? `<div class="card" style="background:var(--warn-s)">${esc(msg)}</div>` : ""}
+   ${mob && !ccStandalone() ? `<div class="card" style="background:var(--info-s)"><b>${J("先にホーム画面に追加してください", "Thêm vào màn hình chính trước")}</b><div class="hint" style="margin-top:4px">${ccIOS()
+     ? J("Safariの共有ボタン →「ホーム画面に追加」。追加したアイコン「Yume 打刻」を開き、そこでコードを入力してください（Safariで入力してもアイコンには引き継がれません）。", "Safari: nút Chia sẻ → \"Thêm vào MH chính\". Mở biểu tượng \"Yume 打刻\" vừa thêm rồi nhập mã ở đó (nhập trong Safari thì biểu tượng không nhận).")
+     : J("ブラウザのメニュー →「ホーム画面に追加」または「アプリをインストール」。追加したアイコン「Yume 打刻」で開始します。", "Menu trình duyệt → \"Thêm vào MH chính\" hoặc \"Cài đặt ứng dụng\". Bật ở biểu tượng \"Yume 打刻\" vừa thêm.")}</div></div>` : ""}
+   <div class="card"><h2 style="text-align:center">${J("ペアリングコード（6桁）", "Mã ghép (6 số)")}</h2>
+    <div class="hint" style="text-align:center">${J("オーナーか担当者が、スタッフアプリの「共用打刻」→「ペアリングコードを発行」で表示した6桁を入力してください（5分間有効・1回のみ）。", "Chủ hoặc người được giao mở app Yume Staff → Chấm công chung → \"Tạo mã ghép\", rồi nhập 6 số ở đây (hạn 5 phút, dùng 1 lần).")}</div>
+    <div class="pindots six" id="ccpDots">${"<i></i>".repeat(6)}</div><div class="err" id="ccpErr" style="text-align:center;min-height:20px"></div>
+    <div class="pinpad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button type="button" data-ccp="${n}">${n}</button>`).join("")}<span></span><button type="button" data-ccp="0">0</button><button type="button" class="lt" data-ccp="del" aria-label="${esc(JP("1文字消す", "Xóa một số"))}">⌫</button></div></div>
+   <p class="hint" style="text-align:center;line-height:1.7">${J("ログインは不要です。この端末には打刻専用の鍵だけが保存されます（30日使わないと自動で無効）。スタッフアプリは別のアイコン「Yume Staff」からいつも通り使えます。", "Không cần đăng nhập. Máy chỉ lưu một mã chấm công riêng (30 ngày không dùng tự hết hạn). App nhân viên vẫn dùng bình thường ở biểu tượng riêng \"Yume Staff\".")}</p>
+  </div></div>`; }
+async function ccpKey(v){ if (CCP.busy || !$("#ccpDots")) return; if (v === "del") CCP.code = CCP.code.slice(0, -1); else if (/^\d$/.test(v) && CCP.code.length < 6) CCP.code += v;
+  const dots = () => document.querySelectorAll("#ccpDots i").forEach((d, i) => d.classList.toggle("on", i < CCP.code.length)); dots();
+  const er = $("#ccpErr"); if (er) er.textContent = ""; if (CCP.code.length < 6) return;
+  CCP.busy = true; document.querySelectorAll("[data-ccp]").forEach(b => b.disabled = true); if (er) er.innerHTML = `<span class="sending"><span class="dot"></span>${esc(JP("確認中…", "Đang kiểm tra…"))}</span>`;
+  const r = await rawNet("cc_pair", { code: CCP.code }, newRk()); CCP.busy = false; if (!$("#ccpDots")) return;
+  if (!r.ok) { CCP.code = ""; dots(); document.querySelectorAll("[data-ccp]").forEach(b => b.disabled = false); const e2 = $("#ccpErr"); if (e2) e2.textContent = errText(r); return; }
+  try { localStorage.setItem("yume_cc", r.ct); } catch (x) { const e2 = $("#ccpErr"); if (e2) e2.textContent = errText({ err: "server" }); return; }
+  CC.st = null; CC.at = 0; render(); setTimeout(() => toast(JP("この端末で共用打刻を開始しました", "Đã bật chấm công trên máy này")), 60); }
+document.addEventListener("click", e => { const k = e.target.closest("[data-ccp]"); if (k) ccpKey(k.dataset.ccp); });
+document.addEventListener("keydown", e => { if (!$("#ccpDots") || $("#sheet")) return; if (/^\d$/.test(e.key)) ccpKey(e.key); else if (e.key === "Backspace") ccpKey("del"); });
+/* App chính: tạo mã ghép 6 số cho máy chấm công (hạn 5 phút, dùng 1 lần) */
+const ccUrl = () => location.origin + location.pathname.replace(/[^/]*$/, "") + "chamcong/";
+function ccPairShow(r){ const end = Date.now() + (r.het - r.now); let t = null;
+  sheet(`<h2 style="text-align:center">${J("ペアリングコード", "Mã ghép")}</h2><div id="ccpCode" style="text-align:center;font-size:46px;font-weight:800;letter-spacing:6px;font-variant-numeric:tabular-nums;margin:10px 0">${esc(String(r.code).slice(0, 3) + " " + String(r.code).slice(3))}</div>
+   <div class="hint" style="text-align:center;font-weight:700" id="ccpLeft"></div>
+   <div class="hint" style="text-align:center;margin-top:8px">${J("打刻用の端末で「Yume 打刻」アイコンを開き、この6桁を入力してください。1回だけ使えます。", "Mở biểu tượng \"Yume 打刻\" trên máy chấm công rồi nhập 6 số này. Chỉ dùng được 1 lần.")}</div>
+   <button type="button" class="btn block" style="margin-top:14px" data-closesheet>${B("close_")}</button>`, () => { clearInterval(t); if (location.hash === "#/m/chung") render(); });
+  const tick = () => { const l = $("#ccpLeft"); if (!l) return clearInterval(t); const s = Math.max(0, Math.round((end - Date.now()) / 1000));
+    l.textContent = s ? JP("残り", "Còn") + " " + Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0") : JP("期限切れです。もう一度発行してください", "Hết hạn – tạo mã mới");
+    if (!s) { const c = $("#ccpCode"); if (c) c.style.opacity = ".3"; clearInterval(t); } };
+  tick(); t = setInterval(tick, 1000); }
 /* Trang quản lý: bật máy chung, máy đang bật, chủ chọn người giữ máy + đặt PIN */
 M.chung = async () => { const r = await api("cc_list"); if (!r.ok) return errCard(r); const tl = v => esc(v || "—");
   return `<h1>${B("chung")}</h1>
-  <div class="card"><h2>${J("この端末で共用打刻を始める", "Bật chấm công chung trên máy này")}</h2>
+  <div class="card"><h2>${J("打刻専用アイコン「Yume 打刻」", "Biểu tượng chấm công riêng \"Yume 打刻\"")}</h2>
    <ol class="hint" style="line-height:1.8;padding-left:20px;margin:6px 0 4px">
-    <li>${J("受付のiPad・スマホなど、店の端末で開いてボタンを押します", "Mở app trên máy của quán (iPad / điện thoại ở quầy) rồi bấm nút dưới")}</li>
-    <li>${J("あなたのアカウントはこの端末からログアウトします（端末には打刻専用の鍵だけが残ります）", "Tài khoản của bạn tự đăng xuất khỏi máy này – máy chỉ giữ một mã chấm công riêng")}</li>
+    <li>${J("店のiPad・スマホのSafari（AndroidはChrome）で下のアドレスを開き、「ホーム画面に追加」", "Trên iPad / điện thoại của quán, mở địa chỉ dưới bằng Safari (Android: Chrome) → \"Thêm vào MH chính\"")}</li>
+    <li>${J("追加したアイコン「Yume 打刻」を開き、下のボタンで発行した6桁のコードを入力（5分間有効・ログイン不要）", "Mở biểu tượng \"Yume 打刻\" vừa thêm, nhập mã 6 số tạo bằng nút dưới (hạn 5 phút, không cần đăng nhập)")}</li>
+    <li>${J("スタッフアプリ「Yume Staff」は別のアイコンのまま。ログアウトされず、両方使えます", "App \"Yume Staff\" vẫn là biểu tượng riêng, không bị đăng xuất – dùng được cả hai")}</li>
+    <li>${J("打刻を確定するときに正面カメラで写真を1枚撮影します", "Khi xác nhận chấm công, máy chụp 1 ảnh bằng camera trước")}</li>
     <li>${r.need_pin ? J("スタッフは番号と名前をタップ → 自分の暗証番号4桁 → 出勤・休憩・退勤", "Nhân viên chạm mã số + tên → PIN 4 số của mình → Vào ca / Nghỉ / Ra ca") : J("スタッフは番号と名前をタップ → 出勤・休憩・退勤（暗証番号なし：「設定」で変更）", "Nhân viên chạm mã số + tên → Vào ca / Nghỉ / Ra ca (đang tắt PIN – đổi ở Cài đặt)")}</li>
     <li>${r.xpin !== false ? J("終了：オーナーまたは担当者がPIN（4桁）を入力", "Thoát: chủ hoặc người được giao nhập PIN 4 số") : J("終了：「終了」を押すだけ（PINなしの設定）", "Thoát: bấm Thoát là xong (đang tắt PIN thoát)")}</li></ol>
+   <div class="li" style="padding:8px 0"><div class="m"><div class="t" style="word-break:break-all;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px">${esc(ccUrl())}</div></div><button type="button" class="btn ghost sm" id="ccCopy">${J("コピー", "Sao chép")}</button></div>
    <label class="f">${J("端末の名前（任意）", "Tên máy (không bắt buộc)")}</label><input class="in" id="ccMay" maxlength="40" placeholder="${esc(JP("例：受付iPad", "VD: iPad quầy"))}">
-   <button type="button" class="btn block" style="margin-top:12px;min-height:56px" id="ccStart">${ico("users")} ${J("この端末で共用打刻を始める", "Bắt đầu chấm công chung trên máy này")}</button></div>
+   <div class="grid g2" style="margin-top:12px"><a class="btn ghost" href="${esc(ccUrl())}" target="_blank" rel="noopener">${J("打刻画面を開く", "Mở trang chấm công")}</a><button type="button" class="btn" style="min-height:52px" id="ccPairNew">${ico("lock")} ${J("ペアリングコードを発行", "Tạo mã ghép")}</button></div></div>
   <div class="card"><h2>${J("使用中の共用端末", "Máy chung đang bật")}</h2>${r.list.length ? r.list.map(x => `<div class="li"><div class="m"><div class="t">${esc(x.may || JP("名前なし", "Không tên"))}</div><div class="d">${esc(x.by)} ${esc(x.ten)} · ${esc(JP("開始", "Bật"))} ${tl(x.luc)} · ${esc(JP("最終利用", "Dùng gần nhất"))} ${tl(x.dung)} · ${esc(JP("期限", "Hạn"))} ${tl(x.het)}</div></div><button type="button" class="btn bad sm" data-ccrev="${esc(x.id)}">${J("停止", "Tắt")}</button></div>`).join("") : `<div class="empty">${J("ありません", "Chưa có máy nào")}</div>`}</div>
-  ${r.owner ? `<div class="card"><h2>${J("暗証番号（PIN）", "Mã PIN")}</h2>${[["cc_pin", r.need_pin !== false, J("打刻にPINを求める", "Chấm công cần PIN"), J("オン：本人のPIN（4桁）・オフ：番号と名前だけ", "Bật: PIN 4 số của từng người · Tắt: chỉ chọn mã số + tên"), JP("打刻にPINを求める", "Chấm công cần PIN")], ["cc_xpin", r.xpin !== false, J("終了にPINを求める", "Thoát máy chung cần PIN"), J("オン：オーナー・担当者のPIN・オフ：「終了」を押すだけ（ログイン画面に戻ります）", "Bật: PIN của chủ / người được giao · Tắt: bấm Thoát là thoát, máy về màn đăng nhập"), JP("終了にPINを求める", "Thoát máy chung cần PIN")]]
+  ${r.owner ? `<div class="card"><h2>${J("暗証番号（PIN）・写真", "Mã PIN và ảnh")}</h2>${[["cc_pin", r.need_pin !== false, J("打刻にPINを求める", "Chấm công cần PIN"), J("オン：本人のPIN（4桁）・オフ：番号と名前だけ", "Bật: PIN 4 số của từng người · Tắt: chỉ chọn mã số + tên"), JP("打刻にPINを求める", "Chấm công cần PIN")], ["cc_xpin", r.xpin !== false, J("終了にPINを求める", "Thoát máy chung cần PIN"), J("オン：オーナー・担当者のPIN・オフ：「終了」を押すだけ（ログイン画面に戻ります）", "Bật: PIN của chủ / người được giao · Tắt: bấm Thoát là thoát, máy về màn đăng nhập"), JP("終了にPINを求める", "Thoát máy chung cần PIN")],
+     ["cc_anh_nghi", r.anh_nghi !== false, J("休憩の打刻でも写真を撮る", "Chụp ảnh cả lúc nghỉ giữa ca"), J("オン：出勤・休憩・退勤すべて撮影・オフ：出勤と退勤だけ撮影", "Bật: chụp cả 4 lần · Tắt: chỉ chụp lúc vào ca và ra ca"), JP("休憩の打刻でも写真を撮る", "Chụp ảnh cả lúc nghỉ giữa ca")]]
     .map(([k, on, t, d, al]) => `<div class="li"><div class="m"><div class="t">${t} <span class="chip ${on ? "acc" : ""}">${esc(on ? JP("オン", "Bật") : JP("オフ", "Tắt"))}</span></div><div class="d">${d}</div></div><button type="button" class="sw" role="switch" aria-checked="${on}" aria-label="${esc(al)}" data-ccset="${k}" data-on="${on ? "" : "1"}"></button></div>`).join("")}</div>
   <div class="card"><h2>${J("共用打刻の担当者を選ぶ", "Chọn người được bật máy chung")}</h2><div class="hint">${J("選んだ人は自分のアカウントで共用打刻を開始・終了できます。スタッフを選ぶと「マネージャー（共用打刻のみ）」になり、ほかの管理画面は見えません。", "Người được chọn dùng tài khoản của mình để bật / tắt máy chung. Chọn một nhân viên thường → thành \"Quản lý\" chỉ có đúng quyền này, không xem được phần quản lý khác.")}</div>
    ${(r.nguoi || []).map(a => `<div class="li"><div class="m"><div class="t"><span class="code">${esc(a.uid)}</span>${esc(a.ten)} ${a.co ? `<span class="chip acc">✓ ${B("chung")}</span>` : ""}</div><div class="d">${esc(P(ROLEK[a.vai_tro]))}${/^NV-\d{2,3}$/.test(a.uid) ? " · PIN " + (a.pin ? "✓" : esc(JP("未設定", "chưa đặt"))) : ""}</div></div>
@@ -2341,16 +2413,14 @@ M.chung = async () => { const r = await api("cc_list"); if (!r.ok) return errCar
   <div class="card"><h2>${J("スタッフへのお知らせ（掲示用）", "Thông báo cho nhân viên (dán ở quầy)")}</h2><div class="hint" style="line-height:1.7">${CC_NOTE()}</div></div>`;
 };
 document.addEventListener("click", async e => {
-  const st = e.target.closest("#ccStart");
-  if (st) { if (!confirm(JP("この端末を共用打刻専用にします。あなたのアカウントはこの端末からログアウトされます（終了は「終了」ボタンから）。よろしいですか？", "Máy này sẽ thành máy chấm công chung. Tài khoản của bạn sẽ đăng xuất khỏi máy này (thoát bằng nút Thoát). Tiếp tục?"))) return;
-    const r = await busy(st, () => api("cc_open", { may: (($("#ccMay") || {}).value || "").trim() }, newRk())); if (!r.ok) return toast(errText(r), true);
-    let rt = ""; try { rt = localStorage.getItem("yume_rt") || ""; } catch (x) {}
-    await rawNet("logout", { rt }); // phiên + mã nhớ đăng nhập của người bật hết hiệu lực trên máy này
-    try { localStorage.removeItem("yume_cs"); localStorage.setItem("yume_cc", r.ct); } catch (x) { return toast(errText({ err: "server" }), true); } // yume_cs: số công suất của trang quản lý – không để lại trên máy chung
-    CC.st = null; CC.at = 0; history.replaceState(null, "", location.pathname + location.search); logoutLocal(); return; }
+  const pn = e.target.closest("#ccPairNew"); // bản 49: mã ghép cho trang chấm công riêng (không đăng xuất ai)
+  if (pn) { const r = await busy(pn, () => api("cc_pair_new", { may: (($("#ccMay") || {}).value || "").trim() }, newRk())); if (!r.ok) return toast(errText(r), true); ccPairShow(r); return; }
+  if (e.target.closest("#ccCopy")) { try { await navigator.clipboard.writeText(ccUrl()); toast(JP("コピーしました", "Đã sao chép")); } catch (x) { toast(ccUrl()); } return; }
   const cs = e.target.closest("[data-ccset]");
   if (cs) { const on = !!cs.dataset.on, k = cs.dataset.ccset;
-    if (!on && !confirm(k === "cc_xpin" ? JP("PINなしで終了できるようにしますか？スタッフも「終了」を押すだけで共用打刻を終了できるようになります。", "Tắt PIN thoát? Nhân viên bấm Thoát là máy chung tắt luôn (máy về màn đăng nhập).") : JP("打刻のPINをオフにしますか？代理打刻を防げなくなります。", "Tắt PIN chấm công? Sẽ không chống được chấm công hộ."))) return;
+    const hoi = { cc_xpin: JP("PINなしで終了できるようにしますか？スタッフも「終了」を押すだけで共用打刻を終了できるようになります。", "Tắt PIN thoát? Nhân viên bấm Thoát là máy chung tắt luôn (máy về bước nhập mã ghép)."),
+      cc_pin: JP("打刻のPINをオフにしますか？代理打刻を防げなくなります。", "Tắt PIN chấm công? Sẽ không chống được chấm công hộ.") }[k];
+    if (!on && hoi && !confirm(hoi)) return;
     const r = await busy(cs, () => api("settings_save", { [k]: on }, newRk())); if (!r.ok) return toast(errText(r), true); toast(P("saved")); render(); return; }
   const rv = e.target.closest("[data-ccrev]");
   if (rv) { if (!confirm(JP("この共用端末を停止しますか？（端末側は次の操作で終了します）", "Tắt máy chung này? (máy đó sẽ dừng ở lần bấm tiếp theo)"))) return;

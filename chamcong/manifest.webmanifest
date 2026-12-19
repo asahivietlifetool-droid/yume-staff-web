@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "Yume 打刻 – 共用打刻 / Chấm công",
+  "short_name": "Yume 打刻",
+  "description": "Yume Beauty Spa & Nail – 店の共用打刻端末 / Máy chấm công chung của quán",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F6F3EF",
+  "theme_color": "#ffffff",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "../img/icon-cc-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "../img/icon-cc-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
