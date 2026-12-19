@@ -3,7 +3,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="yume-build" content="0653be9c">
+<meta name="yume-build" content="6b5e3226">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://yumebeautyspa.com; font-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; worker-src 'self'; manifest-src 'self'">
 <meta name="referrer" content="same-origin">
 <link rel="preconnect" href="https://script.google.com" crossorigin>
@@ -754,6 +754,7 @@ async function render(){
   document.documentElement.lang = LANG === "vi" ? "vi" : "ja";
   if (!LANG) { shellOk = false; $("#app").innerHTML = langPick(); return; }
   if (CC_PAGE) { shellOk = false; if (ccGet()) ccRender(); else ccSetup(); return; } // bản 49: trang chấm công riêng – không giữ phiên cá nhân nào; app chính không bị máy chung chiếm nữa
+  if (!S.token && !hasRt() && !GAS && ccGet() && !ccTach()) { location.replace(ccUrl()); return; } // bản 49: máy bật máy chung theo cách cũ (bản 45–48, chiếm trang chính) → tự sang trang chấm công riêng, quầy không bị gián đoạn
   if (!S.token && !hasRt()) { shellOk = false; $("#app").innerHTML = loginView(); return; } // có mã gia hạn → vào thẳng, lệnh đầu tiên tự lấy phiên mới
   if (!S.me) { const r = await api("me"); if (!r.ok) { if (S.token) $("#app").innerHTML = `<div class="auth"><div class="box">${errCard(r)}<button class="btn block" onclick="location.reload()">${B("retry")}</button></div></div>`; return; } S.me = r.me; }
   if (S.me.stage === "change_pw") { shellOk = false; $("#app").innerHTML = pwView(); return; }
@@ -2192,6 +2193,7 @@ FORMS.fAttFix = async (f, d, btn) => { d.delta = parseFloat(String(d.delta).repl
 const CC = { st: null, at: 0, x: null, pin: "", type: "", eid: "", off: 0, t: {}, idle: null, cam: "", camWhy: "", camT: null, photo: "" };
 const CC_K = { in: "in", break: "brk", back: "back", out: "out" };
 const ccGet = () => { try { return localStorage.getItem("yume_cc") || ""; } catch (e) { return ""; } };
+const ccTach = () => { try { return !!localStorage.getItem("yume_cc_tach"); } catch (e) { return false; } }; // bản 49: máy ghép bằng mã 6 số (trang riêng) – Android dùng chung bộ nhớ nên app chính không được nhảy sang máy chung
 const ccNow = () => tokyo(Date.now() + CC.off);
 const CC_NOTE = () => J("【勤怠打刻について】出勤・退勤・休憩開始・休憩終了の際は、受付の共用端末から必ずご本人が打刻してください。代理打刻は禁止です。打刻を忘れた場合や誤りがある場合は、管理者へ修正を申請してください。開店準備、閉店作業など、業務に従事した時間も正しく記録してください。暗証番号は他のスタッフと共有しないでください。",
   "【Về chấm công】Khi vào ca, ra ca, bắt đầu nghỉ và hết nghỉ, mỗi người phải tự chấm trên máy chung ở quầy. Không chấm hộ người khác. Quên chấm hoặc chấm sai thì xin quản lý sửa. Giờ chuẩn bị mở cửa, dọn dẹp đóng cửa cũng là giờ làm – hãy ghi đúng. Không cho người khác biết mã PIN của mình.")
@@ -2226,7 +2228,7 @@ async function ccLoad(quiet){
 function ccPaint(){ const el = $("#ccBody"); if (!el || !CC.st) return; const l = CC.st.staff || [];
   el.innerHTML = l.length ? `<div class="hint" style="margin:0 2px 10px;font-size:14px">${J("自分の番号と名前をタップしてください（確定時に写真を1枚撮影します）", "Chạm vào mã số và tên của bạn (khi xác nhận, máy chụp 1 ảnh)")}</div><div class="ccgrid">${l.map(x => `<button type="button" class="ccp s-${x.cu ? "off" : x.st}" data-cc="${esc(x.uid)}"><span class="no">${esc(x.uid)}</span><b>${esc(x.ten)}</b>${ccChip(x)}${x.ca ? `<span class="hint">${B("shift")} ${esc(x.ca)}</span>` : ""}</button>`).join("")}</div>`
     : `<div class="card empty">${J("打刻できるスタッフがいません（「スタッフ」で在籍を確認）", "Chưa có nhân viên nào để chấm công (kiểm tra mục Nhân sự)")}</div>`; }
-function ccLeave(){ try { localStorage.removeItem("yume_cc"); } catch (e) {} ccTimers(false); clearTimeout(CC.idle); CC.st = null; CC.x = null; CC.pin = ""; shellOk = false; }
+function ccLeave(){ try { localStorage.removeItem("yume_cc"); localStorage.removeItem("yume_cc_tach"); } catch (e) {} ccTimers(false); clearTimeout(CC.idle); CC.st = null; CC.x = null; CC.pin = ""; shellOk = false; }
 function ccEnded(){ ccLeave(); closeSheet(true); ccSetup(P("cc_auth")); }
 /* Bảng trượt của máy chung: tự đóng sau 45 giây không thao tác (PIN xóa khỏi bộ nhớ) */
 function ccIdle(){ clearTimeout(CC.idle); CC.idle = setTimeout(() => { if ($("#sheet") && CC.x && !$("#ccSend button[disabled]")) closeSheet(); }, 45000); }
@@ -2374,7 +2376,7 @@ async function ccpKey(v){ if (CCP.busy || !$("#ccpDots")) return; if (v === "del
   CCP.busy = true; document.querySelectorAll("[data-ccp]").forEach(b => b.disabled = true); if (er) er.innerHTML = `<span class="sending"><span class="dot"></span>${esc(JP("確認中…", "Đang kiểm tra…"))}</span>`;
   const r = await rawNet("cc_pair", { code: CCP.code }, newRk()); CCP.busy = false; if (!$("#ccpDots")) return;
   if (!r.ok) { CCP.code = ""; dots(); document.querySelectorAll("[data-ccp]").forEach(b => b.disabled = false); const e2 = $("#ccpErr"); if (e2) e2.textContent = errText(r); return; }
-  try { localStorage.setItem("yume_cc", r.ct); } catch (x) { const e2 = $("#ccpErr"); if (e2) e2.textContent = errText({ err: "server" }); return; }
+  try { localStorage.setItem("yume_cc", r.ct); localStorage.setItem("yume_cc_tach", "1"); } catch (x) { const e2 = $("#ccpErr"); if (e2) e2.textContent = errText({ err: "server" }); return; }
   CC.st = null; CC.at = 0; render(); setTimeout(() => toast(JP("この端末で共用打刻を開始しました", "Đã bật chấm công trên máy này")), 60); }
 document.addEventListener("click", e => { const k = e.target.closest("[data-ccp]"); if (k) ccpKey(k.dataset.ccp); });
 document.addEventListener("keydown", e => { if (!$("#ccpDots") || $("#sheet")) return; if (/^\d$/.test(e.key)) ccpKey(e.key); else if (e.key === "Backspace") ccpKey("del"); });
