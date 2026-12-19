@@ -3,7 +3,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="yume-build" content="188ef57b">
+<meta name="yume-build" content="bfaa91cf">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://yumebeautyspa.com; font-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; worker-src 'self'; manifest-src 'self'">
 <meta name="referrer" content="same-origin">
 <link rel="preconnect" href="https://script.google.com" crossorigin>
@@ -391,7 +391,7 @@ body:has(.cartbar) .toast,body:has(.wksave) .toast{bottom:calc(146px + var(--sb)
 const EXEC = window.YUME_EXEC || "https://script.google.com/macros/s/AKfycbzCZN4zLhUl0K0emn6Rqy8HpyyqSWN4c1NJvTIBpm4sspG4p6c4Kl5jYYhxffua1I4z/exec";
 const GAS = !!(window.google && google.script && google.script.run);
 const CC_PAGE = !!window.YUME_CC_PAGE; // bản 49: trang chấm công riêng /chamcong/ (build_staff.js đặt cờ) – chỉ có máy chấm công chung
-const APP_VER = "50"; // số phiên bản hiện trong mục "Khác" – tăng mỗi lần triển khai
+const APP_VER = "51"; // số phiên bản hiện trong mục "Khác" – tăng mỗi lần triển khai
 const MENU_URL = window.YUME_MENU_URL || "https://yumebeautyspa.com/assets/js/menu-data.js";
 
 /* ===== Từ điển: mọi chữ là cặp [日本語, Tiếng Việt] ===== */
@@ -1068,7 +1068,8 @@ function tilesHtml(){ const q = R.q.toLowerCase().trim(), cnt = {}; R.d.dong.for
 /* ===== Ảnh dịch vụ: đúng ảnh trên website (menu-data.js + assets/img/menu); website không có ảnh riêng thì ảnh trên Square (máy chủ đọc, chỉ đọc) ===== */
 const IMG_BASE = MENU_URL.replace(/js\/menu-data\.js.*$/, "img/menu/");
 let WPH = null, SQPH = null, phBusy = null;
-try { const o = JSON.parse(localStorage.getItem("yume_wph3") || "null"); if (o && o.m) WPH = { m: o.m, g: o.g || {}, _at: o.at }; } catch (e) {}
+/* Bản 51: khóa mới (wph4) – bản đệm wph3 có thể còn ảnh mẫu cũ (Unsplash) từ trước khi website đổi sang ảnh thật của quán 19/12 */
+try { localStorage.removeItem("yume_wph3"); const o = JSON.parse(localStorage.getItem("yume_wph4") || "null"); if (o && o.m) WPH = { m: o.m, g: o.g || {}, _at: o.at }; } catch (e) {}
 function phUrl(id){ return WPH && WPH.m[id] ? IMG_BASE + WPH.m[id] + "-360.webp" : SQPH && SQPH[id] ? SQPH[id] : ""; } // chỉ ảnh riêng của đúng dịch vụ
 /* Bản 50 (giám đốc 19/12 "thêm ảnh vào các mục kaikei để nhân viên dễ nhận biết"; ChatGPT YUME-POS-51): ô 46px bên trái mỗi dòng.
    Ảnh thật của đúng món (website trước, rồi Square ghép theo mã – máy chủ bỏ A1-8 ảnh mạng, B1-2 thấy mặt khách); không có → biểu tượng nét theo loại,
@@ -1095,8 +1096,9 @@ function loadPhotos(){
   if (phBusy) return phBusy;
   const web = WPH && WM && Date.now() - (WPH._at || 0) < 86400000 && Date.now() - (WM.at || 0) < 86400000 ? Promise.resolve() : fetch(MENU_URL + "?t=" + Math.floor(Date.now() / 600000), { cache: "no-store" }).then(r => r.text()).then(txt => {
     const w = {}; new Function("window", txt)(w); if (!w.YUME_MENU || !w.YUME_MENU.cats) return; setWM(w.YUME_MENU); const x = webPhotoMap(w.YUME_MENU), at = Date.now();
-    WPH = { m: x.m, g: x.g, _at: at }; try { localStorage.setItem("yume_wph3", JSON.stringify({ at, m: x.m, g: x.g })); } catch (e) {} }).catch(() => {});
-  const sq = api("menu_anh").then(r => { if (r && r.ok) SQPH = r.anh || {}; }).catch(() => {});
+    WPH = { m: x.m, g: x.g, _at: at }; try { localStorage.setItem("yume_wph4", JSON.stringify({ at, m: x.m, g: x.g })); } catch (e) {} }).catch(() => {});
+  /* Bản 51: khóa đệm mới (v:2) – máy đã mở 会計 trước bản 50 giữ kết quả rỗng cũ (lúc ghép Square hỏng) và không tự đọc lại; quá 6 giờ thì đọc lại */
+  const sk = rcKey("menu_anh", { v: 2 }), sq = api("menu_anh", { v: 2 }, null, { fresh: !!RC[sk] && Date.now() - RC[sk].at > 21600000 }).then(r => { if (r && r.ok) SQPH = r.anh || {}; }).catch(() => {});
   phBusy = Promise.all([web, sq]).then(() => { phBusy = null; const el = $("#mgrid"); if (el && R && R.step === "menu" && S.home) { el.innerHTML = tilesHtml(); const t = $("#mtabs"); if (t) t.innerHTML = mTabs(S.home.menu, R); } });
   return phBusy;
 }
