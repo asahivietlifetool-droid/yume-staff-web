@@ -3,7 +3,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="yume-build" content="c0ce172e">
+<meta name="yume-build" content="f4eff26e">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://yumebeautyspa.com; font-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; worker-src 'self'; manifest-src 'self'">
 <meta name="referrer" content="same-origin">
 <link rel="preconnect" href="https://script.google.com" crossorigin>
@@ -385,7 +385,7 @@ h1{font-size:25px;font-weight:800}h1 .vi{font-size:14px;font-weight:600}h2{font-
 .kpi .l{color:var(--ink2);font-weight:700}.kpi .v{font-weight:800}.kpi .s{color:var(--ink2)}
 .btn{font-weight:700}.btn .vi{font-weight:600}.btn.sm{min-height:42px;font-size:14px}.btn.ghost{box-shadow:inset 0 0 0 1.5px var(--ink)}
 .li .t,.mtile .n,label.f{font-weight:700}.li .d{color:var(--ink2)}.money{font-weight:800;font-size:17px;color:var(--ink)}
-.chip{font-size:12px;font-weight:700}.chip.warn{background:#FFF1CC;color:#694600}.chip.no{background:#FCE8EE;color:var(--wine)}
+/* bản 54: nhãn dài xuống dòng, không đẩy trang rộng hơn màn hình điện thoại */.chip{font-size:12px;font-weight:700;max-width:100%;white-space:normal}.chip.warn{background:#FFF1CC;color:#694600}.chip.no{background:#FCE8EE;color:var(--wine)}
 .lchip,.tabs button{font-weight:700}.lchip{min-height:42px}.lchip:not(.warn):not(.bad):not(.acc),.tabs button:not(.on){color:var(--ink)}
 .code{font-size:12px;padding:1px 6px}
 .ghead{display:flex;align-items:center;gap:10px;margin:22px 0 4px;padding:0 12px 0 0;background:var(--ink);color:#fff;border:0;border-radius:6px;overflow:hidden;font-size:17px;letter-spacing:.02em}
@@ -420,7 +420,7 @@ h1{font-size:25px;font-weight:800}h1 .vi{font-size:14px;font-weight:600}h2{font-
 const EXEC = window.YUME_EXEC || "https://script.google.com/macros/s/AKfycbzCZN4zLhUl0K0emn6Rqy8HpyyqSWN4c1NJvTIBpm4sspG4p6c4Kl5jYYhxffua1I4z/exec";
 const GAS = !!(window.google && google.script && google.script.run);
 const CC_PAGE = !!window.YUME_CC_PAGE; // bản 49: trang chấm công riêng /chamcong/ (build_staff.js đặt cờ) – chỉ có máy chấm công chung
-const APP_VER = "53"; // số phiên bản hiện trong mục "Khác" – tăng mỗi lần triển khai
+const APP_VER = "54"; // số phiên bản hiện trong mục "Khác" – tăng mỗi lần triển khai
 const MENU_URL = window.YUME_MENU_URL || "https://yumebeautyspa.com/assets/js/menu-data.js";
 
 /* ===== Từ điển: mọi chữ là cặp [日本語, Tiếng Việt] ===== */
@@ -480,7 +480,7 @@ const ERR = {
  explain_required:["差額・承認待ちがあるため説明が必要です","Có chênh lệch / phiếu chờ duyệt – cần giải trình"],professional_review_gate:["社労士・税理士の確認が未完了（設定）","Chưa có xác nhận 社労士/税理士 (Cài đặt)"],
  blocked_lines:["未完了の項目があります","Còn mục thiếu dữ liệu"],not_vested:["契約確認・クーリングオフ期間が未完了","Chưa kiểm hợp đồng / chưa hết hạn hủy"],overlap:["期間が重なる契約があります","Trùng thời gian với hợp đồng khác"],
  not_latest:["最新のREVのみ承認できます","Chỉ duyệt được REV mới nhất"],already:["処理済みです","Đã xử lý rồi"],refund_too_big:["受取額を超えています","Vượt số tiền đã nhận"],overpaid:["金額が超えています","Vượt số tiền"],
- setup_required:["初期設定が必要です","Cần cài đặt lần đầu"],airpay_no_prepay:["コース前払いはAirペイ不可（現金・振込など）","Airペイ không nhận thu trước gói (dùng tiền mặt, chuyển khoản…)"],
+ setup_required:["初期設定が必要です","Cần cài đặt lần đầu"],pkg_tender:["コースは現金・銀行振込のみ（総額5万円以下はカード一括も可）。QR・電子マネー不可","Gói chỉ nhận tiền mặt, chuyển khoản (gói ≤ ¥50,000 nhận thêm thẻ trả 1 lần). Không QR, không tiền điện tử"],airpay_no_prepay:["コース前払いはAirペイ不可（現金・振込など）","Airペイ không nhận thu trước gói (dùng tiền mặt, chuyển khoản…)"],
  bad_photo:["写真を読み込めません","Không đọc được ảnh"],photo_too_big:["写真が大きすぎます","Ảnh quá lớn"],package_no_sessions:["残り回数が足りません","Không đủ số buổi còn lại"],package_unknown:["コースが無効です","Liệu trình không hợp lệ"],
  package_line_locked:["コース消化行は変更できません","Không sửa được dòng dùng liệu trình"],
  package_expired:["コースの有効期限が切れています（延長する場合は「コース契約」で期限を修正）","Gói đã hết hạn (giãn hạn: sửa ngày hết hạn ở mục Liệu trình)"],
@@ -516,7 +516,7 @@ const CAT = {hand:["ハンド","Nail tay"],fixed:["定額","Mẫu cố định"]
  _x:["メニュー外（手入力）","Ngoài menu (nhập tay)"]};
 /* Menu bản 2 (giám đốc 2/12): nhóm A ネイル · B フェイシャル · C ムダ毛ケア · D セット. Mã dịch vụ cho khách = <cat.no>-<thứ tự trong nhóm> (A1-1, C1-6, D-2),
    tính từ menu-data.js đọc lúc chạy (WM); chưa đọc được thì dùng bảng dự phòng. menu_id giữ nguyên <cat.id>-NN nên dữ liệu cũ không đổi. */
-const CATNO0 = {hand:"A1",fixed:"A2",custom:"A3",tips:"A4",foot:"A5",care:"A6",addon:"A7",off:"A8",offonly:"A9",facial:"B1",special:"B2",light:"C1",kids:"C2",course:"C3",set:"D",model:"A10"}; // WAX tạm dừng 2/12 khuya (menu-data.js paused): không mã, không hiện
+const CATNO0 = {hand:"A1",fixed:"A2",custom:"A3",tips:"A4",foot:"A5",care:"A6",addon:"A7",off:"A8",offonly:"A9",facial:"B1",special:"B2",light:"C1",kids:"C2",course:"C3",set:"D",model:"A10",program:"B3",mens:"B4",menlight:"C4"}; // WAX tạm dừng 2/12 khuya (menu-data.js paused): không mã, không hiện
 const GRP0 = [["A","ネイル","Nail"],["B","フェイシャル","Chăm sóc da mặt"],["C","ムダ毛ケア","Chăm sóc lông"],["D","セット","Combo"]];
 let WM = (() => { try { const o = JSON.parse(localStorage.getItem("yume_wm4") || "null"); return o && o.no ? o : null; } catch (e) { return null; } })();
 const isWebId = id => /^[a-z]+-\d{2}$/.test(String(id || ""));
@@ -2629,11 +2629,17 @@ M.taichinh = async p => {
   const warn = cw.length ? `<div class="card" style="border-left:4px solid var(--warn)">${cw.map(x => `<div class="d hai" style="white-space:normal">⚠ ${HAI(x)}</div>`).join("")}</div>` : "";
   const lnNay = r.rows.filter(x => !x.thang || x.thang <= r.hom_nay.slice(0, 7)).reduce((s, x) => s + x.ln, 0);
   if (tab === "tong") {
-    const sap = r.han.filter(h => h.con >= 0).slice(0, 4);
+    const sap = r.han.filter(h => h.con >= 0).slice(0, 4), dtR = r.rows.filter(x => x.thang <= r.hom_nay.slice(0, 7)), dtS = k => dtR.reduce((s, x) => s + (x[k] || 0), 0);
+    /* bản 54: doanh thu từng tháng và cả kỳ (giám đốc 21/12: "売り上げ theo tháng - năm đã có chưa?") */
+    const dtCard = `<div class="card"><h2>${esc(JP("売上（月別・年間）", "Doanh thu theo tháng và cả năm"))}</h2><div class="scroll"><table class="tbl"><tr><th>${J("月", "Tháng")}</th><th class="r">${J("税込", "Gồm thuế")}</th><th class="r">${J("税抜", "Chưa thuế")}</th><th class="r">${J("伝票", "Phiếu")}</th></tr>
+      ${dtR.map(x => `<tr style="${x.nay ? "background:var(--acc-s)" : ""}"><td>${esc(ymL(x.thang))}</td><td class="r">${yenS(x.dt_gom)}</td><td class="r">${yenS(x.dt_ex)}</td><td class="r">${x.so_phieu}</td></tr>`).join("") || `<tr><td colspan="4">—</td></tr>`}
+      <tr id="dtNam"><td><b>${J("年間合計", "Cả năm")}</b></td><td class="r"><b>${yenS(dtS("dt_gom"))}</b></td><td class="r"><b>${yenS(dtS("dt_ex"))}</b></td><td class="r"><b>${dtS("so_phieu")}</b></td></tr></table></div>
+      <div class="hint">${esc(JP("期 ", "Kỳ ") + r.ky.nhan + JP("（" + ymL(r.ky.tu) + "〜" + ymL(r.ky.den) + "）の今日まで。上の ‹ › で年度を切替。", " (" + ymL(r.ky.tu) + " – " + ymL(r.ky.den) + "), tính tới hôm nay. Bấm ‹ › ở trên để xem năm khác."))}</div></div>`;
     return head + warn + `<div class="kpis">${kpi(J("今期の利益（今日まで）", "Lợi nhuận kỳ tới nay"), yenS(lnNay), esc(JP("管理会計・税引前", "quản trị, trước thuế")), lnNay < 0 ? "var(--bad)" : "")}
       ${kpi(J("法人税等（見込・標準）", "Thuế DN cả kỳ (kịch bản cơ sở)"), yen(base.thue.tong), esc(JP("所得 ", "thu nhập chịu thuế ") + yen(base.thu_nhap) + " · " + base.thue.ty_le + "%"))}
       ${kpi(J("消費税（見込）", "Thuế tiêu dùng cả kỳ"), yen(r.ct_du_kien), esc(JP(TCPP[st.ct_pp][0], TCPP[st.ct_pp][1])))}
       ${kpi(J("納税準備の目標（今日まで）", "Quỹ thuế cần có tới nay"), yen(r.quy.muc_tieu), esc(JP("積立済 ", "đã để dành ") + yen(r.quy.da_de) + (r.quy.thieu ? JP(" · 不足 ", " · THIẾU ") + yen(r.quy.thieu) : " ✓")), r.quy.thieu ? "var(--bad)" : "var(--ok)")}</div>
+     ${dtCard}
      <div class="card"><b>${esc(JP("申告期限まで毎月の積立: ", "Mỗi tháng nên để thêm cho thuế: ") + yen(r.quy.moi_thang))}</b><div class="hint">${esc(JP("税額見込 ", "Thuế dự kiến cả kỳ ") + yen(r.quy.ky_vong) + JP(" − 積立済 ", " − đã để dành ") + yen(r.quy.da_de) + JP(" − 中間納付 ", " − 中間納付 đã nộp ") + yen(r.quy.da_nop) + JP("、残り", ", chia ") + r.quy.thang_toi_han + JP("か月（申告期限まで）", " tháng còn tới hạn khai") + JP("。目標＝累計利益にかかる税＋発生済の消費税。", ". Mục tiêu tới nay = thuế trên lợi nhuận lũy kế + thuế tiêu dùng đã phát sinh."))}</div></div>
      <div class="card"><h2>${esc(JP("次の期限", "Hạn sắp tới"))}</h2>${sap.map(h => `<div class="li"><div class="m"><div class="t">${esc(LANG === "vi" ? h.vi : h.ja)}</div><div class="d" style="white-space:normal">${esc(h.note)}</div></div><span class="chip ${h.con <= 30 ? "warn" : ""}">${esc(mdL(h.ngay))} · ${h.con}${esc(JP("日", " ngày"))}</span></div>`).join("") || `<div class="empty">—</div>`}</div>
      <div class="kpis">${kpi(J("現預金（推定）", "Tiền hiện có (ước tính)"), yenS(v.tien), esc(v.neo ? JP("実残高 ", "neo số dư thật ") + v.neo + JP("＋その後の入出金", " + thu chi sau đó") : JP("実残高未入力（0から推計）→「設定」", "chưa nhập số dư thật (tính từ 0) → Cài đặt")))}
@@ -2880,8 +2886,8 @@ M.pkg = async p => {
     ${c.list.map(z => `<div class="li" data-fid="${esc(z.pkg_id || z.id)}"><div class="m"><div class="t">${esc(z.ten)} · <span class="money" style="color:${z.so_tien < 0 ? "var(--bad)" : "inherit"}">${yen(z.so_tien)}</span></div><div class="d">${esc(z.id)} · ${esc(z.pkg_id || "")} · ${esc(z.su_kien)}</div></div>${chip(z.trang_thai_ht === "REVIEW" ? "PENDING" : z.trang_thai_ht)}
      ${["PENDING","REVIEW"].indexOf(z.trang_thai_ht) >= 0 && S.me.vai_tro === "owner" ? `<button class="btn sm" data-hh="${esc(z.id)}">${B("approve")}</button>` : ""}</div>`).join("") || `<div class="empty">—</div>`}<p class="hint">${J("返金・解約のマイナスは確認用で、給与から自動控除しません", "Dòng âm do hoàn/hủy chỉ để xem xét, không tự trừ vào lương")}</p>` : errCard(c); }
   else { const td = r.today || today();
-    body = `${r.srv >= 39 ? "" : `<div class="flag b" style="display:block;margin-bottom:10px;padding:8px 10px">${r.srv >= 38 ? J("サーバー（Apps Script）がバージョン39未満のため、12回コース・フェイシャル5回コースは種類「その他」で保存されます（回数・金額・期限は保存されます）。オーナーがApps Scriptを更新してください。", "Máy chủ Apps Script chưa lên bản 39: gói 12 lần và facial 5 lần lưu với loại \"Khác\" (số lần, giá, hạn vẫn lưu đúng). Giám đốc cần triển khai Apps Script bản mới.") : J("サーバー（Apps Script）がバージョン38未満のため、コース種類・書面交付日・保護者などの新しい項目はまだ保存されません。オーナーがApps Scriptを更新してください。", "Máy chủ Apps Script chưa lên bản 38: các ô mới (loại gói, ngày đưa giấy, phụ huynh…) chưa lưu được. Giám đốc cần triển khai Apps Script bản mới.")}</div>`}
-    <div class="row" style="margin-bottom:8px"><span class="hint">${J("6回・12回コース、フェイシャル5回コース、1年プラン、店頭価格コース。前払いはAirペイ不可。", "Gói 6 lần, 12 lần, facial 5 lần, 1年プラン, gói giá tại quán. Không thu trước qua Airペイ.")}</span><span class="sp"></span><button class="btn sm" data-pk="">＋ ${B("new_")}</button></div>
+    body = `${r.srv >= 54 ? "" : `<div class="flag b" style="display:block;margin-bottom:10px;padding:8px 10px">${J("サーバー（Apps Script）が古いため、カードでのコース入金はまだ記録できません。オーナーが更新してください。", "Máy chủ Apps Script chưa lên bản 54: chưa ghi được tiền gói trả bằng thẻ. Giám đốc cần triển khai bản mới.")}</div>`}
+    <div class="row" style="margin-bottom:8px"><span class="hint">${J("フェイシャル5回コース・光ムダ毛ケア6回コース（どちらも12％OFF）。QR・電子マネーは不可。", "Gói da mặt 5 lần, gói lông 6 lần (đều giảm 12%). Không nhận QR, tiền điện tử.")}</span><span class="sp"></span><button class="btn sm" data-pk="">＋ ${B("new_")}</button></div>
     ${r.list.map(x => { const used = x.da_dung_hl != null ? x.da_dung_hl : x.da_dung, co = x.co || pkFlags(x, used, td);
       return `<div class="li" data-fid="${esc(x.pkg_id)}" style="flex-wrap:wrap"><div class="m" style="min-width:220px"><div class="t" style="white-space:normal">${pCode(x)}${esc(GV(x.mo_ta))} <span class="hint">${esc(x.khach || "")}</span></div>
       <div class="d" style="white-space:normal">${esc(x.pkg_id)}${x.loai_goi && PKS[x.loai_goi] ? " · " + esc(JP(PKS[x.loai_goi], PKSV[x.loai_goi])) : ""} · ${yen(x.gia_gom_thue)} · ${esc(P("recv"))} ${yen(x.da_thu)} · ${esc(JP("利用", "đã dùng"))} ${used}/${x.so_buoi}${x.ket_thuc ? " · " + esc(JP("期限", "hạn")) + " " + esc(x.ket_thuc) : ""} · ${esc(x.ten_chot)}</div>
@@ -2915,21 +2921,22 @@ document.addEventListener("click", async e => {
   const pc = e.target.closest("[data-pkcancel]");
   if (pc && window._pk) pkCancelSheet(window._pk.list.filter(z => z.pkg_id === pc.dataset.pkcancel)[0]);
   const pay = e.target.closest("[data-pay]");
-  if (pay && window._pk) { const id = pay.dataset.pay; sheet(`<h2>${J("入金", "Thu tiền")} · ${esc(id)}</h2><div class="hint">${J("コース前払いはAirペイ不可", "Airペイ không nhận thu trước gói")}</div><form id="fPay"><input type="hidden" name="pkg_id" value="${esc(id)}"><input type="hidden" name="loai" value="PAY"><input type="hidden" name="rk" value="${newRk()}">
-    ${fld(B("amount"), "so_tien", "", { num: 1, req: 1 })}${fld(B("pay"), "pt", "cash", { sel: opt(["cash","bank","paypay","card","emoney","qr","other"].filter(x => (window._pk.airpay_pt || []).indexOf(x) < 0)) })}${fld(B("txn"), "ma", "")}${fld(B("date"), "ngay", today(), { type: "date" })}<div class="err" id="fErr"></div><button class="btn block" style="margin-top:10px">${B("save")}</button></form>`); }
+  if (pay && window._pk) { const id = pay.dataset.pay, pk0 = window._pk.list.filter(z => z.pkg_id === id)[0] || {}, the = window._pk.srv >= 54 && (pk0.gia_gom_thue || 0) <= 50000; sheet(`<h2>${J("入金", "Thu tiền")} · ${esc(id)}</h2><div class="hint">${the ? J("現金・銀行振込・カード（一括）。QR・電子マネー不可", "Nhận tiền mặt, chuyển khoản, thẻ (trả 1 lần). Không QR, tiền điện tử") : J("現金・銀行振込のみ（総額5万円超のコース）", "Gói trên ¥50,000 chỉ nhận tiền mặt, chuyển khoản")}</div><form id="fPay"><input type="hidden" name="pkg_id" value="${esc(id)}"><input type="hidden" name="loai" value="PAY"><input type="hidden" name="rk" value="${newRk()}">
+    ${fld(B("amount"), "so_tien", "", { num: 1, req: 1 })}${fld(B("pay"), "pt", "cash", { sel: opt(["cash", "bank"].concat(the ? ["card"] : [])) })}${fld(B("txn"), "ma", "")}${fld(B("date"), "ngay", today(), { type: "date" })}<div class="err" id="fErr"></div><button class="btn block" style="margin-top:10px">${B("save")}</button></form>`); }
   const hh = e.target.closest("[data-hh]");
   if (hh) sheet(`<h2>${esc(hh.dataset.hh)}</h2><form id="fHh"><input type="hidden" name="id" value="${esc(hh.dataset.hh)}">${fld(B("status"), "ket_qua", "APPROVED", { sel: [["APPROVED", P("approve")], ["REJECTED", P("reject")]] })}${fld(B("reason"), "ly_do", "")}<div class="err" id="fErr"></div><button class="btn block" style="margin-top:10px">${B("save")}</button></form>`);
   if (e.target.closest("#hhManual")) { await ensureHome(); sheet(`<h2>${J("成約手当を入力", "Nhập hoa hồng")}</h2><form id="fHhM">${fld(B("staff"), "uid", "", { sel: S.home.staff.map(s => [s.uid, s.ten]) })}${fld(J("金額（マイナス＝調整）", "Số tiền (âm = điều chỉnh)"), "so_tien", "", { req: 1 })}
     ${fld(J("コース（任意）", "Liệu trình (tùy chọn)"), "pkg_id", "", { sel: [["", "—"]].concat((window._pk.list || []).map(x => [x.pkg_id, x.pkg_id + " " + x.mo_ta])) })}${fld(B("date"), "ngay", today(), { type: "date" })}${fld(B("reason"), "ly_do", "", { req: 1 })}<div class="err" id="fErr"></div><button class="btn block" style="margin-top:10px">${B("save")}</button></form>`); }
 });
 /* ===== Bản 38: gói / hợp đồng theo 特定商取引法 (quy tắc giám đốc chốt 2/12) ===== */
-const PKL = { SIX: ["6回コース（6回分を5回の料金・12か月）", "Gói 6 lần (trả giá 5 lần, dùng 12 tháng)"], TWELVE: ["12回コース（12回分を9回の料金・24か月）", "Gói 12 lần (trả giá 9 lần, dùng 24 tháng)"],
-  FIVE: ["フェイシャル5回コース（5回分を4回の料金・6か月）", "Facial 5 lần (trả giá 4 lần, dùng 6 tháng)"], YEAR: ["1年プラン（最大8回・6週間以上あけて・6回分の料金）", "1年プラン (tối đa 8 lần, cách ≥ 6 tuần, giá = 6 lần)"],
-  WAX5: ["WAX VIO 5回（¥24,750・12か月）", "WAX VIO 5 lần (¥24,750, 12 tháng)"], ASK: ["店頭価格のコース（スペシャルケア・ムダ毛コース）", "Gói giá tại quán (liệu trình da, gói lông)"], OTHER: ["その他", "Khác"] };
-/* Loại gói đang tắt (giữ mã để bật lại): WAX VIO 5回 tạm dừng theo giám đốc 2/12 khuya. Bật lại = xóa WAX5 khỏi đây (và đưa WAX về menu-data.js). */
-const PK_OFF = { WAX5: true };
-/* Gói có giá trên website (menu-data.js courses): khóa giá, số lần trả, số lần, số tháng dùng. */
-const PKC = { SIX: { key: "six", pay: 5, n: 6, mo: 12, vi: "Gói 6 lần" }, TWELVE: { key: "twelve", pay: 9, n: 12, mo: 24, vi: "Gói 12 lần" }, FIVE: { key: "five", pay: 4, n: 5, mo: 6, vi: "Facial 5 lần" } };
+const PKL = { SIX: ["光ムダ毛ケア6回コース（12％OFF・12か月）", "Gói lông 6 lần (giảm 12%, dùng 12 tháng)"], FIVE: ["フェイシャル5回コース（12％OFF・6か月）", "Gói da mặt 5 lần (giảm 12%, dùng 6 tháng)"], OTHER: ["その他", "Khác"],
+  TWELVE: ["12回コース（販売終了）", "Gói 12 lần (đã thôi bán)"], YEAR: ["1年プラン（販売終了）", "1年プラン (đã thôi bán)"],
+  WAX5: ["WAX VIO 5回（販売終了）", "WAX VIO 5 lần (đã thôi bán)"], ASK: ["店頭価格のコース（販売終了）", "Gói giá tại quán (đã thôi bán)"] };
+/* Loại gói thôi bán theo menu bản 3 (giám đốc duyệt 21/12): chỉ hiện khi mở lại hợp đồng cũ thuộc loại đó. */
+const PK_OFF = { WAX5: true, TWELVE: true, YEAR: true, ASK: true };
+/* Gói có giá trên website (menu-data.js courses): khóa giá, số lần, số tháng dùng. gia = cách tính khi chưa tải được giá gói của website: giảm 12% từng lần, bỏ lẻ dưới ¥10, nhân số lần. */
+const PK12 = n => g => Math.floor(Math.round(g * 88) / 1000) * 10 * n;
+const PKC = { SIX: { key: "six", n: 6, mo: 12, vi: "Gói 6 lần", gia: PK12(6), cat: ["light", "kids", "menlight"] }, TWELVE: { key: "twelve", n: 12, mo: 24, vi: "Gói 12 lần", cat: [] }, FIVE: { key: "five", n: 5, mo: 6, vi: "Gói da mặt 5 lần", gia: PK12(5), cat: ["facial", "mens"] } };
 const PKM = { SIX: 12, TWELVE: 24, FIVE: 6, YEAR: 12, WAX5: 12 }; // số tháng dùng → tự tính hạn
 const PKS = { SIX: "6回コース", TWELVE: "12回コース", FIVE: "フェイシャル5回コース", YEAR: "1年プラン", WAX5: "WAX 5回", ASK: "店頭価格コース", OTHER: "" };
 const PKSV = { SIX: "Gói 6 lần", TWELVE: "Gói 12 lần", FIVE: "Gói da mặt 5 lần", YEAR: "1年プラン", WAX5: "Wax 5 lần", ASK: "Gói giá tại quán", OTHER: "" };
@@ -2950,15 +2957,15 @@ function pkRefund(x, used, paid, td){ const n = x.so_buoi || 0, gia = x.gia_gom_
   if (co) return { kieu: "cooling_off", so_tien: Math.max(0, paid), da_dung_tien: 0 };
   const dv = n ? Math.floor(gia * Math.min(used, n) / n) : 0; return { kieu: "mid", so_tien: Math.max(0, paid - dv), da_dung_tien: dv, con_lai_buoi: Math.max(0, n - used) }; }
 const pkCs = (id, k) => { const c = WM && WM.cs && WM.cs[id]; return c ? c[k] : k === "six" && WM && WM.six ? WM.six[id] : undefined; };
-function pkMenuOpts(lg, sel){ const mm = mByGrp((S.home && S.home.menu || []).filter(m => isWebId(m.menu_id))), hair = m => (m.cat === "light" || m.cat === "kids") && m.gia, C = PKC[lg];
-  const L = C ? mm.filter(m => pkCs(m.menu_id, C.key) || (!(WM && WM.cs) && (lg === "FIVE" ? m.cat === "facial" : hair(m)))) : lg === "YEAR" ? mm.filter(hair) : lg === "WAX5" ? mm.filter(m => m.cat === "course" && m.gia)
+function pkMenuOpts(lg, sel){ const mm = mByGrp((S.home && S.home.menu || []).filter(m => isWebId(m.menu_id))), hair = m => ["light", "kids", "menlight"].indexOf(m.cat) >= 0 && m.gia, C = PKC[lg];
+  const L = C ? mm.filter(m => pkCs(m.menu_id, C.key) || (!(WM && WM.cs) && C.cat.indexOf(m.cat) >= 0 && m.gia)) : lg === "YEAR" ? mm.filter(hair) : lg === "WAX5" ? mm.filter(m => m.cat === "course" && m.gia)
     : lg === "ASK" ? mm.filter(m => (m.cat === "special" || m.cat === "course") && m.che_do === "UNPRICED") : mm;
   const lab = m => (codeOf(m.menu_id) ? codeOf(m.menu_id) + " " : "") + m.ten_ja + " · " + (m.che_do === "UNPRICED" ? JP("店頭価格", "giá tại quán") : yen(m.gia) + (m.che_do === "FROM" ? "〜" : "")) + (C && pkCs(m.menu_id, C.key) ? "（" + C.n + "回 " + yen(pkCs(m.menu_id, C.key)) + (m.che_do === "FROM" ? "〜" : "") + "）" : "");
   return `<option value="">— ${esc(JP("選択", "Chọn"))} —</option>` + (sel && !L.some(m => m.menu_id === sel) ? `<option value="${esc(sel)}" selected>${esc(codeOf(sel) || sel)}</option>` : "")
     + L.map(m => `<option value="${esc(m.menu_id)}" ${m.menu_id === sel ? "selected" : ""}>${esc(lab(m))}</option>`).join(""); }
 function pkPreset(lg, m, renew){ if (!m) return null; const code = codeOf(m.menu_id), C = PKC[lg];
-  if (C) { const d = ((WM && WM.cd && WM.cd[m.cat]) || []).filter(x => x[0] === C.key)[0], n = d ? d[2] : C.n, pay = d ? d[1] : C.pay, p = pkCs(m.menu_id, C.key);
-    return { so_buoi: n, don_gia: m.gia, gia_gom_thue: p || (m.gia ? m.gia * pay : ""), mo_ta: PKS[lg] + " " + code + " " + m.ten_ja }; } // FIVE: giá 〜 (giá từ) – thêm tùy chọn thì sửa giá gói
+  if (C) { const d = ((WM && WM.cd && WM.cd[m.cat]) || []).filter(x => x[0] === C.key)[0], n = d ? d[2] : C.n, p = pkCs(m.menu_id, C.key);
+    return { so_buoi: n, don_gia: m.gia, gia_gom_thue: p || (m.gia && C.gia ? C.gia(m.gia) : ""), mo_ta: PKS[lg] + " " + code + " " + m.ten_ja }; } // FIVE: giá 〜 (giá từ) – thêm tùy chọn thì sửa giá gói
   if (lg === "YEAR") return { so_buoi: 8, don_gia: m.gia, gia_gom_thue: m.gia ? Math.round(m.gia * 6 * (renew ? 0.8 : 1)) : "", mo_ta: "1年プラン " + code + " " + m.ten_ja + (renew ? "（更新80%）" : "") };
   if (lg === "WAX5") return { so_buoi: 5, don_gia: m.gia ? Math.round(m.gia / 5) : "", gia_gom_thue: m.gia, mo_ta: m.ten_ja + " " + code };
   return { mo_ta: (code ? code + " " : "") + m.ten_ja }; }
@@ -2972,8 +2979,8 @@ async function ensureWM(){ if (WM && WM.cn && Date.now() - (WM.at || 0) < 864000
 const pkLegal = () => { const s = pkLegalTxt(), a = s[0].split("／"), b = s[1].split(" / "), t0 = a[0].match(/^【(.+?)】(.*)$/), t1 = b[0].match(/^\[(.+?)\]\s*(.*)$/);
   if (!t0 || !t1 || a.length !== b.length) return J(s[0], s[1]); a[0] = t0[2]; b[0] = t1[2];
   return `<b>${J(t0[1], t1[1])}</b><ul>${a.map((x, i) => `<li class="${/中途解約|特定商取引法|18歳/.test(x) ? "imp" : ""}">${J(x.replace(/。$/, ""), b[i].replace(/\.$/, ""))}</li>`).join("")}</ul>`; };
-const pkLegalTxt = () => ["【コース・プランのルール】ご本人様のみ利用／妊娠・体調不良などは期限延長を相談／6回コース＝6回を5回分の料金・12か月有効／12回コース＝12回を9回分の料金・24か月有効／フェイシャル5回コース＝5回を4回分の料金・6か月有効／1年プラン＝12か月で最大8回・6週間以上あけて・6回分の料金・終了後は同じ部位を80%で更新可／" + (PK_OFF.WAX5 ? "" : "WAX VIO 5回 ¥24,750／") + "中途解約は（契約金額÷回数）×残り回数を返金・手数料なし／総額5万円超かつ1か月超は特定商取引法の対象：契約前に概要書面、契約後に契約書面を交付し、契約書面を受け取った日から8日間はクーリング・オフ可（全額返金）／前受金保全措置：なし／18歳未満は保護者が契約者となり同意書が必要。",
-  "[Quy tắc gói] Chỉ người mua dùng / mang thai, ốm… thì giãn hạn / Gói 6 lần = trả giá 5 lần, dùng 12 tháng / Gói 12 lần = trả giá 9 lần, dùng 24 tháng / Facial 5 lần = trả giá 4 lần, dùng 6 tháng / 1年プラン = tối đa 8 lần trong 12 tháng, mỗi lần cách ≥ 6 tuần, giá = 6 lần, hết gói làm lại cùng vùng giá 80% / " + (PK_OFF.WAX5 ? "" : "WAX VIO 5 lần ¥24,750 / ") + "Hủy giữa chừng hoàn (giá gói ÷ số lần) × số lần còn lại, không phí / Gói trên ¥50,000 và trên 1 tháng thuộc diện 特商法: đưa 概要書面 trước khi ký, 契約書面 sau khi ký; khách được hủy không lý do 8 ngày từ ngày nhận 契約書面 (hoàn hết) / 前受金保全: なし / Dưới 18 tuổi: phụ huynh đứng tên + giấy đồng ý."];
+const pkLegalTxt = () => ["【コースのルール】ご本人様のみ利用／妊娠・体調不良などは期限延長を相談／光ムダ毛ケア6回コース（C1・C2・C4）＝単品料金の12％OFF・12か月有効／フェイシャル5回コース（B1・B4）＝単品料金の12％OFF・6か月有効／お支払いは契約時に全額：総額5万円以下は現金・銀行振込・カード（一括）、5万円超は現金・銀行振込のみ。QR・電子マネーは不可／中途解約は（契約金額÷回数）×残り回数を返金・手数料なし／総額5万円超かつ1か月超は特定商取引法の対象：契約前に概要書面、契約後に契約書面を交付し、契約書面を受け取った日から8日間はクーリング・オフ可（全額返金）／前受金保全措置：なし／18歳未満は保護者が契約者・同意書が必要。",
+  "[Quy tắc gói] Chỉ người mua dùng / Mang thai, ốm… thì giãn hạn / Gói lông 6 lần (C1, C2, C4): giảm 12% so với giá lẻ, dùng 12 tháng / Gói da mặt 5 lần (B1, B4): giảm 12% so với giá lẻ, dùng 6 tháng / Trả hết khi ký: gói từ ¥50,000 trở xuống nhận tiền mặt, chuyển khoản, thẻ (trả 1 lần); trên ¥50,000 chỉ tiền mặt, chuyển khoản. Không nhận QR, tiền điện tử / Hủy giữa chừng hoàn (giá gói ÷ số lần) × số lần còn lại, không phí / Gói trên ¥50,000 và trên 1 tháng thuộc diện 特商法: đưa 概要書面 trước khi ký, 契約書面 sau khi ký; khách được hủy không lý do 8 ngày từ ngày nhận 契約書面 (hoàn hết) / 前受金保全: なし / Dưới 18 tuổi: phụ huynh đứng tên + giấy đồng ý."];
 /** Form gói: điền sẵn theo loại gói + dịch vụ, tự tính hạn dùng / hạn クーリング・オフ, cảnh báo 特商法 & phụ huynh. ch = tên ô vừa đổi ("" = chỉ vẽ cảnh báo). */
 function pkCalc(f, ch){ if (!f || !S.home) return; const g = n => f.elements[n], v = n => (g(n) ? g(n).value : ""), set = (n, val) => { if (g(n)) g(n).value = val == null ? "" : val; };
   if (f._hh0 === undefined) { f._hh0 = v("het_huy"); f._ky = v("ngay_ky"); }
@@ -3020,7 +3027,7 @@ function pkCancelSheet(x){ if (!x) return; const td = (window._pk && window._pk.
    <tr><td>${J("利用回数", "Số lần đã dùng")}</td><td class="r">${used} / ${n}</td></tr><tr><td><b>${J("返金額（計算）", "Tiền hoàn (tính)")}</b></td><td class="r money"><b>${yen(h.so_tien)}</b></td></tr></tbody></table>
    <div class="legal">${tx}</div>
    <form id="fPkCancel"><input type="hidden" name="pkg_id" value="${esc(x.pkg_id)}"><input type="hidden" name="base_ver" value="${x.ver}"><input type="hidden" name="rk" value="${newRk()}">
-   ${fld(J("返金額", "Số tiền hoàn"), "so_tien", h.so_tien, { num: 1 })}${fld(B("pay"), "pt", "cash", { sel: opt(["cash", "bank", "paypay", "card", "emoney", "qr", "other"]) })}${fld(B("reason") + " *", "ly_do", "", { req: 1, ph: JP("例：お客様のご希望で解約", "VD: khách xin hủy") })}
+   ${fld(J("返金額", "Số tiền hoàn"), "so_tien", h.so_tien, { num: 1 })}${fld(B("pay"), "pt", "cash", { sel: opt(["cash", "bank"].concat(window._pk && window._pk.srv >= 54 && (x.gia_gom_thue || 0) <= 50000 ? ["card"] : [])) })}${fld(B("reason") + " *", "ly_do", "", { req: 1, ph: JP("例：お客様のご希望で解約", "VD: khách xin hủy") })}
    <div class="err" id="fErr"></div><button class="btn bad block" style="margin-top:10px">${J("解約して返金を記録", "Hủy gói & ghi hoàn tiền")}</button></form>`); }
 FORMS.fPkCancel = async (f, d, btn) => { const amt = intOr(d.so_tien) || 0;
   const r = await busy(btn, async () => { if (amt > 0 && !f._paid) { const a = await api("package_pay", { pkg_id: d.pkg_id, loai: "REFUND", so_tien: amt, pt: d.pt, rk: d.rk, ly_do: d.ly_do }, d.rk); if (!a.ok) return a; f._paid = true; }
