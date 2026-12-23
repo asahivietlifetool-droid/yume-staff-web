@@ -3,7 +3,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="yume-build" content="3ab8b7b3">
+<meta name="yume-build" content="517dcff0">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://yumebeautyspa.com; font-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; worker-src 'self'; manifest-src 'self'">
 <meta name="referrer" content="same-origin">
 <link rel="preconnect" href="https://script.google.com" crossorigin>
@@ -445,7 +445,7 @@ h1{font-size:25px;font-weight:800}h1 .vi{font-size:14px;font-weight:600}h2{font-
 const EXEC = window.YUME_EXEC || "https://script.google.com/macros/s/AKfycbzCZN4zLhUl0K0emn6Rqy8HpyyqSWN4c1NJvTIBpm4sspG4p6c4Kl5jYYhxffua1I4z/exec";
 const GAS = !!(window.google && google.script && google.script.run);
 const CC_PAGE = !!window.YUME_CC_PAGE; // bản 49: trang chấm công riêng /chamcong/ (build_staff.js đặt cờ) – chỉ có máy chấm công chung
-const APP_VER = "56"; // số phiên bản hiện trong mục "Khác" – tăng mỗi lần triển khai
+const APP_VER = "57"; // số phiên bản hiện trong mục "Khác" – tăng mỗi lần triển khai
 const MENU_URL = window.YUME_MENU_URL || "https://yumebeautyspa.com/assets/js/menu-data.js";
 
 /* ===== Từ điển: mọi chữ là cặp [日本語, Tiếng Việt] ===== */
@@ -1081,7 +1081,7 @@ function kmHtml(){ const k = kmS(); if (!k || !R.d.dong.length) return ""; const
   if (ly === "han" && !on) return "";
   return `<button type="button" class="kmb${on ? " on" : ""}" data-km="1" aria-pressed="${on}" ${ly && !on ? "disabled" : ""}><i>${on ? "✓" : ""}</i><span class="m"><b>${J("初回のお客様 ¥500引き", "Khách lần đầu giảm ¥500")}</b>
     <small>${ly && !on ? esc(kmT(ly)) : on ? esc(JP("¥500を割引しました。もう一度押すと取消", "Đã trừ ¥500. Bấm lần nữa để bỏ")) : esc(JP("先着50名・minimo／Nailieは対象外", "50 khách đầu · không áp dụng minimo / Nailie"))}</small></span>
-    <span class="n">${on ? "−¥500" : `${esc(JP("残り", "còn"))} <b>${con}</b>`}</span></button>${on && kmHa() ? `<div class="hint" style="color:var(--warn);margin-top:6px">⚠ ${esc(kmT("kep"))}</div>` : ""}${!on && !ly && d._cu && d._cu.ro > 0 ? `<div class="hint" style="color:var(--warn);margin-top:6px">⚠ ${esc(JP("以前にも予約あり（来店は未確認）。初めてかお客様にご確認ください", "Khách từng đặt lịch trước đây (chưa rõ có đến). Hỏi lại khách có phải lần đầu không"))}</div>` : ""}`; }
+    ${on ? `<span class="n">−¥500</span>` : con > 0 && con <= 10 ? `<span class="n">${esc(JP("残り", "còn"))} <b>${con}</b></span>` : ""}</button>${on && kmHa() ? `<div class="hint" style="color:var(--warn);margin-top:6px">⚠ ${esc(kmT("kep"))}</div>` : ""}${!on && !ly && d._cu && d._cu.ro > 0 ? `<div class="hint" style="color:var(--warn);margin-top:6px">⚠ ${esc(JP("以前にも予約あり（来店は未確認）。初めてかお客様にご確認ください", "Khách từng đặt lịch trước đây (chưa rõ có đến). Hỏi lại khách có phải lần đầu không"))}</div>` : ""}`; }
 function kmBo(){ const d = R.d, k = kmS(); d.km = ""; d.giam = 0; if (k && d.ly_do_giam === k.ly_do) d.ly_do_giam = ""; }
 function kmVe(){ const d = R.d; if (d.km && kmS()) { const ly = kmKhoa(); if (ly) { kmBo(); kmO(); toast(JP("¥500引きを外しました：", "Đã bỏ giảm ¥500: ") + kmT(ly), true); } } const b = $("#kmBox"); if (b) b.innerHTML = kmHtml(); }
 function kmO(){ const g = document.querySelector('[data-k="giam"]'), l = document.querySelector('[data-k="ly_do_giam"]'); if (g) g.value = R.d.giam || ""; if (l) l.value = R.d.ly_do_giam || ""; } // ô giảm giá tay luôn khớp với nút
