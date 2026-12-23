@@ -3,7 +3,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="yume-build" content="517dcff0">
+<meta name="yume-build" content="2c52e8ce">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://yumebeautyspa.com; font-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; worker-src 'self'; manifest-src 'self'">
 <meta name="referrer" content="same-origin">
 <link rel="preconnect" href="https://script.google.com" crossorigin>
@@ -445,7 +445,7 @@ h1{font-size:25px;font-weight:800}h1 .vi{font-size:14px;font-weight:600}h2{font-
 const EXEC = window.YUME_EXEC || "https://script.google.com/macros/s/AKfycbzCZN4zLhUl0K0emn6Rqy8HpyyqSWN4c1NJvTIBpm4sspG4p6c4Kl5jYYhxffua1I4z/exec";
 const GAS = !!(window.google && google.script && google.script.run);
 const CC_PAGE = !!window.YUME_CC_PAGE; // bản 49: trang chấm công riêng /chamcong/ (build_staff.js đặt cờ) – chỉ có máy chấm công chung
-const APP_VER = "57"; // số phiên bản hiện trong mục "Khác" – tăng mỗi lần triển khai
+const APP_VER = "58"; // số phiên bản hiện trong mục "Khác" – tăng mỗi lần triển khai
 const MENU_URL = window.YUME_MENU_URL || "https://yumebeautyspa.com/assets/js/menu-data.js";
 
 /* ===== Từ điển: mọi chữ là cặp [日本語, Tiếng Việt] ===== */
@@ -1646,10 +1646,10 @@ function rpKeHoach(){
   return `<h2 style="margin:18px 2px 6px">${J("集客プラン", "Kế hoạch thu hút khách")}</h2><div class="grid g2">
   ${sec(["① Googleマップ（最優先・近所のお客様）", "① Google Maps (ưu tiên số 1, khách quanh khu)"], [
     ["ウェブサイト欄を …/?utm_source=google_maps に変更し、効果を計測", "Đổi ô Website trên hồ sơ thành …/?utm_source=google_maps để đo được hiệu quả"],
-    ["満足いただいたお客様に会計時にQRで口コミをお願い（特典と引き換えは不可・Googleの規約）", "Khách hài lòng: mời đánh giá bằng QR lúc thanh toán (không tặng quà đổi đánh giá – Google cấm)"],
+    ["口コミは来店されたすべてのお客様に同じようにご案内し、帰宅後にご自身の言葉で書いていただく（Googleの規約で不可：満足した方だけに依頼、店内で書かせる、特典、件数ノルマ、スタッフ・家族の投稿）", "Đánh giá: mời mọi khách đã làm như nhau, để khách về nhà tự viết (Google cấm: chỉ mời khách hài lòng, ép viết tại quán, tặng quà, giao chỉ tiêu số bài, nhân viên hay người nhà tự viết)"],
     ["口コミには24時間以内に返信", "Trả lời mọi đánh giá trong 24 giờ"],
     ["週2〜3回投稿。写真は実際の店内・作品のみ", "Đăng 2–3 bài/tuần, chỉ dùng ảnh thật của tiệm và mẫu làm thật"],
-    ["目標：1か月で口コミ10件、プロフィール閲覧 毎週+20%", "Mục tiêu: 10 đánh giá tháng đầu, lượt xem hồ sơ +20%/tuần"]])}
+    ["目標：プロフィール閲覧 毎週+20%（口コミの件数は目標にしない）", "Mục tiêu: lượt xem hồ sơ +20%/tuần (không đặt chỉ tiêu số đánh giá)"]])}
   ${sec(["② ウェブサイト・予約", "② Website & đặt lịch"], [
     ["予約ボタン押下率 5%以上を目標。初回価格と「WEB予約」を上部に", "Mục tiêu tỉ lệ bấm đặt lịch ≥5%; giá lần đầu và nút đặt lịch ở đầu trang"],
     ["反応率の低い流入元は、投稿のリンク先を予約ページ（/#booking）に", "Nguồn có tỉ lệ bấm thấp: cho link trong bài dẫn thẳng tới mục đặt lịch (/#booking)"],
