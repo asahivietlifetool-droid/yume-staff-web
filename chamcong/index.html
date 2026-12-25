@@ -3,7 +3,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="yume-build" content="9f6dfa32">
+<meta name="yume-build" content="fb0644a3">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://yumebeautyspa.com; font-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; worker-src 'self'; manifest-src 'self'">
 <meta name="referrer" content="same-origin">
 <link rel="preconnect" href="https://script.google.com" crossorigin>
@@ -141,6 +141,7 @@ label.f{display:block;font-size:13px;font-weight:700;color:var(--ink2);margin:12
 .mgrid.ls{grid-template-columns:1fr;gap:6px}.mgrid.ls .mtile{min-height:52px;padding:8px 12px;justify-content:center}.mgrid.ls .mtile .tx{flex-direction:row;align-items:center;gap:10px}.mgrid.ls .mtile .n{flex:1;padding-right:0}.mgrid.ls .mtile .p{margin:0;white-space:nowrap}.mgrid.ls .mtile .badge{position:static;order:-1;flex:none}.mgrid.ls .mtile.sel{display:flex;flex-direction:row;align-items:center;gap:8px}.mgrid.ls .msub{margin-top:4px}
 .line{flex-wrap:wrap}.line .lx{flex-basis:100%;display:grid;grid-template-columns:auto 1fr;gap:6px;margin-top:-2px;align-items:center}.line .lx .add{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:var(--ink2);white-space:nowrap}.line .lx .add .in{width:84px;min-height:38px;text-align:right}.line .lx>.in{min-height:38px;font-size:13px}
 .pmgrid.pm1{grid-template-columns:repeat(2,1fr)}.pmgrid.pm1 .pm{min-height:48px}.kmb{display:flex;width:100%;align-items:center;gap:12px;margin-top:12px;padding:11px 14px;min-height:62px;border:0;border-radius:14px;background:var(--acc-s);box-shadow:inset 0 0 0 2px var(--acc);color:var(--ink);font:inherit;text-align:left;cursor:pointer}.kmb i{flex:none;width:28px;height:28px;border-radius:9px;background:#fff;box-shadow:inset 0 0 0 2px var(--acc);display:grid;place-items:center;font-style:normal;font-weight:800;color:#fff}.kmb .m{flex:1;min-width:0;line-height:1.3}.kmb .m b{font-size:15px}.kmb small{display:block;font-size:12.5px;color:var(--ink2);margin-top:2px}.kmb .n{flex:none;font-weight:800;color:var(--acc2);white-space:nowrap;font-variant-numeric:tabular-nums}.kmb .n b{font-size:18px}
+.gm{margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--bg)}.gmr{display:flex;align-items:center;gap:8px}.gmr>b{flex:1;min-width:0}.gmi{display:flex;align-items:center;gap:4px;font-weight:700}.gmi .in{margin:0;text-align:right;min-height:46px;font-size:18px;font-weight:700}.gmi.p .in{width:72px}.gmi.y .in{width:104px}.gmc{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.gmc .lchip{min-height:44px;font-size:15px}.gmc .lchip.on{background:var(--ok);box-shadow:none}.gmc .lchip.on.on.on,.gmc .lchip.on.on.on *{color:#fff}@media(max-width:380px){.gmr{flex-wrap:wrap}.gmr>b{flex-basis:100%}}
 .kmb.on{background:var(--ok-s);box-shadow:inset 0 0 0 2px var(--ok)}.kmb.on i{background:var(--ok);box-shadow:none}.kmb.on .n{color:var(--ok);font-size:18px}.kmb:disabled{background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--line);cursor:default}.kmb:disabled b,.kmb:disabled .n{color:var(--mute)}.kmb:disabled i{box-shadow:inset 0 0 0 2px var(--line)}
 .li.kbk .t{white-space:normal;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}.li.kbk.off .t{text-decoration:none}.li.kbk.off .money{color:var(--mute)}.kbar{display:grid;grid-template-columns:minmax(84px,34%) 1fr auto;gap:10px;align-items:center;padding:5px 0;font-size:13.5px}.kbar .l{line-height:1.3;overflow-wrap:anywhere}.kbar .b{height:12px;background:var(--bg);border-radius:4px;overflow:hidden}.kbar .b i{display:block;height:100%;background:#6F4D10;border-radius:0 4px 4px 0}.kbar .v{font-weight:800;font-variant-numeric:tabular-nums;min-width:22px;text-align:right}.kbar .v small{display:block;font-weight:500;color:var(--mute);font-size:12px}
 .pm.on{background:var(--acc);color:#fff;box-shadow:none}.linkbtn{border:0;background:none;color:var(--acc2);font:inherit;font-weight:700;text-decoration:underline;padding:0;cursor:pointer}
@@ -446,7 +447,7 @@ h1{font-size:25px;font-weight:800}h1 .vi{font-size:14px;font-weight:600}h2{font-
 const EXEC = window.YUME_EXEC || "https://script.google.com/macros/s/AKfycbzCZN4zLhUl0K0emn6Rqy8HpyyqSWN4c1NJvTIBpm4sspG4p6c4Kl5jYYhxffua1I4z/exec";
 const GAS = !!(window.google && google.script && google.script.run);
 const CC_PAGE = !!window.YUME_CC_PAGE; // bản 49: trang chấm công riêng /chamcong/ (build_staff.js đặt cờ) – chỉ có máy chấm công chung
-const APP_VER = "59"; // số phiên bản hiện trong mục "Khác" – tăng mỗi lần triển khai
+const APP_VER = "61"; // số phiên bản hiện trong mục "Khác" – tăng mỗi lần triển khai
 const MENU_URL = window.YUME_MENU_URL || "https://yumebeautyspa.com/assets/js/menu-data.js";
 
 /* ===== Từ điển: mọi chữ là cặp [日本語, Tiếng Việt] ===== */
@@ -505,7 +506,7 @@ const ERR = {
  stale:["他の人が先に修正しました。開き直してください","Người khác vừa sửa trước, mở lại phiếu"],day_closed:["締め済みの日です。修正依頼を送ってください","Ngày đã chốt, gửi yêu cầu sửa"],
  not_same_day:["当日以外は修正依頼を送ってください","Phiếu ngày khác: gửi yêu cầu sửa"],reason_required:["理由を入力してください（3文字以上）","Ghi lý do (từ 3 ký tự)"],
  invalid:["入力内容を確認してください","Kiểm tra lại thông tin"],no_change:["変更がありません","Không có gì thay đổi"],weak_password:["パスワードが弱すぎます（10文字以上・英字と数字）","Mật khẩu yếu (từ 10 ký tự, có chữ và số)"],
- busy:["混み合っています。もう一度","Đang bận, bấm lại"],net:["通信エラー：保存されていません。もう一度押してください（二重登録されません）","Lỗi mạng: CHƯA lưu. Bấm lại (không bị ghi trùng)"],
+ busy:["サーバーが混み合っています。1分ほど待って、もう一度押してください（二重登録されません）","Máy chủ đang bận. Chờ khoảng 1 phút rồi bấm lại (không bị ghi trùng)"],net:["通信エラー：保存されていません。もう一度押してください（二重登録されません）","Lỗi mạng: CHƯA lưu. Bấm lại (không bị ghi trùng)"],
  server:["サーバーエラー（記録済み）","Lỗi máy chủ (đã ghi nhật ký)"],self_review:["自分の内容は承認できません","Không tự duyệt nội dung của mình"],
  explain_required:["差額・承認待ちがあるため説明が必要です","Có chênh lệch / phiếu chờ duyệt – cần giải trình"],professional_review_gate:["社労士・税理士の確認が未完了（設定）","Chưa có xác nhận 社労士/税理士 (Cài đặt)"],
  blocked_lines:["未完了の項目があります","Còn mục thiếu dữ liệu"],not_vested:["契約確認・クーリングオフ期間が未完了","Chưa kiểm hợp đồng / chưa hết hạn hủy"],overlap:["期間が重なる契約があります","Trùng thời gian với hợp đồng khác"],
@@ -637,13 +638,16 @@ async function flushReads(){
     if (part.length === 1) { net(part[0].op, part[0].d).then(part[0].res); continue; }
     net("multi", { list: part.map(x => ({ op: x.op, d: x.d })) }).then(r => {
       if (!r.ok && r.err === "bad_op") noMulti = true;
-      if (!r.ok || !Array.isArray(r.list)) { if (r.err === "net" || r.err === "auth") part.forEach(x => x.res(r)); else part.forEach(x => net(x.op, x.d).then(x.res)); return; }
+      if (!r.ok || !Array.isArray(r.list)) { if (r.err === "net" || r.err === "auth" || r.err === "busy") part.forEach(x => x.res(r)); else part.forEach(x => net(x.op, x.d).then(x.res)); return; }
       part.forEach((x, j) => { const y = r.list[j]; if (y) x.res(y); else net(x.op, x.d).then(x.res); });
     });
   }
 }
+/* Bản 60 – lệnh ĐỌC hỏng nhanh (Google chập chờn, máy chủ bận) → tự thử lại một lần sau 2 giây rồi mới báo lỗi. Lệnh ghi không tự gửi lại. */
+const docLai = (op, d) => { const t = Date.now(); return netRead(op, d).then(r => r.ok || !/^(net|busy|server)$/.test(r.err || "") || Date.now() - t > 15000 || navigator.onLine === false ? r
+  : new Promise(res => setTimeout(res, 2000)).then(() => netRead(op, d))); };
 function fetchRead(op, d, k){
-  if (!inflight[k]) inflight[k] = netRead(op, d).then(r => { delete inflight[k]; if (r.ok) { RC[k] = { r, at: Date.now(), op, d: d || {} }; rcSave(); } return r; });
+  if (!inflight[k]) inflight[k] = docLai(op, d).then(r => { delete inflight[k]; if (r.ok) { RC[k] = { r, at: Date.now(), op, d: d || {} }; rcSave(); } return r; });
   return inflight[k].then(clone);
 }
 function api(op, d, rk, o){
@@ -672,10 +676,10 @@ function refreshHot(){ clearTimeout(hotT); hotT = setTimeout(() => { if (!S.toke
 const TOK_OLD = 5.5 * 3600000;
 const tokOld = () => { try { const a = +sessionStorage.getItem("yume_ta") || 0; return !!a && Date.now() - a > TOK_OLD; } catch (e) { return false; } };
 let resuming = null, resumeThen = null;
-function resume(then){ // → "ok" | "auth" | "net"
+function resume(then){ // → "ok" | "auth" | "net" | "busy" | "server" (bản 60: báo đúng nguyên nhân, không gọi mọi lỗi là lỗi mạng)
   if (!resuming) { resumeThen = null; resuming = rawNet("resume", { rt: localStorage.getItem("yume_rt") }, undefined, then).then(r => { resuming = null;
     if (r.ok) { S.token = r.token; sessionStorage.setItem("yume_t", r.token); S.me = r.me; if (r.home) setHome(r.home); resumeThen = r._then || null; return "ok"; }
-    if (r.err === "auth") { try { localStorage.removeItem("yume_rt"); } catch (e) {} return "auth"; } return "net"; }); }
+    if (r.err === "auth") { try { localStorage.removeItem("yume_rt"); } catch (e) {} return "auth"; } return r.err === "busy" || r.err === "server" ? r.err : "net"; }); }
   return resuming;
 }
 async function net(op, d, rk, then){
@@ -683,12 +687,12 @@ async function net(op, d, rk, then){
     const want = op === "multi" ? ((d && d.list) || []) : RD.has(op) && !SOLO.has(op) ? [{ op, d: d || {} }] : [], mine = !resuming;
     const s = await resume(want.length ? want : undefined), got = mine ? resumeThen : null;
     if (s === "auth") { logoutLocal(); return { ok: false, err: "auth" }; }
-    if (s === "net") return { ok: false, err: "net" };
+    if (s !== "ok") return { ok: false, err: s };
     if (want.length && Array.isArray(got) && got.length === want.length && got.every(x => x && x.r)) return op === "multi" ? { ok: true, list: got.map(x => x.r) } : got[0].r;
   }
   let r = await rawNet(op, d, rk, then);
   if (!r.ok && r.err === "auth" && op !== "login" && op !== "resume") {
-    if (hasRt()) { const s = await resume(); if (s === "ok") return rawNet(op, d, rk, then); if (s === "net") return { ok: false, err: "net" }; }
+    if (hasRt()) { const s = await resume(); if (s === "ok") return rawNet(op, d, rk, then); if (s !== "auth") return { ok: false, err: s }; }
     logoutLocal();
   }
   return r;
@@ -990,7 +994,7 @@ V.home = async () => { const r = await api("home"); if (!r.ok) return S.home ? h
 
 /* ===== Bán hàng kiểu POS: chọn dịch vụ → giỏ → thanh toán → xong ===== */
 let R = null;
-const blankR = () => ({ khach:"", nguon:"walkin", hen:"", gio: tokyo(Date.now() + S.offset).slice(11, 16), nguoi_lam: S.home && S.home.staff.some(x => x.uid === S.me.uid) ? [S.me.uid] : [], dong:[], tt:[], giam:0, ly_do_giam:"", ghi_chu:"" });
+const blankR = () => ({ khach:"", nguon:"walkin", hen:"", gio: tokyo(Date.now() + S.offset).slice(11, 16), nguoi_lam: S.home && S.home.staff.some(x => x.uid === S.me.uid) ? [S.me.uid] : [], dong:[], tt:[], giam:0, giam_pt:0, ly_do_giam:"", ghi_chu:"" });
 async function ensureHome(){ if (!S.home) { const r = await api("home"); if (r.ok) setHome(r); } return S.home; }
 /* Bản 41 (rà soát cùng ChatGPT YUME-UX-41): máy nhớ nhóm vừa chọn + cách xem (ảnh / danh sách gọn) + món hay bán; giỏ đang nhập được giữ 30 phút
    nếu iPhone đóng tab giữa chừng (cùng rk nên gửi lại không tạo phiếu trùng). Chỉ lưu trên máy nhân viên đó, không gửi đi đâu. */
@@ -1063,7 +1067,9 @@ V.edit = async p => { const [h, r] = await Promise.all([ensureHome(), api("recei
 const menuFree = l => l._m === "FIXED" && l._g === 0 && l.don_gia === 0; // món menu ghi miễn phí (B2-1 soi da, A8-1 tháo gel khách mới…)
 const needR = l => { if (l.loai === "package_use") return ""; if (!l.menu_id) return "custom"; if (l._m === "UNPRICED") return ""; if (menuFree(l)) return ""; if (l.don_gia === 0) return "free"; if (l._m === "FIXED" && l.don_gia !== l._g) return "override"; if (l._m === "FROM" && l.don_gia < l._g) return "below"; return ""; };
 const askBad = l => l.loai !== "package_use" && l._m === "UNPRICED" && !(l.don_gia > 0); // món giá tại quán: bắt buộc nhập giá > ¥0
-function tot(){ const d = R.d, sum = d.dong.reduce((s, l) => s + (Number.isInteger(l.don_gia) ? l.don_gia * l.sl : 0) + (l.loai !== "package_use" && l._add > 0 ? l._add : 0), 0), t = Math.max(0, sum - (d.giam || 0));
+function tot(){ const d = R.d, sum = d.dong.reduce((s, l) => s + (Number.isInteger(l.don_gia) ? l.don_gia * l.sl : 0) + (l.loai !== "package_use" && l._add > 0 ? l._add : 0), 0);
+  if (d.giam_pt > 0) d.giam = Math.min(sum, Math.round(sum * d.giam_pt / 100)); // bản 61: giảm theo % → đổi món, đổi giá thì tiền giảm tự tính lại
+  const t = Math.max(0, sum - (d.giam || 0));
   if (d._pt && !payAdv()) d.tt = d._pt === "none" || !t ? [] : [{ pt: d._pt, so_tien: t, tra: t, ma: "" }];
   let thu = 0; d.tt.forEach(p => { p._so = p.pt === "cash" ? Math.max(0, Math.min(p.tra || 0, t - thu)) : (p.so_tien || 0); thu += p._so; });
   const doi = d.tt.filter(p => p.pt === "cash").reduce((s, p) => s + Math.max(0, (p.tra || 0) - p._so), 0);
@@ -1083,11 +1089,30 @@ function kmHtml(){ const k = kmS(); if (!k || !R.d.dong.length) return ""; const
   return `<button type="button" class="kmb${on ? " on" : ""}" data-km="1" aria-pressed="${on}" ${ly && !on ? "disabled" : ""}><i>${on ? "✓" : ""}</i><span class="m"><b>${J("初回のお客様 ¥500引き", "Khách lần đầu giảm ¥500")}</b>
     <small>${ly && !on ? esc(kmT(ly)) : on ? esc(JP("¥500を割引しました。もう一度押すと取消", "Đã trừ ¥500. Bấm lần nữa để bỏ")) : esc(JP("先着50名・minimo／Nailieは対象外", "50 khách đầu · không áp dụng minimo / Nailie"))}</small></span>
     ${on ? `<span class="n">−¥500</span>` : con > 0 && con <= 10 ? `<span class="n">${esc(JP("残り", "còn"))} <b>${con}</b></span>` : ""}</button>${on && kmHa() ? `<div class="hint" style="color:var(--warn);margin-top:6px">⚠ ${esc(kmT("kep"))}</div>` : ""}${!on && !ly && d._cu && d._cu.ro > 0 ? `<div class="hint" style="color:var(--warn);margin-top:6px">⚠ ${esc(JP("以前にも予約あり（来店は未確認）。初めてかお客様にご確認ください", "Khách từng đặt lịch trước đây (chưa rõ có đến). Hỏi lại khách có phải lần đầu không"))}</div>` : ""}`; }
-function kmBo(){ const d = R.d, k = kmS(); d.km = ""; d.giam = 0; if (k && d.ly_do_giam === k.ly_do) d.ly_do_giam = ""; }
+function kmBo(){ const d = R.d, k = kmS(); d.km = ""; d.giam = 0; d.giam_pt = 0; if (k && d.ly_do_giam === k.ly_do) d.ly_do_giam = ""; }
 function kmVe(){ const d = R.d; if (d.km && kmS()) { const ly = kmKhoa(); if (ly) { kmBo(); kmO(); toast(JP("¥500引きを外しました：", "Đã bỏ giảm ¥500: ") + kmT(ly), true); } } const b = $("#kmBox"); if (b) b.innerHTML = kmHtml(); }
-function kmO(){ const g = document.querySelector('[data-k="giam"]'), l = document.querySelector('[data-k="ly_do_giam"]'); if (g) g.value = R.d.giam || ""; if (l) l.value = R.d.ly_do_giam || ""; } // ô giảm giá tay luôn khớp với nút
+function kmO(){ const d = R.d, tay = d.giam > 0 && !d.km; ["giam", "giam_pt", "ly_do_giam"].forEach(k => { const e = document.querySelector(`[data-k="${k}"]`); if (e && e !== document.activeElement) e.value = d[k] || ""; }); // các ô giảm giá luôn khớp với nút (không ghi đè ô đang gõ)
+  document.querySelectorAll("[data-gm]").forEach(b => { const on = gmOn(b.dataset.gm); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+  const l = $("#gmLy"), w = $("#gmW"); if (l) l.hidden = !tay; if (w) w.innerHTML = gmCanh(); }
+/* Bản 61 (giám đốc 26/12 "trên app nên cho phần ấn nhập % giảm giá"): chạm mức có sẵn hoặc gõ %, app tự ra số tiền; gõ thẳng số yên vẫn được.
+   Không cộng với nút ¥500 (điều kiện trên website: ほかの割引との併用はできません). 学割15％ lấy đúng mục student của menu-data.js. Lý do vẫn không bắt buộc (bản 50): thiếu thì chủ thấy ⚠ lúc duyệt. */
+const GM_HOC = "学割15％ / Học sinh giảm 15%", GM_MUC = ["5", "10", "20", "hoc"];
+const gmOn = m => { const d = R.d; return !d.km && (m === "hoc" ? d.giam_pt === 15 && d.ly_do_giam === GM_HOC : d.giam_pt === +m); };
+const gmCo = re => R.d.dong.some(l => re.test(l.menu_id || "") || (l.loai === "package_use" && re.test("course-")));
+function gmCanh(){ const d = R.d, w = [], tay = d.giam > 0 && !d.km;
+  if (gmCo(/^open-/) && d._cu && d._cu.den > 0) w.push(JP("初回価格はご新規様のみです。このお客様はご来店履歴があります", "Giá lần đầu chỉ cho khách mới. Khách này đã từng đến"));
+  if (tay && d.ly_do_giam === GM_HOC && gmCo(/^(open|set|course|kids|model)-/)) w.push(JP("学割は単品メニューのみです（初回価格・セット・コース・キッズ・モデルは対象外）", "Giảm học sinh chỉ cho dịch vụ lẻ (không áp dụng giá lần đầu, combo, gói, trẻ em, mẫu)"));
+  else if (tay && gmCo(/^open-/)) w.push(JP("初回価格はほかの割引と併用できません", "Giá lần đầu không cộng với giảm giá khác"));
+  return w.map(x => `<div class="hint" style="color:var(--warn);margin-top:8px;white-space:normal">⚠ ${esc(x)}</div>`).join(""); }
+function gmHtml(){ const d = R.d; if (!d.dong.length) return "";
+  return `<div class="gm"><div class="gmr"><b>${B("disc")}</b><label class="gmi p"><input class="in num" inputmode="numeric" maxlength="3" data-k="giam_pt" value="${d.giam_pt || ""}" placeholder="0" aria-label="${esc(JP("割引率（%）", "Giảm theo %"))}">%</label><label class="gmi y">¥<input class="in num" inputmode="numeric" data-k="giam" value="${d.giam || ""}" placeholder="0" aria-label="${esc(JP("値引き額（円）", "Số tiền giảm"))}"></label></div>
+    <div class="gmc">${GM_MUC.map(m => `<button type="button" class="lchip${gmOn(m) ? " on" : ""}" data-gm="${m}" aria-pressed="${gmOn(m)}">${m === "hoc" ? J("学割 15%", "Học sinh 15%") : m + "%"}</button>`).join("")}</div>
+    <div id="gmLy" style="margin-top:10px" ${d.giam > 0 && !d.km ? "" : "hidden"}><input class="in" data-k="ly_do_giam" maxlength="200" value="${esc(d.ly_do_giam)}" placeholder="${esc(P("discR"))}" aria-label="${esc(P("discR"))}"></div><div id="gmW">${gmCanh()}</div></div>`; }
+function gmDat(pt, ly, part){ const d = R.d; if (d.km) { kmBo(); toast(JP("他の割引とは併用できないため、¥500引きを外しました", "Không cộng với giảm giá khác: đã bỏ giảm ¥500")); }
+  if (d.ly_do_giam === GM_HOC) d.ly_do_giam = ""; d.giam_pt = Math.max(0, Math.min(100, pt || 0)); d.giam = 0; if (ly) d.ly_do_giam = ly; refreshPay(part); }
+document.addEventListener("click", e => { const b = e.target.closest("[data-gm]"); if (!b || !R || !$("#sumc")) return; const m = b.dataset.gm; gmDat(gmOn(m) ? 0 : m === "hoc" ? 15 : +m, !gmOn(m) && m === "hoc" ? GM_HOC : "", payAdv() ? "" : "sum"); });
 document.addEventListener("click", e => { const b = e.target.closest("[data-km]"); if (!b || !R || !kmS()) return; const d = R.d, k = kmS();
-  if (d.km === k.id) kmBo(); else { const ly = kmKhoa(); if (ly) return kmVe(); if (d.giam > 0) toast(JP("他の割引とは併用できないため、¥500引きに置き換えました", "Không cộng với giảm giá khác: đã thay bằng giảm ¥500")); d.km = k.id; d.giam = k.tien; d.ly_do_giam = k.ly_do; }
+  if (d.km === k.id) kmBo(); else { const ly = kmKhoa(); if (ly) return kmVe(); if (d.giam > 0) toast(JP("他の割引とは併用できないため、¥500引きに置き換えました", "Không cộng với giảm giá khác: đã thay bằng giảm ¥500")); d.km = k.id; d.giam = k.tien; d.giam_pt = 0; d.ly_do_giam = k.ly_do; }
   kmO(); refreshPay(payAdv() ? "" : "sum"); });
 function posHtml(){ return R.step === "menu" ? menuStep() : payStep(); }
 /* Bản 38: lọc 2 tầng như website menu bản 2 – nhóm lớn (A ネイル / B フェイシャル / C ムダ毛ケア / D セット / 初回 / メニュー外) rồi mục (A1…C3).
@@ -1187,7 +1212,7 @@ function lineHtml(l, i){ const nr = needR(l), u = l.menu_id ? phUrl(l.menu_id) :
     <div class="step"><button type="button" data-q="${i}" data-dv="-1" aria-label="-">${l.sl > 1 ? "−" : ico("x")}</button><span>${l.sl}</span><button type="button" data-q="${i}" data-dv="1" aria-label="+">＋</button></div></div>
 ${pu ? "" : `<div class="lx"><label class="add">${esc(JP("＋追加", "＋Thêm"))}<input class="in num" inputmode="numeric" data-l="${i}" data-f="_add" value="${l._add || ""}" placeholder="¥0" aria-label="${esc(JP("追加料金（任意）", "Tiền thêm (không bắt buộc)"))}"></label>
       <input class="in" data-l="${i}" data-f="ly_do" value="${esc(l.ly_do || "")}" maxlength="200" placeholder="${esc(nr ? P("reasonNeed") : MEMO_PH())}" style="${nr && !(l.ly_do && l.ly_do.length >= 2) ? "border-color:#ecd3a0" : ""}"></div>`}</div>`; }
-const buildPhieu = (d, anh) => ({ khach: d.khach, nguon: d.nguon, hen: d.hen || "", gio: d.gio, nguoi_lam: d.nguoi_lam, ghi_chu: d.ghi_chu, giam: d.giam || 0, ly_do_giam: d.ly_do_giam, km: d.km || undefined, anh: anh || [],
+const buildPhieu = (d, anh) => ({ khach: d.khach, nguon: d.nguon, hen: d.hen || "", gio: d.gio, nguoi_lam: d.nguoi_lam, ghi_chu: d.ghi_chu, giam: d.giam || 0, giam_pt: d.giam_pt || undefined, ly_do_giam: d.ly_do_giam, km: d.km || undefined, anh: anh || [],
   dong: d.dong.reduce((a, l) => { a.push({ menu_id: l.menu_id || undefined, ten: l.ten, sl: l.sl, don_gia: l.don_gia, ly_do: l.ly_do, loai: l.loai, pkg_id: l.pkg_id });
     if (l.loai !== "package_use" && l._add > 0) a.push({ ten: ("追加 " + (codeOf(l.menu_id || "") || l._n || l.ten || "")).slice(0, 80), sl: 1, don_gia: l._add, ly_do: (l.ly_do && l.ly_do.length >= 2 ? l.ly_do : "お客様のご要望で追加 / Khách yêu cầu thêm").slice(0, 200), loai: "service" }); return a; }, []),
   tt: d.tt.map(p => ({ pt: p.pt, so_tien: p._so, ma: p.ma || "" })).filter(p => p.so_tien > 0) });
@@ -1201,19 +1226,18 @@ function payPick(){ const d = R.d;
   return `<div class="pmgrid pm1">${PAYS.map(p => `<button type="button" class="pm ${d._pt === p[0] ? "on" : ""}" data-pt="${p[0]}" aria-pressed="${d._pt === p[0]}">${J(p[1], p[2])}</button>`).join("")}</div>
     <div class="hint" style="margin-top:6px">${esc(JP("金額は合計で自動入力。分けて払った・おつりを計算する場合は → ", "Số tiền tự lấy bằng tổng. Trả nhiều cách / tính tiền thối → "))}<button type="button" class="linkbtn" data-padv="1">${esc(JP("分割・おつり", "Chia / tiền thối"))}</button></div>`; }
 function payStep(){
-  const d = R.d, h = S.home, adv = payAdv();
+  const d = R.d, h = S.home, adv = payAdv(); tot(); // tot() trước: tiền giảm theo % khớp với giỏ hiện tại
   return `<div class="row" style="margin-bottom:6px">${R.mode === "new" ? `<button class="btn ghost sm" data-pos="tomenu">← ${B("menu")}</button>` : `<a class="btn ghost sm" href="#/r/${esc(R.id)}">← ${B("cancel")}</a>`}<span class="sp"></span>
     <h1 style="margin:0;font-size:18px">${R.mode === "new" ? J("確認して送信", "Kiểm tra & gửi") : esc(R.id) + " → REV" + (R.base + 1)}</h1></div>
   <div class="card"><div class="row"><h2 style="margin:0">${J("サービスと金額", "Dịch vụ & số tiền")}</h2><span class="sp"></span>${R.mode === "new" ? `<button class="btn ghost sm" data-pos="pkguse">＋ ${J("コース利用", "Dùng gói")}</button>` : ""}<button class="btn soft sm" data-pos="tomenu">＋ ${B("add")}</button></div>
-    ${d.dong.length ? d.dong.map(lineHtml).join("") : `<div class="empty">${B("noR")}</div>`}<div id="kmBox">${kmHtml()}</div></div>
+    ${d.dong.length ? d.dong.map(lineHtml).join("") : `<div class="empty">${B("noR")}</div>`}<div id="kmBox">${kmHtml()}</div>${gmHtml()}</div>
   <div class="card"><h2>${B("perf")}</h2><div class="row">${h.staff.map(x => `<button type="button" class="btn sm ${d.nguoi_lam.indexOf(x.uid) >= 0 ? "" : "ghost"}" data-perf="${esc(x.uid)}">${esc(x.ten)}</button>`).join("")}</div></div>
   <div class="card"><h2>${J("お支払い方法", "Khách trả bằng")}</h2>${adv ? `<div class="pmgrid">${TENDERS.map(p => `<button type="button" class="pm" data-tender="${p}">${B(p)}</button>`).join("")}</div><div id="pays">${paysHtml()}</div>` : payPick()}<div class="hint" style="margin-top:8px">${J("iD・QUICPay+・Apple Pay は「カード」、Suica などの交通系は「電子マネー」、d払い・楽天ペイなどは「QR」", "iD, QUICPay+, Apple Pay → Thẻ; Suica, thẻ giao thông → Tiền điện tử; d払い, 楽天ペイ… → QR")}</div></div>
   <div class="card"><label class="f" style="margin-top:0">${B("note")}</label><textarea class="in" data-k="ghi_chu" maxlength="500" placeholder="${esc(JP("例：次回はフレンチ希望・肌が敏感", "VD: lần sau muốn french, da nhạy cảm"))}">${esc(d.ghi_chu)}</textarea>
     <div class="grid g2"><div><label class="f">${B("cust")}</label><input class="in" data-k="khach" value="${esc(d.khach)}" maxlength="60" placeholder="${esc(JP("例：田中様", "VD: chị Lan"))}"></div>
     <div><label class="f">${B("time")}</label><input class="in" type="time" data-k="gio" value="${esc(d.gio)}"></div></div>
-    <details class="more" ${(d.giam && !d.km) || R.photos.length || (d.nguon && d.nguon !== "walkin") ? "open" : ""}><summary>${J("詳細（任意）：来店きっかけ・割引・写真", "Thêm (không bắt buộc): nguồn khách, giảm giá, ảnh")}</summary>
+    <details class="more" ${R.photos.length || (d.nguon && d.nguon !== "walkin") ? "open" : ""}><summary>${J("詳細（任意）：来店きっかけ・写真", "Thêm (không bắt buộc): nguồn khách, ảnh")}</summary>
     <label class="f">${B("src")}</label><select class="in" data-k="nguon">${["walkin","google","instagram","facebook","line","square","minimo","nailie","hotpepper","referral","flyer","phone","other"].map(x => `<option value="${x}" ${d.nguon === x ? "selected" : ""}>${esc(P(x))}</option>`).join("")}</select>
-    <div class="grid g2"><div><label class="f">${B("disc")}</label><input class="in num" inputmode="numeric" data-k="giam" value="${d.giam || ""}" placeholder="¥0"></div><div><label class="f">${B("discR")}</label><input class="in" data-k="ly_do_giam" value="${esc(d.ly_do_giam)}"></div></div>
     <label class="f">${B("photo")}</label><div class="photos" id="phs">${photosHtml()}</div><div class="hint" style="margin-top:6px">${B("photoHint")}</div></details>
     ${R.mode === "edit" ? `<label class="f">${B("editR")} *</label><input class="in" id="editReason" value="${esc(R.ly_do || "")}">` : ""}</div>
   <div class="card" id="sumc">${sumHtml()}</div><div style="height:10px"></div>`;
@@ -1228,18 +1252,19 @@ function quickAmts(due){ if (due <= 0) return []; const out = [due]; [1000, 5000
 const GIF = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
 function photosHtml(){ return R.photos.map((p, i) => `<div class="ph" style="background-image:url('${p.data || GIF}')">${p.data ? "" : `<span class="chip ok" style="position:absolute;bottom:4px;left:4px">✓</span>`}<button type="button" data-phdel="${i}" aria-label="×">×</button></div>`).join("")
   + (R.photos.length < 3 ? `<button type="button" class="ph" data-pos="photo" style="border:2px dashed var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--mute)" aria-label="${esc(P("photo"))}">${ico("cam")}</button>` : ""); }
-function sumHtml(){ const s = tot(), g = R.d.giam || 0; return `<div class="totals">${g ? `<span class="hint">${J("小計", "Cộng")}</span><span class="money">${yen(s.sum)}</span><span class="hint">${R.d.km ? J("初回 ¥500引き", "Khách lần đầu") : B("disc")}</span><span class="money" style="color:var(--ok)">−${yen(g)}</span>` : ""}<span>${B("total")}</span><span class="big num">${yen(s.t)}</span><span>${B("recv")}</span><span class="money">${yen(s.thu)}</span>
+function sumHtml(){ const s = tot(), g = R.d.giam || 0; return `<div class="totals">${g ? `<span class="hint">${J("小計", "Cộng")}</span><span class="money">${yen(s.sum)}</span><span class="hint">${R.d.km ? J("初回 ¥500引き", "Khách lần đầu") : B("disc") + (R.d.giam_pt ? ` ${R.d.giam_pt}%` : "")}</span><span class="money" style="color:var(--ok)">−${yen(g)}</span>` : ""}<span>${B("total")}</span><span class="big num">${yen(s.t)}</span><span>${B("recv")}</span><span class="money">${yen(s.thu)}</span>
   <span style="color:${s.no ? "var(--warn)" : "var(--mute)"}">${B("bal")}</span><span class="money" style="color:${s.no ? "var(--warn)" : "inherit"}">${yen(s.no)}</span>
   ${s.doi ? `<span>${B("change")}</span><span class="big num" style="color:var(--ok)">${yen(s.doi)}</span>` : ""}</div>
   <div class="err" id="rErr"></div><button type="button" class="btn block" style="margin-top:12px;min-height:54px;font-size:16px" data-pos="submit" ${R.saving ? "disabled" : ""}>${R.saving ? B("saving") : R.mode === "new" ? J("送信（オーナーが確認）", "Gửi (chủ kiểm tra)") : B("submit")}</button>`; }
 const numv = v => { v = String(v).replace(/[^\d]/g, ""); return v === "" ? null : parseInt(v, 10); };
-function refreshPay(part){ if (!$("#sumc")) return; if (part !== "sum") $("#pays").innerHTML = paysHtml(); else tot(); kmVe(); $("#sumc").innerHTML = sumHtml(); }
+function refreshPay(part){ if (!$("#sumc")) return; if (part !== "sum") $("#pays").innerHTML = paysHtml(); else tot(); kmVe(); kmO(); $("#sumc").innerHTML = sumHtml(); }
 document.addEventListener("input", e => {
   if (!R) return; const el = e.target;
   if (el.id === "mq") { R.q = el.value; $("#mgrid").innerHTML = tilesHtml(); return; }
   if (el.id === "editReason") { R.ly_do = el.value; return; }
   if (!$("#sumc")) return;
-  if (el.dataset.k) { if (el.dataset.k === "giam" && R.d.km) { kmBo(); const lg = document.querySelector('[data-k="ly_do_giam"]'); if (lg) lg.value = R.d.ly_do_giam; } // gõ tay số khác = giảm giá thường, cần lý do
+  if (el.dataset.k === "giam_pt") { const v = numv(el.value) || 0; if (v > 100) el.value = 100; gmDat(v, "", "sum"); return; }
+  if (el.dataset.k) { if (el.dataset.k === "giam") { if (R.d.km) kmBo(); if (R.d.ly_do_giam === GM_HOC) R.d.ly_do_giam = ""; R.d.giam_pt = 0; } // gõ thẳng số yên = giảm giá thường, bỏ %
     R.d[el.dataset.k] = el.dataset.k === "giam" ? (numv(el.value) || 0) : el.value; refreshPay("sum"); return; }
   if (el.dataset.l != null) { const l = R.d.dong[+el.dataset.l], f = el.dataset.f; l[f] = f === "don_gia" || f === "_add" ? numv(el.value) : el.value;
     if (f === "don_gia" && l._m === "UNPRICED") { const b = askBad(l); el.style.borderColor = b ? "var(--bad)" : ""; el.style.background = b ? "var(--bad-s)" : ""; }
@@ -1343,7 +1368,7 @@ const thieuL = l => { if (!l.thieu_ly_do && !l.thieu_ten) return ""; const t = N
 function rcBody(x){ const d = x.du_lieu;
   return `<div class="row">${chip(x.trang_thai)} ${chip(x.pay_state)}<span class="hint">${esc(x.ngay)} ${esc(d.gio || "")} · ${esc(d.khach || "—")} · ${esc(P(d.nguon))}</span></div>
   <table class="tbl" style="margin-top:8px"><tbody>${d.dong.map(l => `<tr><td>${codeTag(l.menu_id)}${J(l.ten_ja, l.ten_vi)}${l.loai === "package_use" ? ` <span class="chip info">${J("コース利用", "Dùng gói")} ${esc(l.pkg_id || "")}</span>` : ""}${l.ly_do ? `<div class="hint">${esc(l.ly_do)}</div>` : ""}${thieuL(l)}</td><td class="r">×${l.sl}</td><td class="r money">${yen(l.thanh_tien)}</td></tr>`).join("")}
-  ${d.giam ? `<tr><td>${B("disc")} <span class="hint">${esc(d.km && /^初回のお客様 ¥500引き/.test(d.ly_do_giam) ? JP("初回のお客様 ¥500引き（先着50名）", "Khách lần đầu giảm ¥500") : d.ly_do_giam)}</span>${d.thieu_ly_do_giam ? ` <span class="chip warn">⚠ ${esc(JP("理由未入力", "chưa ghi lý do"))}</span>` : ""}${(d.km_canh || []).map(k => KMT[k] ? `<div class="hint" style="color:var(--warn);white-space:normal">⚠ ${esc(kmT(k))}</div>` : "").join("")}</td><td></td><td class="r money">−${yen(d.giam)}</td></tr>` : ""}
+  ${d.giam ? `<tr><td>${B("disc")}${d.giam_pt ? ` <b>${d.giam_pt}%</b>` : ""} <span class="hint">${esc(d.km && /^初回のお客様 ¥500引き/.test(d.ly_do_giam) ? JP("初回のお客様 ¥500引き（先着50名）", "Khách lần đầu giảm ¥500") : d.ly_do_giam)}</span>${d.thieu_ly_do_giam ? ` <span class="chip warn">⚠ ${esc(JP("理由未入力", "chưa ghi lý do"))}</span>` : ""}${(d.km_canh || []).map(k => KMT[k] ? `<div class="hint" style="color:var(--warn);white-space:normal">⚠ ${esc(kmT(k))}</div>` : "").join("")}</td><td></td><td class="r money">−${yen(d.giam)}</td></tr>` : ""}
   <tr><td><b>${B("total")}</b></td><td></td><td class="r money">${yen(x.tong)}</td></tr>${d.tt.map(p => `<tr><td class="hint">${B(p.pt)}</td><td></td><td class="r">${yen(p.so_tien)}</td></tr>`).join("")}
   ${x.con_no ? `<tr><td style="color:var(--warn)">${B("bal")}</td><td></td><td class="r money" style="color:var(--warn)">${yen(x.con_no)}</td></tr>` : ""}</tbody></table>
   ${(d.anh || []).length ? `<div class="photos" style="margin-top:8px">${d.anh.map(id => `<button type="button" class="ph" data-ph="${esc(x.id)}|${esc(id)}" style="border:0;cursor:pointer;display:grid;place-items:center" aria-label="${esc(P("photo"))}">${ico("cam")}</button>`).join("")}</div>` : ""}
